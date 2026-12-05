@@ -1,0 +1,201 @@
+{
+  "verdict": {
+    "verdict": "NEGATIVE",
+    "primary_spec": "V0 / parkinson_20 / sqrt / 5m",
+    "k_grid": [
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "conservative_positive_by_year": {
+      "2022": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "2023": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "2024": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ALL": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "stress_positive_by_year": {
+      "2022": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "2023": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "2024": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ALL": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "per_year_max_adj_run_conservative": {
+      "2022": 1,
+      "2023": 0,
+      "2024": 0
+    },
+    "per_year_max_adj_run_stress": {
+      "2022": 0,
+      "2023": 0,
+      "2024": 0
+    },
+    "joint_3yr_conservative_flags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "joint_3yr_stress_flags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "joint_3yr_both_flags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "max_adj_run_joint_conservative": 0,
+    "k_span_joint_conservative": [],
+    "max_adj_run_joint_stress": 0,
+    "k_span_joint_stress": [],
+    "max_adj_run_joint_both": 0,
+    "k_span_joint_both": [],
+    "passed_conservative_3adj_all3yr": false,
+    "passed_stress_survival_same_span": false
+  },
+  "verify_info": {
+    "factor_rows_checked": 5756879,
+    "factor_max_rel_diff": 5.9257882135815575e-08,
+    "factor_mismatch_rows_gt_1e5": 0,
+    "minute_ohlc_checks": [
+      {
+        "year": 2021,
+        "sample_symbols": 5,
+        "matched_symbol_days": 1215,
+        "max_rel_ohlc_err": 5.707776462610046e-08
+      },
+      {
+        "year": 2022,
+        "sample_symbols": 5,
+        "matched_symbol_days": 1210,
+        "max_rel_ohlc_err": 5.708443752637239e-08
+      },
+      {
+        "year": 2023,
+        "sample_symbols": 5,
+        "matched_symbol_days": 1210,
+        "max_rel_ohlc_err": 5.707776462610046e-08
+      },
+      {
+        "year": 2024,
+        "sample_symbols": 5,
+        "matched_symbol_days": 1210,
+        "max_rel_ohlc_err": 5.707776462610046e-08
+      }
+    ]
+  },
+  "cache_meta": {
+    "reused_cache": true,
+    "minute_files": [
+      {
+        "path": "D:\\quant\\2021.parquet",
+        "year": 2021,
+        "rows": 258914253,
+        "row_groups": 2107,
+        "min_ts_shanghai": "2021-01-04T09:30:00+08:00",
+        "max_ts_shanghai": "2021-12-31T15:00:00+08:00"
+      },
+      {
+        "path": "D:\\quant\\2022.parquet",
+        "year": 2022,
+        "rows": 283088963,
+        "row_groups": 2304,
+        "min_ts_shanghai": "2022-01-04T09:30:00+08:00",
+        "max_ts_shanghai": "2022-12-30T15:00:00+08:00"
+      },
+      {
+        "path": "D:\\quant\\2023.parquet",
+        "year": 2023,
+        "rows": 306752994,
+        "row_groups": 2497,
+        "min_ts_shanghai": "2023-01-03T09:30:00+08:00",
+        "max_ts_shanghai": "2023-12-29T15:00:00+08:00"
+      },
+      {
+        "path": "D:\\quant\\2024.parquet",
+        "year": 2024,
+        "rows": 316531328,
+        "row_groups": 2576,
+        "min_ts_shanghai": "2024-01-02T09:30:00+08:00",
+        "max_ts_shanghai": "2024-12-31T15:00:00+08:00"
+      }
+    ],
+    "rows": 2470103
+  },
+  "n_grid_cells": 768,
+  "max_open_identity_err": 1.0031726560555398e-09,
+  "max_nav_identity_err": 1.0040821507573128e-09,
+  "max_pnl_identity_err": 5.820766091346741e-09,
+  "decision_v3_sha256": "5a99ee85ff597d76382232759add999090e80ae901e937677c2d99dee40b43c5",
+  "code_sha256": "4db7c9b4be14",
+  "elapsed_seconds": 256.32,
+  "peak_rss_gib": 2.921
+}

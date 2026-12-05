@@ -1,0 +1,14 @@
+{
+  "build_seconds": 15.572233999613672,
+  "months": 81,
+  "minute_rows": 1960244434,
+  "daily_rows_before_A_filter": 8133797,
+  "aggregation_seconds": 870.3331952085719,
+  "fit_interrupted_pass_wall_seconds": 879.4199340343475,
+  "fit_seconds": 646.1455691251904,
+  "L2_raw_control_seconds": 58.338495790958405,
+  "probability_replay_seconds": 29.40927187539637,
+  "evaluation_decision_seconds": 160.48539541568607,
+  "solvency_corrected_decision_seconds": 73.4847603328526,
+  "cash_constrained_final_decision_seconds": 76.61797145893797
+}

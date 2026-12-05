@@ -1,0 +1,13 @@
+{
+  "fixed_before_computation": true,
+  "models": ["L3Rank", "L2rawRank"],
+  "portfolio": "H5_buffer_open_limit_N50_net; carry and stale20",
+  "factors": "Previous-close eligible universe (bars>=200, amount>0); daily close/close HFQ total-return marks; missing quote carries last mark, no future-survival filtering. EW; lowest20% lagged amount micro long; lagged ret5 bottom-minus-top quintile; lagged amount bottom-minus-top quintile; local CSI1000 close/close. CSI2000 only if present.",
+  "regressions": ["EW", "EW+CSI1000", "EW+CSI1000+micro", "EW+CSI1000+micro+reversal", "EW+CSI1000+micro+reversal+size_LS"],
+  "hac_lags": [6, 20, 60],
+  "periods": "ALL/S2=2022-2023/S3=2024-2026-09/natural years; crash2024-01-01..2024-02-29",
+  "multiple_testing": "All360 scenarios correlation average-linkage sqrt((1-rho)/2), k by maximum silhouette across2..359, ties smaller k; cluster-mean SR variance; DSR of max terminal NAV, separately net180; PBO eight contiguous blocks, embargo6 per edge; also net180 and matched H5 N50 wide carry net18 subsets, diagnostic only",
+  "st_proxy": "Mainboard only, full-day high=low, positive amount, rounded +/-5% ex-right reference band; exclude ambiguous standard10% coincidence. PIT cumulative event flag through signal close (no assumed removal date). Refit none. Additional full-period suspected ticker exclusion explicitly hindsight sensitivity.",
+  "attribution": "Reconstruct exact stock-level daily PnL and prior/end weights from existing event ledgers and HFQ marks; verify daily NAV and perstock contributions. Top20 by signed L3-L2raw net-CNY uplift; separate raw-model top20. No historical industry assignments synthesized.",
+  "resource_rules": "Serial; CPU<=6; disk stop<2GiB; immutable original models and predictions"
+}

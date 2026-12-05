@@ -1,0 +1,109 @@
+{
+  "folds": [
+    2023,
+    2024,
+    2025
+  ],
+  "val_years": [
+    2022,
+    2023,
+    2024
+  ],
+  "signal_days_per_year": 224,
+  "signal_days_pooled": 672,
+  "ledger_days_pooled": 720,
+  "policy_primary": {
+    "n": 50,
+    "h": 5,
+    "structure": "single",
+    "buffer": true,
+    "costfree": false,
+    "buy_blocks": true,
+    "sell_blocks": true,
+    "stale_days": null,
+    "lots": true,
+    "capital": 1000000.0,
+    "adjust_limit_reference": true,
+    "limit_mode": "price_band",
+    "sort_sell_cashflows": true,
+    "last_known_cost_fallback": true,
+    "block_opening_limit": true
+  },
+  "cost_model_files": {
+    "base_ledger": "D:\\quant\\research_reframe\\decision_v2.py",
+    "base_ledger_sha256": "2619af29ebc5e5b351129e3e2ddecb7cb75c5ce3da568bbedc6f73c77d3e088d",
+    "tick_cost_patch": "D:\\quant\\research_reframe\\p0\\p0_1_tick_cost.py",
+    "tick_cost_patch_sha256": "322befed58ecc1f0136726dacf2492f9a85ca769c137546738a3d50b9e392eb5",
+    "performance_helper": "D:\\quant\\research_reframe\\decision.py"
+  },
+  "elapsed_seconds": 66.99,
+  "peak_rss_gib": 2.113,
+  "primary_carry_ALL": {
+    "C0_gross": {
+      "days": 720,
+      "annual_return": 0.38147043463423125,
+      "max_drawdown": -0.36150338390450154,
+      "sharpe": 1.1558684392102867,
+      "annual_turnover": 34.72056223363036,
+      "cumulative": 1.5175377143918323
+    },
+    "C0_net_tick": {
+      "days": 720,
+      "annual_return": 0.1880409691751821,
+      "max_drawdown": -0.3921379613407544,
+      "sharpe": 0.6951225804851793,
+      "annual_turnover": 34.453707030021995,
+      "cumulative": 0.6360781691076027
+    },
+    "C1_gross": {
+      "days": 720,
+      "annual_return": 0.4375475762898231,
+      "max_drawdown": -0.3507147932263748,
+      "sharpe": 1.2626111877671597,
+      "annual_turnover": 32.04617238255806,
+      "cumulative": 1.8206501248809621
+    },
+    "C1_net_tick": {
+      "days": 720,
+      "annual_return": 0.25001840830268507,
+      "max_drawdown": -0.37285875709074157,
+      "sharpe": 0.8429705214311813,
+      "annual_turnover": 31.877516075809652,
+      "cumulative": 0.8919254735743893
+    }
+  },
+  "stale20_ALL": {
+    "C0_gross": {
+      "days": 720,
+      "annual_return": 0.37803249478818324,
+      "max_drawdown": -0.36150338390450154,
+      "sharpe": 1.1483137655921039,
+      "annual_turnover": 34.750101034549324,
+      "cumulative": 1.4996785726718942
+    },
+    "C0_net_tick": {
+      "days": 720,
+      "annual_return": 0.1863057994793289,
+      "max_drawdown": -0.3921379613407544,
+      "sharpe": 0.6903269835804157,
+      "annual_turnover": 34.483355830944085,
+      "cumulative": 0.6292601628490451
+    },
+    "C1_gross": {
+      "days": 720,
+      "annual_return": 0.4350985009488497,
+      "max_drawdown": -0.3507147932263748,
+      "sharpe": 1.2569842626669654,
+      "annual_turnover": 32.07261138894624,
+      "cumulative": 1.8069421326805606
+    },
+    "C1_net_tick": {
+      "days": 720,
+      "annual_return": 0.24867877946565664,
+      "max_drawdown": -0.37285875709074157,
+      "sharpe": 0.8394916851718247,
+      "annual_turnover": 31.905308377611505,
+      "cumulative": 0.8861382295703684
+    }
+  }
+}

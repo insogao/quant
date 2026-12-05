@@ -1,0 +1,75 @@
+{
+  "approved_by": "\u67b6\u6784\u5e08",
+  "conditional": true,
+  "approved_utc": "2026-11-30T18:45:27.457648+00:00",
+  "approved_local": "2026-12-01T02:45:27.457668+08:00",
+  "scope": "grid_E",
+  "size": "1M",
+  "fold": 2025,
+  "horizon": 5,
+  "engineering": "engineering_v2",
+  "protocol": "v1.2",
+  "dtype": "float16",
+  "source_sha256": "f6d6c51e5bd56e467b2b0d3640134844d02b301e71568bb12b937409995bdc4e",
+  "protocol_sha256": "11bd6d9ded77fb629ff3d22ab3ce8f1db5f22015977da39cb643e11b71497112",
+  "prereg_sha256": "cf92287cbf12df6435c0ce37af47ecaef34979d53e9cfdf4deecd23af5b2062a",
+  "queue_sha256": "0bfefac66542526ef8ec3a6fa99cf4c81a79179a1c80e0418a52899b9415dc63",
+  "jobs": 27,
+  "tests_passed": 120,
+  "test_log_sha256": "664457f1644b1ec4b1ac4c7e0797ab1b8c0aae827b3bf46c183b1003c1457481",
+  "cache16_gate_sha256": "e2e3e0d1a003eadb429359ec5b7b0b91dbac0ebc6261af6a3a41f33de323a0c0",
+  "cache": "content addressed shared; float16 on disk, FP32/BF16 compute",
+  "disk_gate": {
+    "passed": true,
+    "free_bytes": 45399044096,
+    "additional_bytes": 17265565278,
+    "reserve_bytes": 21474836480,
+    "remaining_bytes": 28133478818,
+    "shortfall_bytes": 0,
+    "distinct_encoder_upper_bound": 10,
+    "cache_groups": {
+      "pre_25": [
+        "pre_25_F1"
+      ],
+      "pre_50": [
+        "pre_50_F1"
+      ],
+      "pre_100": [
+        "pre_100_F1",
+        "K60",
+        "rank_loss"
+      ],
+      "random_20261128_15_False": [
+        "random_frozen_F1"
+      ],
+      "pre_no_scale": [
+        "no_scale"
+      ],
+      "pre_patch5": [
+        "patch5"
+      ],
+      "pre_100_s20261129": [
+        "pre_100_F1_s20261129"
+      ],
+      "random_20261129_15_False": [
+        "random_frozen_F1_s20261129"
+      ],
+      "pre_100_s20261130": [
+        "pre_100_F1_s20261130"
+      ],
+      "random_20261130_15_False": [
+        "random_frozen_F1_s20261130"
+      ]
+    },
+    "reused_groups": [],
+    "rows_per_cache": 5756879,
+    "bytes_per_f16_cache": 1511808163,
+    "test_access": false
+  },
+  "maximum_queue_tree_gib": 12,
+  "child_tree_guard_gib": 11,
+  "checkpoint_seconds": 1200,
+  "test_access": false,
+  "holdout_access": false,
+  "stop_before": "10M research grid"
+}

@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-01T01:51:28.256822+00:00",
+  "sources": {
+    "research_reframe\\benchmark.py": "39e8cf4a89c8bc5a23f45ba4dbc577f9a255705c96a0215afa291657d1ef5e9b",
+    "research_reframe\\confirm\\__init__.py": "c4149c3c10cdc6732c30cd4bc16451170fe379590aa874af9bcd3e0d8064f79f",
+    "research_reframe\\confirm\\core.py": "232b6e57384d4f30debdab1efbf2f688d85f55e8d1fdbc5c9b34120ae5a516a3",
+    "research_reframe\\confirm\\historical.py": "4cae2095122144f15be3108eedabb7fa80d2ec00922cf22883c51cebd7a4eec8",
+    "research_reframe\\confirm\\PREREG_CONFIRM.md": "20427b0d94f570f4b8ea7c35dbb1efa5db5f25b482b5700147c03a7ce997791f",
+    "research_reframe\\confirm\\register.py": "61ea67b8c4013fa168c6e12008ff6049ad6b6aaf1f74a37f3342d086a5c0247b",
+    "research_reframe\\confirm\\replay.py": "1ec8dd8bca8d6aabfa6f69e61d26279ff090974a1a5795c5799da9aa8acd07e5",
+    "research_reframe\\confirm\\run.py": "41252521a2213c7bb2a14d736c3267c152360fac1967c293f756d3c319a504aa",
+    "research_reframe\\confirm\\sealed_interface.py": "f4dff7395b3780c9c3d486a591deee68aefbd0d570ec74675c4f2c0e02e86544",
+    "research_reframe\\confirm\\test_confirm.py": "585b3243656cb7f58ceefe2975e8335c0714997935a2e41a990169ce9449ee0b",
+    "research_reframe\\dataset.py": "bf7183aa9113c78f9eeb5b0d28b8858a5c18c65921510ef00f54e24d22eeee4a",
+    "research_reframe\\decision.py": "9711089cb716896ac0cb766731a46a7b52189788c07ae41b24180e76fbdfa531",
+    "research_reframe\\decision_v2.py": "2619af29ebc5e5b351129e3e2ddecb7cb75c5ce3da568bbedc6f73c77d3e088d",
+    "research_reframe\\p0\\common.py": "5eb0dab5045c12b39d7cfde2adfbee0c154bf9f8f8e377f9c904971371dda94c",
+    "research_reframe\\s1\\s1_common.py": "b03710708c3edf11e3143af406ac1c41180cd86428fc9956327a4f44bfa26810",
+    "research_reframe\\s1\\s1_daily.py": "b71ef6a0b40c30e8bc8827fd89ac24875e47aa8a8f16b7cf1de7f49629475b5b",
+    "research_reframe\\s4\\s4o_overlay.py": "b1e5c9606f78ce51c9ab9472b74a090c3e0f2b08863abdc124c2b3261a1e08bc",
+    "research_reframe\\s5\\s5a_daily.py": "57e0916f04d80637935d7d042fd8070b03e75af1a3f32959c7b77bac2e0855a2"
+  },
+  "model_audit_sha256": "d50b18930ac066eeccf97bd0d70e20641e04aa88923bc88608522dac86948a27",
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "no_confirmation_run": true
+}

@@ -1,0 +1,16 @@
+{
+  "rows": 8071541,
+  "symbols": 5799,
+  "first": "2020-01-02",
+  "last": "2026-09-30",
+  "factor_known_symbols": 5799,
+  "suspect_days_without_factor": 0,
+  "gap_flags_on_factor_known": 48138,
+  "factor_events": 27397,
+  "hits": 3238,
+  "gap_precision": 0.06726494661182433,
+  "gap_recall": 0.11818812278716648,
+  "partial_days_under_200_bars": 0,
+  "unchanged_zero_amount_days": 15339,
+  "codes_absent_after_2024": 128
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "stage": "2021-12_1.65M_K1_w256_d2_b8",
+    "sec_per_epoch": 1.76,
+    "mean_gpu_util": 79.3,
+    "peak_vram_gib": 1.07,
+    "pass_ge70": true
+  },
+  {
+    "stage": "2021-12_1.65M_K1_w512_d4_b8",
+    "sec_per_epoch": 5.03,
+    "mean_gpu_util": 99.0,
+    "peak_vram_gib": 1.93,
+    "pass_ge70": true
+  },
+  {
+    "stage": "2021-12_1.65M_K8_w256_d2_b2",
+    "sec_per_epoch": 13.94,
+    "mean_gpu_util": 98.7,
+    "peak_vram_gib": 1.99,
+    "pass_ge70": true
+  },
+  {
+    "stage": "2021-12_1.65M_K8_w256_d2_b1",
+    "sec_per_epoch": 13.87,
+    "mean_gpu_util": 97.2,
+    "peak_vram_gib": 1.3,
+    "pass_ge70": true
+  },
+  {
+    "stage": "2024-01_4.18M_K1_w256_d2_b8",
+    "sec_per_epoch": 4.31,
+    "mean_gpu_util": 96.6,
+    "peak_vram_gib": 2.03,
+    "pass_ge70": true
+  },
+  {
+    "stage": "2024-01_4.18M_K1_w512_d4_b8",
+    "sec_per_epoch": 12.8,
+    "mean_gpu_util": 99.1,
+    "peak_vram_gib": 3.02,
+    "pass_ge70": true
+  }
+]

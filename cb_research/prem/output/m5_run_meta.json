@@ -1,0 +1,97 @@
+{
+  "months": [
+    {
+      "month": "2025-12",
+      "qmt_files": 8897,
+      "cb_5m_rows": 356750,
+      "stk_5m_rows": 419308,
+      "joined_5m_rows": 356692,
+      "main_eligible_rows": 355094,
+      "rss_gb": 0.758
+    },
+    {
+      "month": "2026-01",
+      "qmt_files": 7557,
+      "cb_5m_rows": 306585,
+      "stk_5m_rows": 351027,
+      "joined_5m_rows": 306488,
+      "main_eligible_rows": 304776,
+      "rss_gb": 0.758
+    },
+    {
+      "month": "2026-02",
+      "qmt_files": 5202,
+      "cb_5m_rows": 209411,
+      "stk_5m_rows": 239226,
+      "joined_5m_rows": 209375,
+      "main_eligible_rows": 208273,
+      "rss_gb": 0.743
+    },
+    {
+      "month": "2026-03",
+      "qmt_files": 7881,
+      "cb_5m_rows": 315327,
+      "stk_5m_rows": 371204,
+      "joined_5m_rows": 315294,
+      "main_eligible_rows": 313950,
+      "rss_gb": 0.769
+    },
+    {
+      "month": "2026-04",
+      "qmt_files": 7097,
+      "cb_5m_rows": 282108,
+      "stk_5m_rows": 338424,
+      "joined_5m_rows": 282033,
+      "main_eligible_rows": 279317,
+      "rss_gb": 0.769
+    },
+    {
+      "month": "2026-05",
+      "qmt_files": 5911,
+      "cb_5m_rows": 236941,
+      "stk_5m_rows": 274399,
+      "joined_5m_rows": 236837,
+      "main_eligible_rows": 229976,
+      "rss_gb": 0.763
+    },
+    {
+      "month": "2026-06",
+      "qmt_files": 6560,
+      "cb_5m_rows": 260903,
+      "stk_5m_rows": 324378,
+      "joined_5m_rows": 260901,
+      "main_eligible_rows": 250915,
+      "rss_gb": 0.776
+    },
+    {
+      "month": "2026-07",
+      "qmt_files": 7045,
+      "cb_5m_rows": 282703,
+      "stk_5m_rows": 347013,
+      "joined_5m_rows": 282678,
+      "main_eligible_rows": 274294,
+      "rss_gb": 0.787
+    },
+    {
+      "month": "2026-08",
+      "qmt_files": 6459,
+      "cb_5m_rows": 255950,
+      "stk_5m_rows": 305784,
+      "joined_5m_rows": 255920,
+      "main_eligible_rows": 250996,
+      "rss_gb": 0.786
+    },
+    {
+      "month": "2026-09",
+      "qmt_files": 6508,
+      "cb_5m_rows": 258317,
+      "stk_5m_rows": 303749,
+      "joined_5m_rows": 258262,
+      "main_eligible_rows": 254382,
+      "rss_gb": 0.794
+    }
+  ],
+  "total_joined_bars": 2764480,
+  "main_eligible_bars": 2721973,
+  "peak_rss_gb": 0.794
+}

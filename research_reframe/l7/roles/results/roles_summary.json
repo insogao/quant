@@ -1,0 +1,126 @@
+{
+  "trial_family": "l7_roles",
+  "timestamp_utc": "2026-12-03T08:21:29.996313+00:00",
+  "max_date_read": "2024-12-31",
+  "test_access": false,
+  "holdout_access": false,
+  "code_sha256": "d59ec1fc15cf",
+  "peak_rss_gib": 3.626,
+  "elapsed_seconds": 81.91,
+  "audits": {
+    "index": {
+      "files_read": [
+        "D:\\quant\\cb_quant_db\\data\\parquet\\index_daily\\source=pytdxdata\\year=2018\\month=08\\part-0000.parquet"
+      ],
+      "n_rows_pre_dedup": 3082,
+      "n_rows_post_dedup": 3082,
+      "n_dups_removed": 0,
+      "min_date": "2018-08-24",
+      "max_date": "2024-12-31",
+      "symbols": [
+        "sh000001",
+        "sh000300"
+      ]
+    },
+    "stock": {
+      "min_date": "2018-01-02",
+      "max_date": "2024-12-31",
+      "n_trading_days": 1699,
+      "n_stock_days": 7433467,
+      "n_symbols": 5574,
+      "n_valid_ret_1d": 7423811,
+      "n_2020_01_02_valid_ret": 3738,
+      "panel_clean_audits": {
+        "2020": {
+          "n_raw": 952286,
+          "n_b_share_dropped": 0,
+          "n_pre_bse_dropped": 3294,
+          "n_recode_dropped": 243,
+          "n_exact_dup_dropped": 0,
+          "n_clean": 948749
+        },
+        "2021": {
+          "n_raw": 1074324,
+          "n_b_share_dropped": 0,
+          "n_pre_bse_dropped": 10899,
+          "n_recode_dropped": 58,
+          "n_exact_dup_dropped": 0,
+          "n_clean": 1063367
+        },
+        "2022": {
+          "n_raw": 1174615,
+          "n_b_share_dropped": 0,
+          "n_pre_bse_dropped": 0,
+          "n_recode_dropped": 0,
+          "n_exact_dup_dropped": 0,
+          "n_clean": 1174615
+        },
+        "2023": {
+          "n_raw": 1260206,
+          "n_b_share_dropped": 0,
+          "n_pre_bse_dropped": 0,
+          "n_recode_dropped": 0,
+          "n_exact_dup_dropped": 0,
+          "n_clean": 1260206
+        },
+        "2024": {
+          "n_raw": 1295448,
+          "n_b_share_dropped": 0,
+          "n_pre_bse_dropped": 0,
+          "n_recode_dropped": 0,
+          "n_exact_dup_dropped": 0,
+          "n_clean": 1295448
+        }
+      }
+    },
+    "groups": {
+      "n_groups_total": 98,
+      "group_type_counts": {
+        "special": 1,
+        "special_sensitivity": 1,
+        "sw_all": 32,
+        "sw_core": 32,
+        "sw_rest": 32
+      },
+      "min_date": "2018-08-27",
+      "max_date": "2024-12-31",
+      "sw_all_vs_market_daily_n": 45610,
+      "sw_all_vs_market_daily_mae": 0.0,
+      "sw_all_vs_market_daily_max_diff": 0.0,
+      "sw_all_vs_market_daily_corr": 1.0,
+      "market_daily_aw_mean_daily_pp": 0.3472723898341652,
+      "market_daily_ew_mean_daily_pp": 0.04346767296234386,
+      "market_daily_aw_minus_ew_daily_pp": 0.3038047168718212
+    }
+  },
+  "big6_sanity_verdict": {
+    "status": "PASS",
+    "sse_2020_2024_excess_pp": 1.1691260129949732,
+    "sse_2020_excess_pp": 1.0695689231823158,
+    "sse_2021_excess_pp": 1.0723977011268082,
+    "sse_2022_excess_pp": 1.3798469006079854,
+    "sse_2023_excess_pp": 0.46862897981796275,
+    "sse_2024_excess_pp": 1.6880969795019527,
+    "sse_2020_up_share": 6.0606060606060606,
+    "sse_2021_up_share": 26.666666666666668,
+    "sse_2022_up_share": 27.77777777777778,
+    "sse_2023_up_share": 31.818181818181817,
+    "sse_2024_up_share": 44.44444444444444,
+    "sse_2020_down_beta": 0.5076820099579531,
+    "sse_2024_down_beta": 0.3638675700739275,
+    "csi300_2020_2024_excess_pp": 1.254925539711269,
+    "csi300_2020_up_share": 7.6923076923076925,
+    "csi300_2024_up_share": 43.333333333333336,
+    "csi300_2024_down_beta": 0.34945931935709273
+  },
+  "n_figures": 22,
+  "n_distinctive_spells_w120": 185,
+  "plain_conclusions": [
+    "**Big-6 State Banks sanity check (PASS):** On SSE (`sh000001`) `< -1%` days across 2020–2024, the six big state banks averaged `+1.17 pp` excess return over SSE, with annual down-day up-share rising monotonically from `6.1%` (2020) to `44.4%` (2024), and annual `down_beta` falling from `0.51` (2020) to `0.36` (2024). A similar shift appears relative to CSI 300 (`sh000300`, 2024 up-share `43.3%`, 2024 `down_beta = 0.35`).",
+    "**Low downside sensitivity (`W=120 down_beta < 0.5` vs SSE):** The longest persistent spells among Big-6 and SW-L1 sectors occurred in Big-6 State Banks 六大行 (836d), Construction 建筑装饰 (620000) (137d), Textiles 纺织服饰 (350000) (134d), Social Svc 社会服务 (460000) (131d), Utilities 公用事业 (410000) (128d), Conglom 综合 (510000) (126d).",
+    "**Negative down-beta (`W=120 down_beta < 0` vs SSE, `>=20d` contiguous):** Observed persistently in Utilities 公用事业 (410000) (94d), Utilities 公用事业 Rest (94d), Steel 钢铁 Rest (66d), Big-6 State Banks 六大行 (63d), Banks 银行 Core-10 (61d), Construction 建筑装饰 Rest (61d).",
+    "**Majority positive on severe down-days (`W=120 down_day_up_share > 50%` vs SSE, `>=40d` contiguous):** Observed persistently in Big-6 State Banks 六大行 (70d), Banks 银行 Core-10 (58d), Utilities 公用事业 (410000) (42d), Utilities 公用事业 Rest (42d).",
+    "**Crowded Core (Top-10) vs Rest (2022–2024 vs SSE, `W=120`):** In `25/31` SW-L1 sectors, the top-10 trailing-turnover core had a lower mean `down_beta` than the rest of the sector (median Core − Rest gap `-0.174`). Largest defensive Core − Rest gaps: Healthcare 医药生物 (370000) (-0.45), Power Equip 电力设备 (630000) (-0.42), Computers 计算机 (710000) (-0.36).",
+    "**Cross-sectional role persistence (`[t-120, t-1]` → `[t, t+20]`, `sw_all` vs SSE):** `up_beta`: ρ=+0.209 (t20=+7.44); `down_beta`: ρ=+0.146 (t20=+5.30); `downside_capture`: ρ=+0.246 (t20=+9.19); `down_day_up_share`: ρ=+0.110 (t20=+4.09); `down_day_excess_ret`: ρ=+0.283 (t20=+9.15). Across windows `W in {20, 60, 120}`, longer lookback windows (`W=60, 120`) generally yield higher out-of-sample rank correlation for downside role measures than `W=20`."
+  ]
+}

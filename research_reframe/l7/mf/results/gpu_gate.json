@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "samples_per_sec": 500094.91801045707,
+  "phases": {
+    "data_wait": 0.09258950002549682,
+    "host_to_device": 0.06188889990153257,
+    "forward": 0.432806199969491,
+    "backward": 0.27421880002657417,
+    "optimizer": 0.13426649998291396
+  },
+  "ic_bf16": 0.05965173544660358,
+  "ic_fp32": 0.05965339901264107,
+  "abs_ic_diff": 1.6635660374936245e-06,
+  "peak_vram_gib": 0.11615705490112305,
+  "rss_gib": 3.687,
+  "pca_meta": {
+    "n_train_dtau": 5820,
+    "raw_dim": 488,
+    "pca_dim": 20,
+    "explained_var_ratio": 0.6277123152833828
+  },
+  "param_audit": {
+    "MF-own": {
+      "total_params": 57877,
+      "cross_stock_params": 0,
+      "width": 212
+    },
+    "MF-lat": {
+      "total_params": 58449,
+      "cross_stock_params": 0,
+      "width": 208
+    },
+    "MF-owngroup": {
+      "total_params": 58997,
+      "cross_stock_params": 0,
+      "width": 196
+    },
+    "MF-full": {
+      "total_params": 58121,
+      "cross_stock_params": 2570,
+      "width": 202
+    },
+    "Placebo": {
+      "total_params": 58121,
+      "cross_stock_params": 2570,
+      "width": 202
+    }
+  }
+}

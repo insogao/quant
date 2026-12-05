@@ -1,0 +1,42 @@
+{
+  "margin_short_list_available_locally": false,
+  "margin_short_list_status": "UNKNOWN (本地无A股融资融券标的名单及历史券源库存数据)",
+  "buckets": {
+    "Bottom50": {
+      "sg0_small_liq_share": 0.061755952380952384,
+      "sg1_mid_liq_share": 0.15395833333333334,
+      "sg2_large_liq_share": 0.7842857142857143,
+      "median_daily_amount_rmb": 567127424.0,
+      "mean_daily_amount_rmb": 876053714.2857143,
+      "price_lt5_share": 0.10541666666666667,
+      "price_lt3_share": 0.03297619047619048,
+      "star_share": 0.056577380952380955,
+      "chinext_share": 0.3795833333333334,
+      "bse_share": 0.03107142857142857
+    },
+    "Market": {
+      "sg0_small_liq_share": 0.3325487313017429,
+      "sg1_mid_liq_share": 0.3336601781504599,
+      "sg2_large_liq_share": 0.33379109054779715,
+      "median_daily_amount_rmb": 68375904.0,
+      "mean_daily_amount_rmb": 187061774.3690476,
+      "price_lt5_share": 0.1615499044408588,
+      "price_lt3_share": 0.05101649036027286,
+      "star_share": 0.10011239601821512,
+      "chinext_share": 0.24547157600800626,
+      "bse_share": 0.035437010152456386
+    },
+    "Top50": {
+      "sg0_small_liq_share": 0.855684523809524,
+      "sg1_mid_liq_share": 0.09601190476190477,
+      "sg2_large_liq_share": 0.04830357142857143,
+      "median_daily_amount_rmb": 21770874.0,
+      "mean_daily_amount_rmb": 50554460.940476194,
+      "price_lt5_share": 0.22232142857142861,
+      "price_lt3_share": 0.08154761904761905,
+      "star_share": 0.1275892857142857,
+      "chinext_share": 0.17672619047619045,
+      "bse_share": 0.08645833333333335
+    }
+  }
+}

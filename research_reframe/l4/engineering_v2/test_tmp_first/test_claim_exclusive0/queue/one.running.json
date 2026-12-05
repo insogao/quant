@@ -1,0 +1,9 @@
+{
+  "job": "one",
+  "argv": [
+    "-m",
+    "example"
+  ],
+  "status": "running",
+  "claimed_at": "2026-11-30T09:54:49.139863+00:00"
+}

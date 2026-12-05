@@ -1,0 +1,155 @@
+{
+  "all_controls_passed": false,
+  "gpu_gate": {
+    "passed": true,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "samples_per_sec": 379986.3615296171,
+    "epoch_seconds_500k": 1.315836699999636,
+    "phases": {
+      "data_wait": 0.16194829998130444,
+      "host_to_device": 0.16944040000089444,
+      "forward": 0.5765125000034459,
+      "backward": 0.22147349994338583,
+      "optimizer": 0.18235000003187452
+    },
+    "ic_bf16": 0.05310479422383019,
+    "ic_fp32": 0.05310312035380361,
+    "abs_ic_diff": 1.673870026579205e-06,
+    "max_abs_pred_diff": 0.0051010847091674805,
+    "peak_vram_gib": 0.12261247634887695,
+    "rss_gib": 3.331,
+    "pca_meta": {
+      "n_train_dtau": 2916,
+      "raw_dim": 488,
+      "pca_dim": 20,
+      "explained_var_ratio": 0.6420851092773135
+    },
+    "param_audit": {
+      "MF-own": {
+        "total_params": 57877,
+        "cross_stock_params": 0,
+        "width": 212
+      },
+      "MF-lat": {
+        "total_params": 58449,
+        "cross_stock_params": 0,
+        "width": 208
+      },
+      "MF-owngroup": {
+        "total_params": 58997,
+        "cross_stock_params": 0,
+        "width": 196
+      },
+      "MF-full": {
+        "total_params": 59988,
+        "cross_stock_params": 3937,
+        "width": 190
+      },
+      "Placebo": {
+        "total_params": 59988,
+        "cross_stock_params": 3937,
+        "width": 190
+      }
+    }
+  },
+  "pc1_passed": true,
+  "pc1_curve": [
+    {
+      "strength": 0.05,
+      "ic_own": 0.01671089133643785,
+      "ic_owngroup": 0.03625795666288049,
+      "delta": 0.01954706532644264,
+      "se": 0.0004947814189815979,
+      "hac_t": 39.50646604045097,
+      "p_two": 0.0
+    },
+    {
+      "strength": 0.15,
+      "ic_own": 0.05254828954913725,
+      "ic_owngroup": 0.11138141210840348,
+      "delta": 0.05883312255926623,
+      "se": 0.0010507542499265563,
+      "hac_t": 55.99132486342876,
+      "p_two": 0.0
+    },
+    {
+      "strength": 0.3,
+      "ic_own": 0.10332508059850448,
+      "ic_owngroup": 0.21441869321942142,
+      "delta": 0.11109361262091691,
+      "se": 0.0018487800255241693,
+      "hac_t": 60.09022765670537,
+      "p_two": 0.0
+    },
+    {
+      "strength": 0.5,
+      "ic_own": 0.16123144986174062,
+      "ic_owngroup": 0.33039702034680396,
+      "delta": 0.16916557048506325,
+      "se": 0.002598144189510935,
+      "hac_t": 65.11015484360256,
+      "p_two": 0.0
+    }
+  ],
+  "pc2_descriptive": {
+    "descriptive_only": true,
+    "strength": 0.3,
+    "ic_own": 0.0076490901352131045,
+    "ic_owngroup": 0.03381438817728774,
+    "delta": 0.026165298042074642,
+    "se": 0.0013671009162650857,
+    "hac_t": 19.13925865367579
+  },
+  "negctrl_shuffle_passed": true,
+  "negctrl_shuffle_ic": {
+    "MF-own": {
+      "mean_ic": 3.6807887245414645e-05,
+      "se": 0.000214833418455526,
+      "hac_t": 0.17133222340375537,
+      "passed": true
+    },
+    "MF-lat": {
+      "mean_ic": 0.00023540730350031115,
+      "se": 0.00018822251613844363,
+      "hac_t": 1.2506862001948886,
+      "passed": true
+    },
+    "MF-owngroup": {
+      "mean_ic": 5.49697056696192e-06,
+      "se": 0.00026475179283183027,
+      "hac_t": 0.020762732173275907,
+      "passed": true
+    },
+    "MF-full": {
+      "mean_ic": 0.0002694995823597993,
+      "se": 0.00023851265997323133,
+      "hac_t": 1.1299173066538508,
+      "passed": true
+    }
+  },
+  "negctrl_shuffle_pairs": {
+    "MF-owngroup_minus_MF-own": {
+      "delta": -3.131091667845278e-05,
+      "se": 0.00026513948756201746,
+      "hac_t": -0.11809224256394099,
+      "passed": true
+    },
+    "MF-full_minus_MF-lat": {
+      "delta": 3.409227885948816e-05,
+      "se": 0.00025564917599170807,
+      "hac_t": 0.1333557158056083,
+      "passed": true
+    }
+  },
+  "negctrl_swap_passed": false,
+  "negctrl_swap": {
+    "ic_lat": 0.05739699808646479,
+    "ic_full_swapped": 0.05199727966172175,
+    "delta": -0.005399718424743049,
+    "se": 0.0010285412010143883,
+    "hac_t": -5.249880529256029,
+    "p_two": 1.521978875726385e-07,
+    "passed": false
+  },
+  "elapsed_seconds": 644.9440209999884
+}

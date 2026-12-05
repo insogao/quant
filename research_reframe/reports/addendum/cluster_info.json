@@ -1,0 +1,23 @@
+{
+  "all360": {
+    "N_selection": 360,
+    "N_eff": 104,
+    "silhouette": 0.5708567134217535,
+    "cluster_daily_sharpe_variance": 0.020909070041929094,
+    "eigen_participation_N_eff": 2.394382303015722
+  },
+  "net180": {
+    "N_selection": 180,
+    "N_eff": 61,
+    "silhouette": 0.5755140145361989,
+    "cluster_daily_sharpe_variance": 0.018414061831948207,
+    "eigen_participation_N_eff": 2.5140862765136407
+  },
+  "matched18": {
+    "N_selection": 18,
+    "N_eff": 9,
+    "silhouette": 0.378575005232227,
+    "cluster_daily_sharpe_variance": 0.0036364904099667568,
+    "eigen_participation_N_eff": 1.6913315312201904
+  }
+}

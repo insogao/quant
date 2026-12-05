@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "2a39c70ee201417a747c2e0d0577407c9330e05d9bc1664053642b5e7188b6a6",
+  "rows": 26661,
+  "days": 5,
+  "precision": "FP32, TF32 disabled",
+  "maximum_absolute_difference": 2.384185791015625e-07,
+  "old_ic": -0.01898713782429695,
+  "new_ic": -0.018987026065587997,
+  "ic_difference": 1.1175870895385742e-07
+}

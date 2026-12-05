@@ -1,0 +1,58 @@
+{
+  "pit_conversion_validation": {
+    "jsl_total_window": 475,
+    "jsl_observable_in_va": 462,
+    "jsl_unobservable_delisted_or_neeq": 13,
+    "lag0_match_non_div_down_count": 462,
+    "lag0_match_non_div_down_rate_all": 0.9726315789473684,
+    "lag0_match_non_div_down_rate_observable": 1.0,
+    "lag0_match_down_rev_3pct_count": 448,
+    "lag0_match_down_rev_3pct_rate_observable": 0.9696969696969697,
+    "lag0_match_jsl_ge3pct_count": 448,
+    "lag0_match_jsl_ge3pct_total": 450,
+    "lag0_match_jsl_ge3pct_rate": 0.9955555555555555,
+    "jsl_misclassified_as_dividend": 0,
+    "price_exact_001_count": 462,
+    "price_exact_001_rate_observable": 1.0,
+    "minute_window_jsl_total": 68,
+    "minute_window_jsl_observable": 68,
+    "minute_window_matched_non_div_down": 68,
+    "minute_window_matched_down_rev_3pct": 67,
+    "our_down_revision_total": 507,
+    "our_down_revision_in_jsl": 448,
+    "our_down_revision_precision_vs_jsl": 0.883629191321499,
+    "step_type_counts": {
+      "dividend_bonus": 2595,
+      "small_non_div_down": 578,
+      "down_revision": 507,
+      "upward_adjustment": 400
+    },
+    "spurious_total_dropped": 1044,
+    "spurious_upward_dropped": 462,
+    "spurious_downward_dropped": 568,
+    "pit_cp_coverage_rate": 0.9975580028166952
+  },
+  "redeem_clause_summary": {
+    "total_bonds": 1068,
+    "parsed_m_of_n": 1042,
+    "parsed_all_n": 11,
+    "default_fallback": 15,
+    "top_specs": {
+      "30/15/130%": 989,
+      "30/20/130%": 49,
+      "30/15/120%": 10,
+      "20/20/130%": 7,
+      "30/30/130%": 3,
+      "30/15/125%": 3,
+      "20/10/130%": 2,
+      "20/20/125%": 1,
+      "30/10/125%": 1,
+      "30/10/130%": 1
+    },
+    "panel_rows": 696561,
+    "panel_bonds": 960,
+    "panel_call_triggered_rows": 75233,
+    "panel_call_triggered_bonds": 655
+  },
+  "rss_gb": 0.789
+}

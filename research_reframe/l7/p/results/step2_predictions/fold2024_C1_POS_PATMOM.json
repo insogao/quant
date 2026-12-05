@@ -1,0 +1,233 @@
+{
+  "stage": "l7_p2",
+  "fold": 2024,
+  "validation_year": 2023,
+  "group": "C1_POS+PATMOM",
+  "n_features": 99,
+  "n_base_features": 74,
+  "n_extra_features": 25,
+  "selected_params": {
+    "num_leaves": 63,
+    "min_child_samples": 200
+  },
+  "best_iteration": 58,
+  "validation_rankic_all": 0.10535179951743186,
+  "validation_rankic_ex": 0.10498655665653153,
+  "extra_gain_share": 0.2648165678057757,
+  "block_gain_shares": {
+    "L3_74": 0.7351834321942242,
+    "POS_15": 0.20828237789459345,
+    "MKT6_6": 0.0,
+    "PATMOM_MKT_5": 0.04166472242584438,
+    "PATMOM_IND_5": 0.014869467485337911,
+    "PATMOM_ALL": 0.056534189911182295
+  },
+  "extra_importance": [
+    {
+      "feature": "pos_range_5",
+      "gain": 71.32795000076294,
+      "gain_share": 0.006257691919445721
+    },
+    {
+      "feature": "pos_high_5",
+      "gain": 60.6331707239151,
+      "gain_share": 0.005319425309228121
+    },
+    {
+      "feature": "pos_ma_5",
+      "gain": 71.57147979736328,
+      "gain_share": 0.006279057098738185
+    },
+    {
+      "feature": "pos_range_20",
+      "gain": 246.15963900089264,
+      "gain_share": 0.02159589871646508
+    },
+    {
+      "feature": "pos_high_20",
+      "gain": 150.5253291130066,
+      "gain_share": 0.013205778879840147
+    },
+    {
+      "feature": "pos_ma_20",
+      "gain": 226.01850068569183,
+      "gain_share": 0.019828890993936636
+    },
+    {
+      "feature": "pos_range_60",
+      "gain": 159.0537703037262,
+      "gain_share": 0.013953989890027082
+    },
+    {
+      "feature": "pos_high_60",
+      "gain": 170.64813029766083,
+      "gain_share": 0.014971177862545757
+    },
+    {
+      "feature": "pos_ma_60",
+      "gain": 318.1755402088165,
+      "gain_share": 0.02791394547170768
+    },
+    {
+      "feature": "pos_range_120",
+      "gain": 146.0785596370697,
+      "gain_share": 0.012815658128901551
+    },
+    {
+      "feature": "pos_high_120",
+      "gain": 90.65038967132568,
+      "gain_share": 0.007952874166926052
+    },
+    {
+      "feature": "pos_ma_120",
+      "gain": 193.23550033569336,
+      "gain_share": 0.016952796610414086
+    },
+    {
+      "feature": "pos_range_250",
+      "gain": 155.432981133461,
+      "gain_share": 0.013636333443535311
+    },
+    {
+      "feature": "pos_high_250",
+      "gain": 134.09418988227844,
+      "gain_share": 0.011764254103222911
+    },
+    {
+      "feature": "pos_ma_250",
+      "gain": 180.48985946178436,
+      "gain_share": 0.015834605299659125
+    },
+    {
+      "feature": "patmom_P1_mkt",
+      "gain": 74.90190994739532,
+      "gain_share": 0.006571239978491648
+    },
+    {
+      "feature": "patmom_P2_mkt",
+      "gain": 308.6992199420929,
+      "gain_share": 0.027082575822663765
+    },
+    {
+      "feature": "patmom_P3_mkt",
+      "gain": 33.27594995498657,
+      "gain_share": 0.002919341480344976
+    },
+    {
+      "feature": "patmom_P5_mkt",
+      "gain": 35.24903964996338,
+      "gain_share": 0.003092443152837539
+    },
+    {
+      "feature": "patmom_P6_mkt",
+      "gain": 22.786879777908325,
+      "gain_share": 0.001999121991506455
+    },
+    {
+      "feature": "patmom_P1_ind",
+      "gain": 14.5871901512146,
+      "gain_share": 0.0012797527748336724
+    },
+    {
+      "feature": "patmom_P2_ind",
+      "gain": 32.96370983123779,
+      "gain_share": 0.002891948256520534
+    },
+    {
+      "feature": "patmom_P3_ind",
+      "gain": 66.68680000305176,
+      "gain_share": 0.005850517917707242
+    },
+    {
+      "feature": "patmom_P5_ind",
+      "gain": 25.760680198669434,
+      "gain_share": 0.00226001729079435
+    },
+    {
+      "feature": "patmom_P6_ind",
+      "gain": 29.490410089492798,
+      "gain_share": 0.0025872312454821114
+    }
+  ],
+  "train_rows": 366592,
+  "valid_rows": 1163853,
+  "seconds": 24.63731810000172,
+  "trials": [
+    {
+      "params": {
+        "num_leaves": 15,
+        "min_child_samples": 200
+      },
+      "validation_rankic_all": 0.10498919637942751,
+      "validation_rankic_ex": 0.10460889496901553,
+      "best_iteration": 218,
+      "extra_gain_share": 0.28482877966930464,
+      "block_gain_shares": {
+        "L3_74": 0.7151712203306954,
+        "POS_15": 0.21159791297499947,
+        "MKT6_6": 0.0,
+        "PATMOM_MKT_5": 0.05101504859773298,
+        "PATMOM_IND_5": 0.022215818096572176,
+        "PATMOM_ALL": 0.07323086669430516
+      },
+      "seconds": 7.204023700000107
+    },
+    {
+      "params": {
+        "num_leaves": 15,
+        "min_child_samples": 2000
+      },
+      "validation_rankic_all": 0.10435007663024265,
+      "validation_rankic_ex": 0.10402447825305591,
+      "best_iteration": 166,
+      "extra_gain_share": 0.2805250175523883,
+      "block_gain_shares": {
+        "L3_74": 0.7194749824476117,
+        "POS_15": 0.2386555729518825,
+        "MKT6_6": 0.0,
+        "PATMOM_MKT_5": 0.03567296760556796,
+        "PATMOM_IND_5": 0.006196476994937849,
+        "PATMOM_ALL": 0.04186944460050581
+      },
+      "seconds": 6.659699299998465
+    },
+    {
+      "params": {
+        "num_leaves": 63,
+        "min_child_samples": 200
+      },
+      "validation_rankic_all": 0.10535179951743186,
+      "validation_rankic_ex": 0.10498655665653153,
+      "best_iteration": 58,
+      "extra_gain_share": 0.2648165678057757,
+      "block_gain_shares": {
+        "L3_74": 0.7351834321942242,
+        "POS_15": 0.20828237789459345,
+        "MKT6_6": 0.0,
+        "PATMOM_MKT_5": 0.04166472242584438,
+        "PATMOM_IND_5": 0.014869467485337911,
+        "PATMOM_ALL": 0.056534189911182295
+      },
+      "seconds": 5.291035599999304
+    },
+    {
+      "params": {
+        "num_leaves": 63,
+        "min_child_samples": 2000
+      },
+      "validation_rankic_all": 0.10428586562416332,
+      "validation_rankic_ex": 0.10400051388310547,
+      "best_iteration": 49,
+      "extra_gain_share": 0.25111264605632,
+      "block_gain_shares": {
+        "L3_74": 0.74888735394368,
+        "POS_15": 0.22783481721511106,
+        "MKT6_6": 0.0,
+        "PATMOM_MKT_5": 0.020607221445211384,
+        "PATMOM_IND_5": 0.0026706073959975774,
+        "PATMOM_ALL": 0.02327782884120896
+      },
+      "seconds": 5.094712499998423
+    }
+  ]
+}

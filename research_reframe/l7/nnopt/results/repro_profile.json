@@ -1,0 +1,95 @@
+{
+  "reproduction": {
+    "L0_frozen_C1_POS": {
+      "ic_all": 0.11216725424456518,
+      "t_all": 11.927073034464152,
+      "ic_ex": 0.11178704568755708,
+      "t_ex": 11.844579924768048,
+      "n_days": 672
+    },
+    "L1_annual_c1pos_sub1024": {
+      "ic_all": 0.11050959814785204,
+      "t_all": 12.790073952468603,
+      "ic_ex": 0.11019042193019399,
+      "t_ex": 12.711821537733687,
+      "n_days": 720,
+      "rank_corr_vs_L0": 0.9084097984769175,
+      "delta_ic_all_vs_L0": -0.0016576560967131448,
+      "delta_ic_ex_vs_L0": -0.0015966237573630943,
+      "fold_train_rows": [
+        245760,
+        369664,
+        493568
+      ],
+      "fold_secs": [
+        3.52,
+        4.04,
+        4.9
+      ]
+    },
+    "L1_annual_all_names": {
+      "ic_all": 0.11440563151711657,
+      "t_all": 13.144307452122568,
+      "ic_ex": 0.11404855204472342,
+      "t_ex": 13.054559490601955,
+      "n_days": 720,
+      "rank_corr_vs_L0": 0.8707218502227191,
+      "delta_ic_all_vs_L0": 0.002238377272551384,
+      "delta_ic_ex_vs_L0": 0.0022615063571663346,
+      "fold_train_rows": [
+        1752378,
+        2921095,
+        4177559
+      ],
+      "fold_secs": [
+        12.88,
+        21.77,
+        31.37
+      ]
+    }
+  },
+  "profile_all_names_2024_12": [
+    {
+      "window": "3m",
+      "train_rows": 277968,
+      "load_sec": 0.02,
+      "fit_sec_200trees": 2.34,
+      "total_sec": 2.36,
+      "rss_gib": 3.99
+    },
+    {
+      "window": "6m",
+      "train_rows": 619413,
+      "load_sec": 0.04,
+      "fit_sec_200trees": 4.83,
+      "total_sec": 4.87,
+      "rss_gib": 4.1
+    },
+    {
+      "window": "12m",
+      "train_rows": 1249518,
+      "load_sec": 0.07,
+      "fit_sec_200trees": 10.3,
+      "total_sec": 10.36,
+      "rss_gib": 4.35
+    },
+    {
+      "window": "expanding",
+      "train_rows": 5352628,
+      "load_sec": 0.35,
+      "fit_sec_200trees": 52.67,
+      "total_sec": 53.02,
+      "rss_gib": 5.76
+    }
+  ],
+  "projections": {
+    "l1_selection_min": 44.5,
+    "l1_monthly_8w_min": 94.7,
+    "l1_weekly_3w_min": 104.2,
+    "l1_total_hours": 4.06,
+    "cap_6h_triggered": false,
+    "fallback_applied": "NONE (well within 6.0h cap)"
+  },
+  "elapsed_sec": 163.57,
+  "rss_gib": 3.99
+}

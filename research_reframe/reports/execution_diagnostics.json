@@ -1,0 +1,194 @@
+{
+  "L0_N50_H1": {
+    "blocked_buy": 25,
+    "blocked_sell": 382,
+    "stale_writeoffs": 28,
+    "trades": 40022,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 0
+  },
+  "L0_N100_H1": {
+    "blocked_buy": 55,
+    "blocked_sell": 770,
+    "stale_writeoffs": 37,
+    "trades": 70193,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 76559
+  },
+  "L1_N50_H1": {
+    "blocked_buy": 1723,
+    "blocked_sell": 248,
+    "stale_writeoffs": 16,
+    "trades": 40173,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 31752
+  },
+  "L1_N100_H1": {
+    "blocked_buy": 2115,
+    "blocked_sell": 197,
+    "stale_writeoffs": 15,
+    "trades": 72685,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 0
+  },
+  "L2_N50_H1": {
+    "blocked_buy": 1692,
+    "blocked_sell": 106,
+    "stale_writeoffs": 16,
+    "trades": 51582,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 23665
+  },
+  "L2_N100_H1": {
+    "blocked_buy": 1862,
+    "blocked_sell": 168,
+    "stale_writeoffs": 16,
+    "trades": 87079,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 43679
+  },
+  "L2raw_N50_H1": {
+    "blocked_buy": 1468,
+    "blocked_sell": 126,
+    "stale_writeoffs": 18,
+    "trades": 50156,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 26410
+  },
+  "L2raw_N100_H1": {
+    "blocked_buy": 1595,
+    "blocked_sell": 130,
+    "stale_writeoffs": 22,
+    "trades": 84802,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 46950
+  },
+  "L3_N50_H1": {
+    "blocked_buy": 1594,
+    "blocked_sell": 110,
+    "stale_writeoffs": 21,
+    "trades": 49181,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 0
+  },
+  "L3_N100_H1": {
+    "blocked_buy": 1762,
+    "blocked_sell": 131,
+    "stale_writeoffs": 25,
+    "trades": 85991,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 0
+  },
+  "EW_N5799_H1": {
+    "blocked_buy": 2092,
+    "blocked_sell": 4120,
+    "stale_writeoffs": 156,
+    "trades": 184402,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 4199075
+  },
+  "EW_GROSS_N5799_H1": {
+    "blocked_buy": 6713,
+    "blocked_sell": 5598,
+    "stale_writeoffs": 220,
+    "trades": 11711969,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 0
+  },
+  "L0_N50_H5": {
+    "blocked_buy": 25,
+    "blocked_sell": 1278,
+    "stale_writeoffs": 199,
+    "trades": 60479,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 892
+  },
+  "L0_N100_H5": {
+    "blocked_buy": 55,
+    "blocked_sell": 1614,
+    "stale_writeoffs": 201,
+    "trades": 98818,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 28688
+  },
+  "L1_N50_H5": {
+    "blocked_buy": 2599,
+    "blocked_sell": 400,
+    "stale_writeoffs": 63,
+    "trades": 75440,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 7015
+  },
+  "L1_N100_H5": {
+    "blocked_buy": 2809,
+    "blocked_sell": 521,
+    "stale_writeoffs": 63,
+    "trades": 118201,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 119552
+  },
+  "L2_N50_H5": {
+    "blocked_buy": 1855,
+    "blocked_sell": 589,
+    "stale_writeoffs": 127,
+    "trades": 103462,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 3858
+  },
+  "L2_N100_H5": {
+    "blocked_buy": 1894,
+    "blocked_sell": 617,
+    "stale_writeoffs": 76,
+    "trades": 135558,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 148428
+  },
+  "L2raw_N50_H5": {
+    "blocked_buy": 1510,
+    "blocked_sell": 773,
+    "stale_writeoffs": 254,
+    "trades": 105365,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 0
+  },
+  "L2raw_N100_H5": {
+    "blocked_buy": 1602,
+    "blocked_sell": 829,
+    "stale_writeoffs": 187,
+    "trades": 134308,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 13563
+  },
+  "L3_N50_H5": {
+    "blocked_buy": 1701,
+    "blocked_sell": 1359,
+    "stale_writeoffs": 197,
+    "trades": 107458,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 0
+  },
+  "L3_N100_H5": {
+    "blocked_buy": 1764,
+    "blocked_sell": 1611,
+    "stale_writeoffs": 132,
+    "trades": 163125,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 20057
+  },
+  "EW_N5799_H5": {
+    "blocked_buy": 6647,
+    "blocked_sell": 556,
+    "stale_writeoffs": 24,
+    "trades": 187073,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 536450
+  },
+  "EW_GROSS_N5799_H5": {
+    "blocked_buy": 6713,
+    "blocked_sell": 14773,
+    "stale_writeoffs": 1030,
+    "trades": 11689842,
+    "capital_exhausted": false,
+    "unaffordable_fee_orders": 0
+  }
+}

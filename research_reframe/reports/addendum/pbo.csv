@@ -1,0 +1,4 @@
+family,strategies,splits,PBO,median_oos_percentile,median_selected_oos_sharpe,most_frequent_winner,most_frequent_wins
+all360,360,70,0.0,0.9806094182825484,1.3173977028188417,ExecL2rawRank_H1_diagnostic_open_limit_N50_carry_gross,24
+net180,180,70,0.05714285714285714,0.9530386740331491,0.6311941279138504,L3Rank_H5_buffer_open_limit_N50_carry_net,18
+matched18,18,70,0.24285714285714285,0.8947368421052632,0.6731816887392201,L3Rank_H5_buffer_open_limit_N50_carry_net,52

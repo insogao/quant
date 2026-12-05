@@ -1,0 +1,142 @@
+version: "0.1"
+updated_at: "2026-12-01"
+holdout_cutoff: "2026-10-01"
+anti_fabrication_rule: "NEVER interpolate or synthesize 1m bars or tick orderbook from 1d or 5m bars."
+
+fields:
+  # === A-share Stock Fields ===
+  stock_1m_ohlcv_amount:
+    asset_type: stock
+    period: 1m
+    provenance_class: raw_market
+    local_source: "QDC 2020..2026-09.parquet (baidu_parquet_1min)"
+    units: "price=CNY unadjusted, volume=shares, amount=CNY"
+    pit_verified: true
+    caveats: "Contains 241 zero-volume filled bars on many suspended days; must join independent suspension table."
+
+  stock_1d_ohlcv_from_1m:
+    asset_type: stock
+    period: 1d
+    provenance_class: rule_reconstructed
+    local_source: "research_reframe/data/panel.parquet"
+    units: "price=CNY unadjusted, volume=shares, amount=CNY"
+    pit_verified: true
+    caveats: "Deterministic OHLCV aggregation from QDC 1m; 09:30 auction included; zero-volume days require suspension tag."
+
+  stock_is_st_baostock:
+    asset_type: stock
+    period: 1d
+    provenance_class: raw_market
+    external_source: "BaoStock query_history_k_data_plus.isST"
+    units: "binary 0/1 (does not distinguish ST vs *ST)"
+    pit_verified: true
+    caveats: "SH/SZ only (0% BSE coverage); validated on 30-stock sample."
+
+  stock_tradestatus_baostock:
+    asset_type: stock
+    period: 1d
+    provenance_class: raw_market
+    external_source: "BaoStock query_history_k_data_plus.tradestatus"
+    units: "1=trading, 0=suspended"
+    pit_verified: true
+    caveats: "SH/SZ only (0% BSE coverage); includes delisted stocks."
+
+  stock_price_limit_rule_engine:
+    asset_type: stock
+    period: 1d
+    provenance_class: rule_reconstructed
+    external_source: "Local exchange rule engine (pre_close + isST + board + trade_date + listing_age)"
+    units: "CNY rounded half-up to 0.01"
+    pit_verified: false
+    caveats: "Cannot capture special uncapped days (IPO first 5 days, delisting consolidation, restructuring resumption) without official stk_limit."
+
+  stock_price_limit_official:
+    asset_type: stock
+    period: 1d
+    provenance_class: raw_market
+    external_source: "Tushare Pro stk_limit (2000 pts) or commercial feed (Zhundata/RQData)"
+    units: "CNY"
+    pit_verified: false
+    status: "unverified_pending_token"
+
+  stock_adj_factor_local:
+    asset_type: stock
+    period: 1d
+    provenance_class: third_party_derived
+    local_source: "cb_quant_db/data/stock_adjustment_factors/all.parquet"
+    units: "cumulative hfq multiplier"
+    pit_verified: false
+    caveats: "Post-hoc snapshot without announcement/revision timestamp; QMT cross-check found 9/55 event diffs since 2020."
+
+  stock_float_mv_turn_implied:
+    asset_type: stock
+    period: 1d
+    provenance_class: third_party_derived
+    external_source: "BaoStock close * volume / (turn / 100)"
+    units: "CNY"
+    pit_verified: false
+    caveats: "Zero-volume / suspended days produce NULL; depends on BaoStock turnover basis."
+
+  stock_share_structure_em:
+    asset_type: stock
+    period: event
+    provenance_class: raw_market
+    external_source: "EastMoney datacenter RPT_F10_EH_EQUITY (via CNEquity adapter)"
+    units: "shares; includes END_DATE (effective) and NOTICE_DATE (announce)"
+    pit_verified: true
+    caveats: "EastMoney ToS restricts commercial reuse/redistribution; personal research only; verify BSE coverage."
+
+  stock_industry_sw2021_official:
+    asset_type: stock
+    period: interval
+    provenance_class: raw_market
+    external_source: "Shenwan Hongyuan Research StockClassifyUse_stock.xls"
+    units: "6-digit SwClass2021 code + 计入日期 + 更新日期"
+    pit_verified: true
+    caveats: "SwClass2021 taxonomy retroactively maps pre-2021 spells to 2021 industry codes; covers delisted & BSE 920xxx."
+
+  stock_industry_baostock_csrc:
+    asset_type: stock
+    period: snapshot
+    provenance_class: third_party_derived
+    external_source: "BaoStock query_stock_industry"
+    units: "CSRC industry string (not Shenwan)"
+    pit_verified: false
+    caveats: "CSRC taxonomy, not Shenwan L1; verify whether historical date parameter is truly PIT."
+
+  # === Convertible Bond Fields ===
+  cb_1d_ohlcv_amount:
+    asset_type: cb
+    period: 1d
+    provenance_class: raw_market
+    local_source: "cb_quant_db/data/parquet/bond_daily (sina + pytdxdata)"
+    units: "price=CNY dirty price; volume unit differs across sources; Sina lacks amount on 459,984 bond-days"
+    pit_verified: true
+    caveats: "Sina rows have amount=NULL (marked partial in coverage matrix)."
+
+  cb_1m_5m_ohlcv_amount:
+    asset_type: cb
+    period: "1m/5m"
+    provenance_class: raw_market
+    local_source: "cb_quant_db/data/parquet/bond_minute + data/supplement/{1m,5m}"
+    units: "price=CNY, volume/amount per source"
+    pit_verified: true
+    caveats: "Severe survivorship bias: 0/40 delisted CB sample bonds have 1m or 5m bars locally."
+
+  cb_l1_tick_orderbook:
+    asset_type: cb
+    period: tick
+    provenance_class: raw_market
+    local_source: "NONE in study window (<2026-10-01); holdout bond_ticks lacks bid/ask book"
+    units: "3s L1 5-level snapshots (bid1..5, ask1..5, vols)"
+    pit_verified: false
+    caveats: "Broker QMT retains only ~1 month; full 2019-2026 history requires commercial vendor."
+
+  cb_eastmoney_pure_bond_value:
+    asset_type: cb
+    period: 1d
+    provenance_class: third_party_derived
+    local_source: "cb_quant_db/data/eastmoney_valuation/"
+    units: "CNY / %"
+    pit_verified: false
+    caveats: "Discount curve, credit spread, and post-hoc restatement rules unverified."

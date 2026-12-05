@@ -1,0 +1,238 @@
+{
+  "stage": "l7_p2",
+  "fold": 2025,
+  "validation_year": 2024,
+  "group": "C1_POS+MKT6+PATMOM_mkt([t-125..t-6])",
+  "n_features": 100,
+  "n_base_features": 74,
+  "n_extra_features": 26,
+  "selected_params": {
+    "num_leaves": 63,
+    "min_child_samples": 200
+  },
+  "best_iteration": 128,
+  "validation_rankic_all": 0.11606679501387353,
+  "validation_rankic_ex": 0.11596770767538607,
+  "extra_gain_share": 0.5384072004986489,
+  "block_gain_shares": {
+    "L3_74": 0.4615927995013511,
+    "POS_15": 0.13639853982611672,
+    "MKT6_6": 0.3806889865845477,
+    "PATMOM_MKT_5": 0.02131967408798442,
+    "PATMOM_IND_5": 0.0,
+    "PATMOM_ALL": 0.02131967408798442
+  },
+  "extra_importance": [
+    {
+      "feature": "pos_range_5",
+      "gain": 77.23593008518219,
+      "gain_share": 0.002958396014287434
+    },
+    {
+      "feature": "pos_high_5",
+      "gain": 142.26638811826706,
+      "gain_share": 0.005449281378653286
+    },
+    {
+      "feature": "pos_ma_5",
+      "gain": 110.89077591896057,
+      "gain_share": 0.004247489855279576
+    },
+    {
+      "feature": "pos_range_20",
+      "gain": 219.7642207145691,
+      "gain_share": 0.00841770914039523
+    },
+    {
+      "feature": "pos_high_20",
+      "gain": 208.54842007160187,
+      "gain_share": 0.007988106235599469
+    },
+    {
+      "feature": "pos_ma_20",
+      "gain": 164.4339877963066,
+      "gain_share": 0.006298375038320541
+    },
+    {
+      "feature": "pos_range_60",
+      "gain": 151.36239981651306,
+      "gain_share": 0.0057976892339652464
+    },
+    {
+      "feature": "pos_high_60",
+      "gain": 224.71545922756195,
+      "gain_share": 0.008607358235919424
+    },
+    {
+      "feature": "pos_ma_60",
+      "gain": 310.14297288656235,
+      "gain_share": 0.011879519465033156
+    },
+    {
+      "feature": "pos_range_120",
+      "gain": 203.45113396644592,
+      "gain_share": 0.007792863025858293
+    },
+    {
+      "feature": "pos_high_120",
+      "gain": 256.6459609866142,
+      "gain_share": 0.009830403896585339
+    },
+    {
+      "feature": "pos_ma_120",
+      "gain": 377.30759769678116,
+      "gain_share": 0.014452150598244342
+    },
+    {
+      "feature": "pos_range_250",
+      "gain": 408.1336825489998,
+      "gain_share": 0.015632893375114015
+    },
+    {
+      "feature": "pos_high_250",
+      "gain": 253.58129131793976,
+      "gain_share": 0.009713016735934657
+    },
+    {
+      "feature": "pos_ma_250",
+      "gain": 452.5264983177185,
+      "gain_share": 0.01733328759692672
+    },
+    {
+      "feature": "mkt_ew_ret_5d",
+      "gain": 1377.0653313398361,
+      "gain_share": 0.05274623589249376
+    },
+    {
+      "feature": "mkt_ew_ret_20d",
+      "gain": 1941.9779604673386,
+      "gain_share": 0.07438429046875461
+    },
+    {
+      "feature": "mkt_ew_vol_20d",
+      "gain": 2022.796581685543,
+      "gain_share": 0.07747991560887332
+    },
+    {
+      "feature": "mkt_pct_up",
+      "gain": 1650.0272195339203,
+      "gain_share": 0.06320159470276691
+    },
+    {
+      "feature": "mkt_limit_net_share",
+      "gain": 1447.452979028225,
+      "gain_share": 0.05544231964712376
+    },
+    {
+      "feature": "mkt_ret_dispersion",
+      "gain": 1499.4669632315636,
+      "gain_share": 0.05743463026453533
+    },
+    {
+      "feature": "patmom_P1_mkt",
+      "gain": 65.06808018684387,
+      "gain_share": 0.002492326419450018
+    },
+    {
+      "feature": "patmom_P2_mkt",
+      "gain": 318.84724193811417,
+      "gain_share": 0.012212922258797618
+    },
+    {
+      "feature": "patmom_P3_mkt",
+      "gain": 105.53492110967636,
+      "gain_share": 0.0040423425941096295
+    },
+    {
+      "feature": "patmom_P5_mkt",
+      "gain": 18.981889963150024,
+      "gain_share": 0.0007270702579575626
+    },
+    {
+      "feature": "patmom_P6_mkt",
+      "gain": 48.16841971874237,
+      "gain_share": 0.0018450125576695907
+    }
+  ],
+  "train_rows": 490496,
+  "valid_rows": 1196923,
+  "seconds": 28.79945100000259,
+  "trials": [
+    {
+      "params": {
+        "num_leaves": 15,
+        "min_child_samples": 200
+      },
+      "validation_rankic_all": 0.10917965618804855,
+      "validation_rankic_ex": 0.10916953314886804,
+      "best_iteration": 130,
+      "extra_gain_share": 0.42220000483943715,
+      "block_gain_shares": {
+        "L3_74": 0.5777999951605628,
+        "POS_15": 0.12631504352712422,
+        "MKT6_6": 0.2810597399023152,
+        "PATMOM_MKT_5": 0.014825221409997777,
+        "PATMOM_IND_5": 0.0,
+        "PATMOM_ALL": 0.014825221409997777
+      },
+      "seconds": 5.177895400000125
+    },
+    {
+      "params": {
+        "num_leaves": 15,
+        "min_child_samples": 2000
+      },
+      "validation_rankic_all": 0.1074211376485822,
+      "validation_rankic_ex": 0.10755887988269357,
+      "best_iteration": 134,
+      "extra_gain_share": 0.4102723959390999,
+      "block_gain_shares": {
+        "L3_74": 0.5897276040609001,
+        "POS_15": 0.13770624386888589,
+        "MKT6_6": 0.2591601201374798,
+        "PATMOM_MKT_5": 0.01340603193273427,
+        "PATMOM_IND_5": 0.0,
+        "PATMOM_ALL": 0.01340603193273427
+      },
+      "seconds": 5.586571600000752
+    },
+    {
+      "params": {
+        "num_leaves": 63,
+        "min_child_samples": 200
+      },
+      "validation_rankic_all": 0.11606679501387353,
+      "validation_rankic_ex": 0.11596770767538607,
+      "best_iteration": 128,
+      "extra_gain_share": 0.5384072004986489,
+      "block_gain_shares": {
+        "L3_74": 0.4615927995013511,
+        "POS_15": 0.13639853982611672,
+        "MKT6_6": 0.3806889865845477,
+        "PATMOM_MKT_5": 0.02131967408798442,
+        "PATMOM_IND_5": 0.0,
+        "PATMOM_ALL": 0.02131967408798442
+      },
+      "seconds": 8.795158200002334
+    },
+    {
+      "params": {
+        "num_leaves": 63,
+        "min_child_samples": 2000
+      },
+      "validation_rankic_all": 0.10496746134173,
+      "validation_rankic_ex": 0.104990266821206,
+      "best_iteration": 87,
+      "extra_gain_share": 0.5007760141096962,
+      "block_gain_shares": {
+        "L3_74": 0.4992239858903038,
+        "POS_15": 0.1522809615640616,
+        "MKT6_6": 0.33790634119402163,
+        "PATMOM_MKT_5": 0.010588711351612951,
+        "PATMOM_IND_5": 0.0,
+        "PATMOM_ALL": 0.010588711351612951
+      },
+      "seconds": 8.837804399998276
+    }
+  ]
+}

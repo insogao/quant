@@ -1,0 +1,60 @@
+"""Shared helpers for P0 diagnostics. Read-only use of existing modules; writes only to p0/ and data/p0/."""
+import os
+os.environ.setdefault('POLARS_MAX_THREADS', '6')
+os.environ.setdefault('OMP_NUM_THREADS', '6')
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
+os.environ.setdefault('MKL_NUM_THREADS', '1')
+import sys, json, hashlib, threading, time, datetime
+from pathlib import Path
+sys.path.insert(0, r'D:\quant')
+import psutil
+import polars as pl
+
+OUT = Path(r'D:\quant\research_reframe')
+P0 = OUT / 'p0'
+DP0 = OUT / 'data/p0'
+ATTEMPTS = OUT / 'research_log/attempts.jsonl'
+CUTOFF = datetime.date(2026, 10, 1)   # holdout: never read >= this date
+RSS_LIMIT = 3.9 * 2**30
+_peak = {'rss': 0}
+
+
+def watchdog(limit=RSS_LIMIT):
+    proc = psutil.Process()
+    def run():
+        while True:
+            r = proc.memory_info().rss
+            _peak['rss'] = max(_peak['rss'], r)
+            if r > limit:
+                print(f'WATCHDOG: RSS {r/2**30:.2f} GiB > limit, aborting', flush=True)
+                os._exit(3)
+            time.sleep(0.5)
+    threading.Thread(target=run, daemon=True).start()
+
+
+def peak_gib():
+    return _peak['rss'] / 2**30
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def log_attempt(row):
+    row = {'trial_family': 'p0_diagnostics', 'scope': 'p0', 'timestamp': datetime.datetime.now(datetime.timezone.utc).isoformat(), **row}
+    with ATTEMPTS.open('a', encoding='utf-8') as f:
+        f.write(json.dumps(row, default=str, ensure_ascii=False) + '\n')
+
+
+def scan_panel():
+    """Lazy panel scan with explicit holdout filter."""
+    return pl.scan_parquet(OUT / 'data/panel.parquet').filter(pl.col('date') < CUTOFF)
+
+
+def read_panel(cols, start=None):
+    q = scan_panel()
+    if start is not None:
+        q = q.filter(pl.col('date') >= start)
+    d = q.select(cols).collect()
+    assert d['date'].max() < CUTOFF
+    return d

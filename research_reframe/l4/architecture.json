@@ -1,0 +1,35 @@
+{
+  "1M": {
+    "d": 128,
+    "heads": 4,
+    "intra_layers": 3,
+    "cross_layers": 2,
+    "total_parameters": 1034617,
+    "formula": "(Li+Lc)*(12*d*d+13*d)+337*d+121",
+    "scale_embedding": "log1p(ADV20), availability, action projected into day embedding; board embedding separate",
+    "pre_LN": true,
+    "attention": "torch SDPA"
+  },
+  "10M": {
+    "d": 256,
+    "heads": 8,
+    "intra_layers": 6,
+    "cross_layers": 6,
+    "total_parameters": 9563513,
+    "formula": "(Li+Lc)*(12*d*d+13*d)+337*d+121",
+    "scale_embedding": "log1p(ADV20), availability, action projected into day embedding; board embedding separate",
+    "pre_LN": true,
+    "attention": "torch SDPA"
+  },
+  "50M": {
+    "d": 512,
+    "heads": 8,
+    "intra_layers": 8,
+    "cross_layers": 8,
+    "total_parameters": 50610809,
+    "formula": "(Li+Lc)*(12*d*d+13*d)+337*d+121",
+    "scale_embedding": "log1p(ADV20), availability, action projected into day embedding; board embedding separate",
+    "pre_LN": true,
+    "attention": "torch SDPA"
+  }
+}

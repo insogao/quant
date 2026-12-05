@@ -1,0 +1,17 @@
+{
+  "v2_smoke": {
+    "completed_attempts": 64,
+    "summed_fit_seconds": 2.489718085154891
+  },
+  "v2": {
+    "completed_attempts": 320,
+    "summed_fit_seconds": 1223.606196292676
+  },
+  "v2_exec_training": {
+    "completed_attempts": 40,
+    "summed_fit_seconds": 142.51115462183952
+  },
+  "portfolio_v2_wall_seconds": 425.96,
+  "portfolio_v2_max_RSS_bytes": 3420291072,
+  "remaining_disk_GiB": 4.293693542480469
+}

@@ -1,0 +1,44 @@
+{
+  "reused_cache": false,
+  "minute_files": [
+    {
+      "path": "D:\\quant\\2021.parquet",
+      "year": 2021,
+      "rows": 258914253,
+      "row_groups": 2107,
+      "min_ts_shanghai": "2021-01-04T09:30:00+08:00",
+      "max_ts_shanghai": "2021-12-31T15:00:00+08:00"
+    },
+    {
+      "path": "D:\\quant\\2022.parquet",
+      "year": 2022,
+      "rows": 283088963,
+      "row_groups": 2304,
+      "min_ts_shanghai": "2022-01-04T09:30:00+08:00",
+      "max_ts_shanghai": "2022-12-30T15:00:00+08:00"
+    },
+    {
+      "path": "D:\\quant\\2023.parquet",
+      "year": 2023,
+      "rows": 306752994,
+      "row_groups": 2497,
+      "min_ts_shanghai": "2023-01-03T09:30:00+08:00",
+      "max_ts_shanghai": "2023-12-29T15:00:00+08:00"
+    },
+    {
+      "path": "D:\\quant\\2024.parquet",
+      "year": 2024,
+      "rows": 316531328,
+      "row_groups": 2576,
+      "min_ts_shanghai": "2024-01-02T09:30:00+08:00",
+      "max_ts_shanghai": "2024-12-31T15:00:00+08:00"
+    }
+  ],
+  "total_minute_rows_scanned": 595294823,
+  "symbol_days": 2470103,
+  "unique_symbols": 3623,
+  "date_min": "2022-01-04",
+  "date_max": "2024-12-31",
+  "seconds": 467.22,
+  "peak_rss_gib": 4.821
+}

@@ -1,0 +1,54 @@
+{
+  "approved_by": "\u67b6\u6784\u5e08",
+  "approved_utc": "2026-12-01T08:16:54.223437+00:00",
+  "scope": "stage_F",
+  "protocol": "v1.2",
+  "stages": [
+    "F-1",
+    "F-2",
+    "F-3"
+  ],
+  "sizes": [
+    "1M",
+    "10M"
+  ],
+  "folds": [
+    2024,
+    2025
+  ],
+  "horizon": 5,
+  "dtype": "float16",
+  "source_sha256": "c01645f1ba12cc6a106087d30ddc4fa35e730bba6e9c4e50cffc0983b0206fed",
+  "plan_sha256": "e23b8ddde84800cc773965c3308dbafff5650d66a1c9858d76905f77911154b5",
+  "prereg_sha256": "de2f47e5522cf0a2cf37e631a0492ec4f168efdf0f4f380852d23e4bf8cde117",
+  "F1_failure_stops_queue": true,
+  "checkpoint_seconds": 1200,
+  "maximum_tree_gib": 12,
+  "tests_passed": 140,
+  "test_access": false,
+  "holdout_access": false,
+  "no_50M": true,
+  "authorization": "architect explicitly requested recovery fixes, one CUDA retry and Stage F resume",
+  "original_approval_sha256": "41f3327d2df095d38fa30118728d6c9c90324f8f6ed647b0c87ced29b99f014c",
+  "resume_manifests": {
+    "fold24_F0": "bf1f6470c686fa22b9991ac371ee877ba9c4d40c8adfd6260ed8e9dd30ea8636",
+    "fold24_pre_100": "b8302f277de9fe3a526029675e4a3006b7cd0278caf44155cf97b56ac6d06700",
+    "fold24_pre_100_F1": "406ede29be0cf21b1d0334e5e055d10444c23892221082d3a96f51ff1bdc1f0e",
+    "fold24_pre_100_F2": "021b8bce54221862ac840b0150846f860d1e9ef4c1479121bbb52bc3a364fc28",
+    "fold24_random_frozen_F1": "f6341bac4c094b05d46c58c17ea33858bd73bac5180fd019f70f03fb773ceff8",
+    "negative_F1": "411cb8d7d270f18197df9fb6fa30e49b6436134b111bb81d6d5696997a3ce8fd",
+    "pre_100_10M_F2_s20261128": "1303cfbd8850e34da5c0ad8ceab0b46ff1d972307fb4b8f860d3d0f2eca2c078",
+    "pre_100_10M_s20261128": "3c6b7c1d81e4dd773eece12bd802aec91992d21428e7695716fa6ef75d89ef39"
+  },
+  "changed_paths": [
+    "engineering_v2/cuda_replay.py",
+    "engineering_v2/model.py",
+    "engineering_v2/recovery.py",
+    "engineering_v2/stage_f.py",
+    "engineering_v2/stage_f_report.py",
+    "engineering_v2/trials.py",
+    "tests/test_stage_f_recovery.py"
+  ],
+  "replay_sha256": "bd5067e2b1ac373f52a7b07d3a3ac6280d5e7f13e02ecf4b728a292c208da604",
+  "tests_pending": true
+}

@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "rule": "S1-L ALL",
+      "metric": "mean",
+      "actual": 0.002917658442077771,
+      "reference": 0.002917658442077771,
+      "error": 0.0
+    },
+    {
+      "rule": "S1-L ALL",
+      "metric": "t",
+      "actual": 2.8991930282819984,
+      "reference": 2.8991930282819984,
+      "error": 0.0
+    },
+    {
+      "rule": "S1-L ALL",
+      "metric": "trade_mean",
+      "actual": 0.0036838033041280737,
+      "reference": 0.0036838033041280737,
+      "error": 0.0
+    },
+    {
+      "rule": "S1-L pre",
+      "metric": "mean",
+      "actual": 0.0045717650476984235,
+      "reference": 0.0045717650476984235,
+      "error": 0.0
+    },
+    {
+      "rule": "S1-L pre",
+      "metric": "t",
+      "actual": 2.8212196794813744,
+      "reference": 2.8212196794813744,
+      "error": 0.0
+    },
+    {
+      "rule": "S1-L pre",
+      "metric": "trade_mean",
+      "actual": 0.003461036614345013,
+      "reference": 0.003461036614345013,
+      "error": 0.0
+    },
+    {
+      "rule": "S1-L post",
+      "metric": "mean",
+      "actual": 0.001682862077392424,
+      "reference": 0.001682862077392424,
+      "error": 0.0
+    },
+    {
+      "rule": "S1-L post",
+      "metric": "t",
+      "actual": 1.3372339015605557,
+      "reference": 1.3372339015605557,
+      "error": 0.0
+    },
+    {
+      "rule": "S1-L post",
+      "metric": "trade_mean",
+      "actual": 0.00383492274900835,
+      "reference": 0.00383492274900835,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 event",
+      "metric": "mean",
+      "actual": -0.0005363556645243941,
+      "reference": -0.0005363556645243941,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 event",
+      "metric": "t",
+      "actual": -0.6649610132169331,
+      "reference": -0.6649610132169331,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 event",
+      "metric": "trade_mean",
+      "actual": -0.00010042031987709397,
+      "reference": -0.00010042031987709397,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 systematic",
+      "metric": "mean",
+      "actual": -0.00016480124942086407,
+      "reference": -0.00016480124942086407,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 systematic",
+      "metric": "t",
+      "actual": -0.17159485384802442,
+      "reference": -0.17159485384802442,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 systematic",
+      "metric": "trade_mean",
+      "actual": -0.0004851724293754559,
+      "reference": -0.0004851724293754559,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 idiosyncratic",
+      "metric": "mean",
+      "actual": -0.0008611562380630055,
+      "reference": -0.0008611562380630055,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 idiosyncratic",
+      "metric": "t",
+      "actual": -1.0499840612578129,
+      "reference": -1.0499840612578129,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 idiosyncratic",
+      "metric": "trade_mean",
+      "actual": 3.941506774740887e-06,
+      "reference": 3.94150677474092e-06,
+      "error": -3.3034284942917713e-20
+    },
+    {
+      "rule": "S5 systematic - idiosyncratic",
+      "metric": "mean",
+      "actual": 0.0008564813489481456,
+      "reference": 0.0008564813489481456,
+      "error": 0.0
+    },
+    {
+      "rule": "S5 systematic - idiosyncratic",
+      "metric": "t",
+      "actual": 0.9805054747473128,
+      "reference": 0.9805054747473128,
+      "error": 0.0
+    }
+  ],
+  "peak_gib": 1.8582725524902344
+}

@@ -1,0 +1,14 @@
+{
+  "1M": {
+    "pretrain_epoch_hours": 0.9448826155489103,
+    "pretrain_grid_hours": 4.96063373163178,
+    "F2_grid_hours": 2.3319176555430343,
+    "F1_grid_hours": 0.42041832908289506
+  },
+  "10M": {
+    "pretrain_epoch_hours": 3.1858931481238204,
+    "pretrain_grid_hours": 16.725939027650057,
+    "F2_grid_hours": 7.8626068027165985,
+    "F1_grid_hours": 1.417538911108825
+  }
+}

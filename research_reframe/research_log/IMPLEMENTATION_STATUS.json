@@ -1,0 +1,27 @@
+{
+  "state": "V2 ADDENDUM COMPLETE: fixed-prediction exposure/DSR/PBO/stock attribution/ST sensitivities;40 tests passed;original493 input hashes unchanged;disk 5.27GiB.",
+  "completed": [
+    "v1 reports/code copied to reports/v1 and v1_source; v1 original paths untouched",
+    "decision_v2.py implements float64 cash/price arithmetic, fee components, exact buy budget, per-trade/end-asset and open cash identities, corporate factor units, quote limit candidate bands, adjusted ex-right reference, cash-releasing sells first, whole lots, single H5 Top2N buffer",
+    "reconcile_v2.py completed P0 legacy-policy40 runs +9 bridges; reports/v2/p0_*.csv and data/v2/ledgers. Actual scheduled trade returns match residual+forwardEW within ~1e-7; cash identities ~1e-8 CNY",
+    "P0 bridge L1 N50H1 zero-cost CAGR no-limit43.82%, buyfilter−16.57%, bothfilters−22.76%, stale20−34.20%; L0 bothfilters/carry−27.46%, stale20−69.38%. Unpriced carry values large; cannot call terminal quoted marks realizable",
+    "ranking_v2 smoke passed all9 models×2h; formal grids ongoing. Training identical even dates +daily hash1024 stock cap, validation/test full. RidgeRaw/RidgeRank/L2Return/L2Rank/L2rawRank/L3Rank/L2Lambda/L2rawLambda/L3Lambda. 4-tree grid15/63×min200/2000, lr.05, fraction.7, cap300 trees/patience30, lambda32 grades/groupdate",
+    "30 tests passed before most recent fee-order changes; additional fee-order unit pending next run",
+    "Exact v1 observational trace completed and old CAGR reproduced; S3 L0 cash157.38/no orders, L1 tiny marked portfolio/no orders.",
+    "All130 v2 model+prediction pairs validated via parquet footer and model feature arrays.",
+    "Train exclusion of T+1 opening upper proxy done; full validation/test unchanged; no test-selected hyperparameters.",
+    "H5 pending exits now retry every next session, not only review dates; synthetic test passes.",
+    "execution_v2 narrow/wide diagnostics completed, all/main-ST candidate versions; actual buy vs blocked label summaries done.",
+    "P2 H5 buffer N20/N50 both gross/net and carry/stale20; H1 diagnostic; every scenario has zero unaffordable fee orders and cash/PnL invariants pass.",
+    "reports/PHASE1_BASELINES_V2.md generated after35 tests; old source/report checksums unchanged.",
+    "P1 rank target removes significant L2<Ridge deficiency; L3Rank-L2rawRank positive but Holm18 NS, Lambda compression significantly negative.",
+    "reports/PHASE1_V2_ADDENDUM.md and reports/addendum tables: fullfactor alpha NS, strong head-stock contribution/fee difference but long-bandwidth relative evidence weak; suspectedST PIT removal does not collapse returns."
+  ],
+  "pending": [],
+  "resource_rules": "Serial CPU6; float32 features/float64 financial ledger; stop disk<2GiB. Final4.34GiB. Portfolio425.96seconds/3.42GB max RSS.",
+  "critical_findings": [
+    "No giant cash identity violation found. Old losses cannot be described as fees only: gross selected-tail/execution/unknown terminal losses substantial",
+    "Real bugs: float32 cash skips last order (synthetic v1 fills49 on19/79 days vsnew50all), v1 sizing unconditionally subtracts5 in addition proportional fee reserve, ex-right limit direction uses raw previous close, any one-price increase treated as limit-up, insertion-order fee checks can repeatedly reject sell before other same-open sales raise cash",
+    "Main new engine uses conservative candidate limit prices; historical ST/IPO/exchange exceptions still unknown. Unknown terminal values carry-vs20daywriteoff are scenarios not trusted true liquidation returns."
+  ]
+}

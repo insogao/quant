@@ -1,0 +1,191 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "fold_profiled": 2025,
+  "profiles": [
+    {
+      "tag": "I5_2d",
+      "window": "I5",
+      "mode": "2d",
+      "bf16": true,
+      "n_params": 155138,
+      "fold": 2025,
+      "fit_rows": 432288,
+      "es_rows": 506374,
+      "val_rows": 1196923,
+      "val_valid_frac": 0.9994594472660313,
+      "train_sec_per_epoch": 10.052366650001204,
+      "es_sec_per_epoch": 7.139783049999096,
+      "infer_sec_full_val": 16.787517400007346,
+      "est_fold2025_5seed_8ep_min": 12.860392916667479,
+      "train_monitor": {
+        "n_samples": 76,
+        "mean_gpu_util_pct": 64.61842105263158,
+        "p50_gpu_util_pct": 75.0,
+        "max_gpu_util_pct": 97.0,
+        "peak_rss_gib": 2.085521697998047,
+        "peak_smi_vram_gib": 1.595703125,
+        "peak_torch_alloc_gib": 1.3573503494262695,
+        "peak_torch_reserved_gib": 1.546875
+      },
+      "infer_monitor": {
+        "n_samples": 38,
+        "mean_gpu_util_pct": 56.05263157894737,
+        "p50_gpu_util_pct": 63.0,
+        "max_gpu_util_pct": 83.0,
+        "peak_rss_gib": 2.072185516357422,
+        "peak_smi_vram_gib": 1.595703125,
+        "peak_torch_alloc_gib": 0.5094485282897949,
+        "peak_torch_reserved_gib": 0.568359375
+      },
+      "es_split_info": {
+        "unique_all_train_days": 955,
+        "es_days": 96,
+        "es_start_day_id": 862,
+        "fit_max_day_id": 848,
+        "fit_max_label_end": 854,
+        "purge_gap_days": 14,
+        "fit_rows": 432288,
+        "es_rows": 506374
+      }
+    },
+    {
+      "tag": "I20_2d",
+      "window": "I20",
+      "mode": "2d",
+      "bf16": true,
+      "n_params": 708866,
+      "fold": 2025,
+      "fit_rows": 424245,
+      "es_rows": 494503,
+      "val_rows": 1196923,
+      "val_valid_frac": 0.9977550769765474,
+      "train_sec_per_epoch": 52.001817999989726,
+      "es_sec_per_epoch": 32.60641210000904,
+      "infer_sec_full_val": 75.69177239999408,
+      "est_fold2025_5seed_8ep_min": 62.713134433332016,
+      "train_monitor": {
+        "n_samples": 192,
+        "mean_gpu_util_pct": 84.23958333333333,
+        "p50_gpu_util_pct": 97.0,
+        "max_gpu_util_pct": 100.0,
+        "peak_rss_gib": 2.09088134765625,
+        "peak_smi_vram_gib": 1.890625,
+        "peak_torch_alloc_gib": 0.5970363616943359,
+        "peak_torch_reserved_gib": 0.85546875
+      },
+      "infer_monitor": {
+        "n_samples": 173,
+        "mean_gpu_util_pct": 71.95953757225433,
+        "p50_gpu_util_pct": 84.0,
+        "max_gpu_util_pct": 94.0,
+        "peak_rss_gib": 2.1085586547851562,
+        "peak_smi_vram_gib": 1.908203125,
+        "peak_torch_alloc_gib": 0.601356029510498,
+        "peak_torch_reserved_gib": 0.876953125
+      },
+      "es_split_info": {
+        "unique_all_train_days": 943,
+        "es_days": 94,
+        "es_start_day_id": 864,
+        "fit_max_day_id": 850,
+        "fit_max_label_end": 856,
+        "purge_gap_days": 14,
+        "fit_rows": 424245,
+        "es_rows": 494503
+      }
+    },
+    {
+      "tag": "I20_1d",
+      "window": "I20",
+      "mode": "1d",
+      "bf16": true,
+      "n_params": 698034,
+      "fold": 2025,
+      "fit_rows": 424245,
+      "es_rows": 494503,
+      "val_rows": 1196923,
+      "val_valid_frac": 0.9977550769765474,
+      "train_sec_per_epoch": 10.74631179999657,
+      "es_sec_per_epoch": 2.6811038999973484,
+      "infer_sec_full_val": 5.551409199993941,
+      "est_fold2025_5seed_8ep_min": 9.41422789999544,
+      "train_monitor": {
+        "n_samples": 91,
+        "mean_gpu_util_pct": 35.79120879120879,
+        "p50_gpu_util_pct": 41.0,
+        "max_gpu_util_pct": 87.0,
+        "peak_rss_gib": 2.1507911682128906,
+        "peak_smi_vram_gib": 1.453125,
+        "peak_torch_alloc_gib": 0.4014701843261719,
+        "peak_torch_reserved_gib": 0.470703125
+      },
+      "infer_monitor": {
+        "n_samples": 13,
+        "mean_gpu_util_pct": 51.38461538461539,
+        "p50_gpu_util_pct": 68.0,
+        "max_gpu_util_pct": 81.0,
+        "peak_rss_gib": 2.1647796630859375,
+        "peak_smi_vram_gib": 1.453125,
+        "peak_torch_alloc_gib": 0.3456087112426758,
+        "peak_torch_reserved_gib": 0.41796875
+      },
+      "es_split_info": {
+        "unique_all_train_days": 943,
+        "es_days": 94,
+        "es_start_day_id": 864,
+        "fit_max_day_id": 850,
+        "fit_max_label_end": 856,
+        "purge_gap_days": 14,
+        "fit_rows": 424245,
+        "es_rows": 494503
+      }
+    },
+    {
+      "tag": "I60_2d",
+      "window": "I60",
+      "mode": "2d",
+      "bf16": true,
+      "n_params": 2952962,
+      "fold": 2025,
+      "fit_rows": 405153,
+      "es_rows": 475183,
+      "val_rows": 1196923,
+      "val_valid_frac": 0.9957983930461692,
+      "train_sec_per_epoch": 391.63592600000266,
+      "es_sec_per_epoch": 177.29030860000057,
+      "infer_sec_full_val": 436.74863450000703,
+      "est_fold2025_5seed_8ep_min": 415.6798759416694,
+      "train_monitor": {
+        "n_samples": 1315,
+        "mean_gpu_util_pct": 94.22357414448669,
+        "p50_gpu_util_pct": 100.0,
+        "max_gpu_util_pct": 100.0,
+        "peak_rss_gib": 2.1467208862304688,
+        "peak_smi_vram_gib": 3.177734375,
+        "peak_torch_alloc_gib": 1.9712114334106445,
+        "peak_torch_reserved_gib": 2.14453125
+      },
+      "infer_monitor": {
+        "n_samples": 1000,
+        "mean_gpu_util_pct": 86.647,
+        "p50_gpu_util_pct": 97.0,
+        "max_gpu_util_pct": 100.0,
+        "peak_rss_gib": 2.1518936157226562,
+        "peak_smi_vram_gib": 2.6328125,
+        "peak_torch_alloc_gib": 1.0317225456237793,
+        "peak_torch_reserved_gib": 1.59765625
+      },
+      "es_split_info": {
+        "unique_all_train_days": 911,
+        "es_days": 91,
+        "es_start_day_id": 867,
+        "fit_max_day_id": 854,
+        "fit_max_label_end": 860,
+        "purge_gap_days": 13,
+        "fit_rows": 405153,
+        "es_rows": 475183
+      }
+    }
+  ],
+  "elapsed_seconds": 1391.1900442999904
+}

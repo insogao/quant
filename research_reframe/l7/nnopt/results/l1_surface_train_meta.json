@@ -1,0 +1,165 @@
+{
+  "input_mode": "raw",
+  "best_params": {
+    "num_leaves": 63,
+    "min_child_frac": 0.001,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 20.0
+  },
+  "frozen_n_estimators": {
+    "3m": 300,
+    "6m": 300,
+    "12m": 100,
+    "expanding": 100,
+    "exp_hl3": 300,
+    "exp_hl6": 300,
+    "exp_hl12": 250,
+    "stale_3m_12m": 300
+  },
+  "cells": [
+    {
+      "cell": "L1_3m_M",
+      "window": "3m",
+      "step": "monthly",
+      "subsample_per_day": null,
+      "n_refits": 36,
+      "n_estimators": 300,
+      "mean_train_rows": 273417,
+      "elapsed_sec": 135.98,
+      "rss_gib": 3.08
+    },
+    {
+      "cell": "L1_6m_M",
+      "window": "6m",
+      "step": "monthly",
+      "subsample_per_day": null,
+      "n_refits": 36,
+      "n_estimators": 300,
+      "mean_train_rows": 576900,
+      "elapsed_sec": 242.0,
+      "rss_gib": 3.06
+    },
+    {
+      "cell": "L1_12m_M",
+      "window": "12m",
+      "step": "monthly",
+      "subsample_per_day": null,
+      "n_refits": 36,
+      "n_estimators": 100,
+      "mean_train_rows": 1172429,
+      "elapsed_sec": 214.17,
+      "rss_gib": 3.41
+    },
+    {
+      "cell": "L1_expanding_M",
+      "window": "expanding",
+      "step": "monthly",
+      "subsample_per_day": null,
+      "n_refits": 36,
+      "n_estimators": 100,
+      "mean_train_rows": 3503734,
+      "elapsed_sec": 650.84,
+      "rss_gib": 3.6
+    },
+    {
+      "cell": "L1_exp_hl3_M",
+      "window": "exp_hl3",
+      "step": "monthly",
+      "subsample_per_day": null,
+      "n_refits": 36,
+      "n_estimators": 300,
+      "mean_train_rows": 3503734,
+      "elapsed_sec": 1328.08,
+      "rss_gib": 3.73
+    },
+    {
+      "cell": "L1_exp_hl6_M",
+      "window": "exp_hl6",
+      "step": "monthly",
+      "subsample_per_day": null,
+      "n_refits": 36,
+      "n_estimators": 300,
+      "mean_train_rows": 3503734,
+      "elapsed_sec": 1368.1,
+      "rss_gib": 3.72
+    },
+    {
+      "cell": "L1_exp_hl12_M",
+      "window": "exp_hl12",
+      "step": "monthly",
+      "subsample_per_day": null,
+      "n_refits": 36,
+      "n_estimators": 250,
+      "mean_train_rows": 3503734,
+      "elapsed_sec": 1255.38,
+      "rss_gib": 3.73
+    },
+    {
+      "cell": "L1_stale_3m_12m_M",
+      "window": "stale_3m_12m",
+      "step": "monthly",
+      "subsample_per_day": null,
+      "n_refits": 36,
+      "n_estimators": 300,
+      "mean_train_rows": 273417,
+      "elapsed_sec": 108.9,
+      "rss_gib": 3.65
+    },
+    {
+      "cell": "L1_expanding_sub1024_M",
+      "window": "expanding",
+      "step": "monthly",
+      "subsample_per_day": 1024,
+      "n_refits": 36,
+      "n_estimators": 100,
+      "mean_train_rows": 785323,
+      "elapsed_sec": 145.95,
+      "rss_gib": 3.73
+    },
+    {
+      "cell": "L1_3m_sub1024_M",
+      "window": "3m",
+      "step": "monthly",
+      "subsample_per_day": 1024,
+      "n_refits": 36,
+      "n_estimators": 300,
+      "mean_train_rows": 55097,
+      "elapsed_sec": 52.67,
+      "rss_gib": 3.58
+    },
+    {
+      "cell": "L1_3m_W",
+      "window": "3m",
+      "step": "weekly",
+      "subsample_per_day": null,
+      "n_refits": 152,
+      "n_estimators": 300,
+      "mean_train_rows": 274981,
+      "elapsed_sec": 426.86,
+      "rss_gib": 3.67
+    },
+    {
+      "cell": "L1_6m_W",
+      "window": "6m",
+      "step": "weekly",
+      "subsample_per_day": null,
+      "n_refits": 152,
+      "n_estimators": 300,
+      "mean_train_rows": 579031,
+      "elapsed_sec": 747.73,
+      "rss_gib": 3.7
+    },
+    {
+      "cell": "L1_expanding_W",
+      "window": "expanding",
+      "step": "weekly",
+      "subsample_per_day": null,
+      "n_refits": 152,
+      "n_estimators": 100,
+      "mean_train_rows": 3567731,
+      "elapsed_sec": 2491.32,
+      "rss_gib": 3.74
+    }
+  ],
+  "total_elapsed_sec": 9168.57
+}

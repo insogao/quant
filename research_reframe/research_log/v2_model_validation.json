@@ -1,0 +1,782 @@
+[
+  {
+    "year": 2022,
+    "model": "RidgeRaw",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "RidgeRaw",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "RidgeRank",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "RidgeRank",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2Return",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2Return",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2Rank",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2Rank",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2rawRank",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2rawRank",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L3Rank",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L3Rank",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2Lambda",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2Lambda",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2rawLambda",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L2rawLambda",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L3Lambda",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "L3Lambda",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "ExecRidgeRank",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "ExecRidgeRank",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "ExecL2Rank",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "ExecL2Rank",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "ExecL2rawRank",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "ExecL2rawRank",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "ExecL3Rank",
+    "h": 1,
+    "rows": 1143959
+  },
+  {
+    "year": 2022,
+    "model": "ExecL3Rank",
+    "h": 5,
+    "rows": 1143959
+  },
+  {
+    "year": 2023,
+    "model": "RidgeRaw",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "RidgeRaw",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "RidgeRank",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "RidgeRank",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2Return",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2Return",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2Rank",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2Rank",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2rawRank",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2rawRank",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L3Rank",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L3Rank",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2Lambda",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2Lambda",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2rawLambda",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L2rawLambda",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L3Lambda",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "L3Lambda",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "ExecRidgeRank",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "ExecRidgeRank",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "ExecL2Rank",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "ExecL2Rank",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "ExecL2rawRank",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "ExecL2rawRank",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "ExecL3Rank",
+    "h": 1,
+    "rows": 1228087
+  },
+  {
+    "year": 2023,
+    "model": "ExecL3Rank",
+    "h": 5,
+    "rows": 1228087
+  },
+  {
+    "year": 2024,
+    "model": "RidgeRaw",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "RidgeRaw",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "RidgeRank",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "RidgeRank",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2Return",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2Return",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2Rank",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2Rank",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2rawRank",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2rawRank",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L3Rank",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L3Rank",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2Lambda",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2Lambda",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2rawLambda",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L2rawLambda",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L3Lambda",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "L3Lambda",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "ExecRidgeRank",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "ExecRidgeRank",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "ExecL2Rank",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "ExecL2Rank",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "ExecL2rawRank",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "ExecL2rawRank",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "ExecL3Rank",
+    "h": 1,
+    "rows": 1261670
+  },
+  {
+    "year": 2024,
+    "model": "ExecL3Rank",
+    "h": 5,
+    "rows": 1261670
+  },
+  {
+    "year": 2025,
+    "model": "RidgeRaw",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "RidgeRaw",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "RidgeRank",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "RidgeRank",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2Return",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2Return",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2Rank",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2Rank",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2rawRank",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2rawRank",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L3Rank",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L3Rank",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2Lambda",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2Lambda",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2rawLambda",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L2rawLambda",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L3Lambda",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "L3Lambda",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "ExecRidgeRank",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "ExecRidgeRank",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "ExecL2Rank",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "ExecL2Rank",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "ExecL2rawRank",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "ExecL2rawRank",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "ExecL3Rank",
+    "h": 1,
+    "rows": 1281647
+  },
+  {
+    "year": 2025,
+    "model": "ExecL3Rank",
+    "h": 5,
+    "rows": 1281647
+  },
+  {
+    "year": 2026,
+    "model": "RidgeRaw",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "RidgeRaw",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "RidgeRank",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "RidgeRank",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2Return",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2Return",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2Rank",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2Rank",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2rawRank",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2rawRank",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L3Rank",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L3Rank",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2Lambda",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2Lambda",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2rawLambda",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L2rawLambda",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L3Lambda",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "L3Lambda",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "ExecRidgeRank",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "ExecRidgeRank",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "ExecL2Rank",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "ExecL2Rank",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "ExecL2rawRank",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "ExecL2rawRank",
+    "h": 5,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "ExecL3Rank",
+    "h": 1,
+    "rows": 963471
+  },
+  {
+    "year": 2026,
+    "model": "ExecL3Rank",
+    "h": 5,
+    "rows": 963471
+  }
+]

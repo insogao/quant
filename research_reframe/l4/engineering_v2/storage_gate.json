@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "ic": {
+    "float32": 0.07564820349216461,
+    "float16": 0.07565917819738388
+  },
+  "absolute_ic_difference": 1.0974705219268799e-05,
+  "tolerance": 0.001,
+  "seconds": {
+    "float32": 42.63619549991563,
+    "float16": 32.01612300006673
+  },
+  "rows": 1196923,
+  "days": 224,
+  "checkpoint_sha256": "2a39c70ee201417a747c2e0d0577407c9330e05d9bc1664053642b5e7188b6a6",
+  "default_dtype": "float16",
+  "test_access": false,
+  "error_report": "D:\\quant\\research_reframe\\l4\\engineering_v2\\results\\storage_errors.json"
+}

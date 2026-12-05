@@ -1,0 +1,378 @@
+{
+  "code_sha256": {
+    "decision_v2.py": "2619af29ebc5e5b351129e3e2ddecb7cb75c5ce3da568bbedc6f73c77d3e088d",
+    "p0_1_tick_cost.py": "322befed58ecc1f0136726dacf2492f9a85ca769c137546738a3d50b9e392eb5",
+    "decision_v3.py": "5a99ee85ff597d76382232759add999090e80ae901e937677c2d99dee40b43c5",
+    "run_e.py": "0acf8e5bca7fab9f2f642276417aa264afce7bd044a18a8e64b2d4b52073d5fe"
+  },
+  "max_date_read": "2024-12-31",
+  "slope_derivation": {
+    "method": "daily_ols_mean(hold_resid5 ~ cross_rank(hold_resid5)) on training 2020-2021 with label_end <= max_day_id(2021)",
+    "date_min": "2020-01-02",
+    "date_max": "2021-12-23",
+    "max_day_id_2021": 485,
+    "max_label_end_used": 485,
+    "n_train_days": 480,
+    "n_train_obs": 1993752,
+    "mean_stocks_per_day": 4153.65,
+    "beta_rank_mean": 0.19904352940112677,
+    "beta_rank_median": 0.19584620595319518,
+    "beta_rank_daily_std": 0.027138400670376758,
+    "beta_rank_pooled": 0.19928420287922613,
+    "beta_rank_by_year": {
+      "2020": 0.193516491094967,
+      "2021": 0.20471049272769568
+    },
+    "mean_daily_return_std": 0.06764390291483666,
+    "implied_rank_hurdle_at_44bp": 0.02221122190357911
+  },
+  "variants": {
+    "V0": {
+      "description": "v2 reproduction (H=5, 2N=100 buffer)",
+      "policy": {
+        "n": 50,
+        "h": 5,
+        "structure": "single",
+        "buffer": true,
+        "costfree": false,
+        "buy_blocks": true,
+        "sell_blocks": true,
+        "stale_days": null,
+        "lots": true,
+        "capital": 1000000.0,
+        "adjust_limit_reference": true,
+        "limit_mode": "price_band",
+        "sort_sell_cashflows": true,
+        "last_known_cost_fallback": true,
+        "block_opening_limit": true,
+        "spread_mode": "tick",
+        "execution_mode": "buffer",
+        "buffer_mult": 2.0,
+        "gp_trade_rate": 0.3,
+        "score_to_return_slope": null,
+        "exposure_band": 0.2,
+        "allow_exposure_topup": true
+      }
+    },
+    "V1": {
+      "description": "Widened rank buffer (H=5, 3N=150 buffer)",
+      "policy": {
+        "n": 50,
+        "h": 5,
+        "structure": "single",
+        "buffer": true,
+        "costfree": false,
+        "buy_blocks": true,
+        "sell_blocks": true,
+        "stale_days": null,
+        "lots": true,
+        "capital": 1000000.0,
+        "adjust_limit_reference": true,
+        "limit_mode": "price_band",
+        "sort_sell_cashflows": true,
+        "last_known_cost_fallback": true,
+        "block_opening_limit": true,
+        "spread_mode": "tick",
+        "execution_mode": "buffer",
+        "buffer_mult": 3.0,
+        "gp_trade_rate": 0.3,
+        "score_to_return_slope": null,
+        "exposure_band": 0.2,
+        "allow_exposure_topup": true
+      }
+    },
+    "V2": {
+      "description": "G\u00e2rleanu\u2013Pedersen partial adjustment (0.3/day toward Top-50)",
+      "policy": {
+        "n": 50,
+        "h": 5,
+        "structure": "single",
+        "buffer": true,
+        "costfree": false,
+        "buy_blocks": true,
+        "sell_blocks": true,
+        "stale_days": null,
+        "lots": true,
+        "capital": 1000000.0,
+        "adjust_limit_reference": true,
+        "limit_mode": "price_band",
+        "sort_sell_cashflows": true,
+        "last_known_cost_fallback": true,
+        "block_opening_limit": true,
+        "spread_mode": "tick",
+        "execution_mode": "gp",
+        "buffer_mult": 2.0,
+        "gp_trade_rate": 0.3,
+        "score_to_return_slope": null,
+        "exposure_band": 0.2,
+        "allow_exposure_topup": true
+      }
+    },
+    "V3": {
+      "description": "Cost-threshold swap (H=5, \u0394score > c_RT / \u03b2_rank)",
+      "policy": {
+        "n": 50,
+        "h": 5,
+        "structure": "single",
+        "buffer": true,
+        "costfree": false,
+        "buy_blocks": true,
+        "sell_blocks": true,
+        "stale_days": null,
+        "lots": true,
+        "capital": 1000000.0,
+        "adjust_limit_reference": true,
+        "limit_mode": "price_band",
+        "sort_sell_cashflows": true,
+        "last_known_cost_fallback": true,
+        "block_opening_limit": true,
+        "spread_mode": "tick",
+        "execution_mode": "cost_threshold",
+        "buffer_mult": 2.0,
+        "gp_trade_rate": 0.3,
+        "score_to_return_slope": 0.19904352940112677,
+        "exposure_band": 0.2,
+        "allow_exposure_topup": true
+      }
+    },
+    "V4": {
+      "description": "H10 holding (H=10, 2N=100 buffer)",
+      "policy": {
+        "n": 50,
+        "h": 10,
+        "structure": "single",
+        "buffer": true,
+        "costfree": false,
+        "buy_blocks": true,
+        "sell_blocks": true,
+        "stale_days": null,
+        "lots": true,
+        "capital": 1000000.0,
+        "adjust_limit_reference": true,
+        "limit_mode": "price_band",
+        "sort_sell_cashflows": true,
+        "last_known_cost_fallback": true,
+        "block_opening_limit": true,
+        "spread_mode": "tick",
+        "execution_mode": "buffer",
+        "buffer_mult": 2.0,
+        "gp_trade_rate": 0.3,
+        "score_to_return_slope": null,
+        "exposure_band": 0.2,
+        "allow_exposure_topup": true
+      }
+    }
+  },
+  "v0_r0_verification": {
+    "passed_0_1pp_gate": true,
+    "max_net_ann_diff_pp": 0.0,
+    "max_gross_ann_diff_pp": 0.0,
+    "max_daily_nav_rel_err": 0.0,
+    "checks": [
+      {
+        "basis": "net",
+        "segment": "ALL",
+        "v0_ann": 0.25001840830268507,
+        "r0_ann": 0.25001840830268507,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      },
+      {
+        "basis": "net",
+        "segment": "S2",
+        "v0_ann": -0.020463945037990094,
+        "r0_ann": -0.020463945037990094,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      },
+      {
+        "basis": "net",
+        "segment": "2022",
+        "v0_ann": -0.04163217936463659,
+        "r0_ann": -0.04163217936463659,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      },
+      {
+        "basis": "net",
+        "segment": "2023",
+        "v0_ann": 0.0006296900886055834,
+        "r0_ann": 0.0006296900886055834,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      },
+      {
+        "basis": "net",
+        "segment": "2024",
+        "v0_ann": 1.0234051605976222,
+        "r0_ann": 1.0234051605976222,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      },
+      {
+        "basis": "gross",
+        "segment": "ALL",
+        "v0_ann": 0.4375475762898231,
+        "r0_ann": 0.4375475762898231,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      },
+      {
+        "basis": "gross",
+        "segment": "S2",
+        "v0_ann": 0.11170939842053329,
+        "r0_ann": 0.11170939842053329,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      },
+      {
+        "basis": "gross",
+        "segment": "2022",
+        "v0_ann": 0.09825121501793954,
+        "r0_ann": 0.09825121501793954,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      },
+      {
+        "basis": "gross",
+        "segment": "2023",
+        "v0_ann": 0.12499272833900288,
+        "r0_ann": 0.12499272833900288,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      },
+      {
+        "basis": "gross",
+        "segment": "2024",
+        "v0_ann": 1.3884514422067227,
+        "r0_ann": 1.3884514422067227,
+        "ann_diff_pp": 0.0,
+        "mdd_diff_pp": 0.0,
+        "sharpe_diff": 0.0,
+        "turnover_diff": 0.0
+      }
+    ]
+  },
+  "synthetic_exposure_overall": [
+    {
+      "variant": "V0",
+      "total_trades": 8758,
+      "forced_trims": 50,
+      "forced_trim_days": 1,
+      "cash_withheld_days": 8,
+      "exposure_topups": 0,
+      "max_orders_single_day": 96,
+      "max_cash_identity_error": 9.149516699835658e-10,
+      "final_asset_pnl_identity_error": -6.984919309616089e-10,
+      "min_cash": 10813.104304516599,
+      "min_nav": 623640.1329572728
+    },
+    {
+      "variant": "V1",
+      "total_trades": 7868,
+      "forced_trims": 50,
+      "forced_trim_days": 1,
+      "cash_withheld_days": 8,
+      "exposure_topups": 0,
+      "max_orders_single_day": 93,
+      "max_cash_identity_error": 6.666596163995564e-10,
+      "final_asset_pnl_identity_error": 1.3969838619232178e-09,
+      "min_cash": 13429.188018038185,
+      "min_nav": 651600.284726608
+    },
+    {
+      "variant": "V2",
+      "total_trades": 12432,
+      "forced_trims": 41,
+      "forced_trim_days": 1,
+      "cash_withheld_days": 41,
+      "exposure_topups": 40,
+      "max_orders_single_day": 58,
+      "max_cash_identity_error": 4.765752237290144e-10,
+      "final_asset_pnl_identity_error": 4.656612873077393e-10,
+      "min_cash": 1904.289923489739,
+      "min_nav": 638177.4164649406
+    },
+    {
+      "variant": "V3",
+      "total_trades": 5528,
+      "forced_trims": 50,
+      "forced_trim_days": 1,
+      "cash_withheld_days": 8,
+      "exposure_topups": 20,
+      "max_orders_single_day": 96,
+      "max_cash_identity_error": 5.366018740460277e-10,
+      "final_asset_pnl_identity_error": 4.190951585769653e-09,
+      "min_cash": 6422.4542431315995,
+      "min_nav": 678854.8769944346
+    },
+    {
+      "variant": "V4",
+      "total_trades": 5007,
+      "forced_trims": 50,
+      "forced_trim_days": 1,
+      "cash_withheld_days": 4,
+      "exposure_topups": 1,
+      "max_orders_single_day": 99,
+      "max_cash_identity_error": 7.912603905424476e-10,
+      "final_asset_pnl_identity_error": 1.3969838619232178e-09,
+      "min_cash": 21510.98389208529,
+      "min_nav": 745964.8281616903
+    }
+  ],
+  "selection_rule": "Highest net Sharpe on 2022-2023 (S2, 478 trading days); 2024 reported as pseudo-out-of-sample.",
+  "selected_variant": "V4",
+  "selection_label": "validation-selected",
+  "selected_s2_net_sharpe": 0.4941921723292371,
+  "selected_2024_pseudo_oos_net_ann": 0.7692110829718897,
+  "selected_2024_pseudo_oos_net_sharpe": 1.4798867699847837,
+  "selected_all_net_ann": 0.27698199932322143,
+  "selected_all_net_sharpe": 0.9405763036650184,
+  "s2_net_sharpe_ranking": [
+    {
+      "variant": "V4",
+      "s2_net_sharpe": 0.4941921723292371,
+      "s2_net_ann": 0.08267639115178249
+    },
+    {
+      "variant": "V3",
+      "s2_net_sharpe": 0.2538894437768909,
+      "s2_net_ann": 0.0315262520480315
+    },
+    {
+      "variant": "V1",
+      "s2_net_sharpe": 0.14789635314504146,
+      "s2_net_ann": 0.008963055214923576
+    },
+    {
+      "variant": "V0",
+      "s2_net_sharpe": 0.0037589223033831225,
+      "s2_net_ann": -0.020463945037990094
+    },
+    {
+      "variant": "V2",
+      "s2_net_sharpe": -0.06595820825538777,
+      "s2_net_ann": -0.030904111536233847
+    }
+  ],
+  "elapsed_seconds": 32.07,
+  "peak_rss_gib": 1.466
+}

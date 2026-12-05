@@ -1,0 +1,10 @@
+{
+  "updated_at": "2026-12-01T05:55:36Z",
+  "holdout_cutoff": "2026-10-01",
+  "max_trade_date_verified": "2026-09-30",
+  "total_cells": 16502332,
+  "file_size_mib": 1.24,
+  "calendar_days": 1636,
+  "stock_symbols": 5799,
+  "cb_symbols": 1072
+}

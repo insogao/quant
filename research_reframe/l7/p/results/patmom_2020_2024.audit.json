@@ -1,0 +1,60 @@
+{
+  "panel_audit": {
+    "warmup_start": "2018-07-01",
+    "min_date": "2018-07-02",
+    "max_date": "2024-12-31",
+    "n_trading_days_total": 1580,
+    "n_trading_days_2020_2024": 1212,
+    "n_symbols": 5573,
+    "n_rows_total": 7085035,
+    "pan_2020_2024_cleaning": {
+      "n_raw": 5756879,
+      "n_b_share_dropped": 0,
+      "n_pre_bse_dropped": 14193,
+      "n_recode_dropped": 301,
+      "n_exact_dup_dropped": 0,
+      "n_clean": 5742385
+    },
+    "pan_2020_2024_zero_vol_converted_to_null": 10773
+  },
+  "patmom_diag": {
+    "n_rows": 5755076,
+    "patterns": {
+      "P1": {
+        "n_triggers": 847600,
+        "trigger_rate": 0.14727868059431362,
+        "mkt_nan_when_triggered": 0,
+        "ind_nan_when_triggered": 17720,
+        "ind_nan_rate_among_triggered": 0.02090608777725342
+      },
+      "P2": {
+        "n_triggers": 570590,
+        "trigger_rate": 0.09914551953788273,
+        "mkt_nan_when_triggered": 0,
+        "ind_nan_when_triggered": 12126,
+        "ind_nan_rate_among_triggered": 0.02125168685045304
+      },
+      "P3": {
+        "n_triggers": 285935,
+        "trigger_rate": 0.04968396594588846,
+        "mkt_nan_when_triggered": 0,
+        "ind_nan_when_triggered": 10917,
+        "ind_nan_rate_among_triggered": 0.03818000594540717
+      },
+      "P5": {
+        "n_triggers": 212347,
+        "trigger_rate": 0.03689734071278989,
+        "mkt_nan_when_triggered": 0,
+        "ind_nan_when_triggered": 6360,
+        "ind_nan_rate_among_triggered": 0.029950976467762673
+      },
+      "P6": {
+        "n_triggers": 303519,
+        "trigger_rate": 0.05273935565751,
+        "mkt_nan_when_triggered": 0,
+        "ind_nan_when_triggered": 5928,
+        "ind_nan_rate_among_triggered": 0.01953090251351645
+      }
+    }
+  }
+}

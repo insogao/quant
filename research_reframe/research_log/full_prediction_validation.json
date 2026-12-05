@@ -1,0 +1,27 @@
+{
+  "2022": {
+    "files": 50,
+    "rows_per_file": 1143959,
+    "universe_hash": 7151024843210656308
+  },
+  "2023": {
+    "files": 50,
+    "rows_per_file": 1228087,
+    "universe_hash": 5612276714573438604
+  },
+  "2024": {
+    "files": 50,
+    "rows_per_file": 1261670,
+    "universe_hash": 11525981784516759890
+  },
+  "2025": {
+    "files": 50,
+    "rows_per_file": 1281647,
+    "universe_hash": 14110718979402033090
+  },
+  "2026": {
+    "files": 50,
+    "rows_per_file": 963471,
+    "universe_hash": 10751510080936630995
+  }
+}

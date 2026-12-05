@@ -1,0 +1,233 @@
+{
+  "timestamp_utc": "2026-12-03T01:47:50.983162+00:00",
+  "local_layers": {
+    "root_minute_parquets": {
+      "files": [
+        "2020.parquet",
+        "2021.parquet",
+        "2022.parquet",
+        "2023.parquet",
+        "2024.parquet",
+        "2025.parquet",
+        "2026-01.parquet",
+        "2026-02.parquet",
+        "2026-03.parquet",
+        "2026-04.parquet",
+        "2026-05.parquet",
+        "2026-06.parquet",
+        "2026-07.parquet",
+        "2026-08.parquet",
+        "2026-09.parquet"
+      ],
+      "has_2018_2019": false
+    },
+    "research_reframe_panel": {
+      "path": "D:\\quant\\research_reframe\\data\\panel.parquet",
+      "min_date": "2020-01-02",
+      "max_date_pre2025": "2024-12-31",
+      "n_symbols_2020_2024": 5560,
+      "n_symbols_active_in_2020": 4194,
+      "n_symbols_on_2020_01_02": 3751,
+      "has_2018_2019": false
+    },
+    "qmt_data_raw_daily": {
+      "path": "D:\\quant\\qmt_data\\raw\\parquet\\daily",
+      "n_symbol_dirs": 459,
+      "symbol_prefixes": [
+        "11.SH",
+        "12.SZ"
+      ],
+      "min_filename_date": "20251201",
+      "max_filename_date": "20260930",
+      "files_in_2018_2019": 0
+    },
+    "qmt_data_spool_v41": {
+      "n_entries": 957,
+      "sample": [
+        "0040e8803b0dd791945e713654332e74.json.gz",
+        "00d4c9d78e60e6e178a485b7976ac184.json.gz",
+        "00d6b1436f7b5260f322e3b9780a5bde.json.gz",
+        "00f9e5be5648d52cbee2e3d9eaaecdc5.json.gz",
+        "018d12b502af9c6cb4140c94361ff048.json.gz",
+        "01a349bd00a2ad250d49e807af59baa6.json.gz",
+        "01bdbdba890e70a76fc1faa56fc0ff31.json.gz",
+        "01d6f225b90b1610e264be35936d0160.json.gz",
+        "0216944ea3489e22aa0797c2fb6d5ebe.json.gz",
+        "0249a1a57bf8bb1a53622f0f202c27b0.json.gz"
+      ]
+    },
+    "cb_quant_db_stock_daily": {
+      "path": "D:\\quant\\cb_quant_db\\data\\parquet\\stock_daily\\source=pytdxdata",
+      "available_year_partitions": [
+        "year=2017",
+        "year=2018",
+        "year=2019",
+        "year=2020",
+        "year=2021",
+        "year=2022",
+        "year=2023",
+        "year=2024"
+      ],
+      "pre2025_parquet_files": 63,
+      "columns": [
+        "symbol",
+        "trading_date",
+        "datetime",
+        "period",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "amount",
+        "adjust",
+        "source",
+        "collected_at",
+        "version"
+      ],
+      "total_rows_2018_2019": 113132,
+      "unique_symbols_2018_2019": 185,
+      "unique_dates_2018_2019": 483,
+      "by_year": [
+        {
+          "yr": 2018,
+          "rows": 28832,
+          "unique_symbols": 165,
+          "unique_dates": 239,
+          "min_date": "2018-01-02",
+          "max_date": "2018-12-28"
+        },
+        {
+          "yr": 2019,
+          "rows": 84300,
+          "unique_symbols": 185,
+          "unique_dates": 244,
+          "min_date": "2019-01-02",
+          "max_date": "2019-12-31"
+        }
+      ]
+    },
+    "cb_quant_db_index_daily": {
+      "available_year_partitions": [
+        "year=2018"
+      ],
+      "files_2018_2019": 1
+    },
+    "adjustment_factors_2018_2019": {
+      "path": "D:\\quant\\复权因子\\all.parquet",
+      "rows_le_2019_12_31": 44186,
+      "unique_symbols_le_2019_12_31": 6028,
+      "events_in_2018_2019": 6206,
+      "unique_symbols_with_events_in_2018_2019": 3378,
+      "2020_active_symbols_covered_by_factor_table": 4194,
+      "2020_active_symbols_total": 4194
+    },
+    "other_local_parquet_candidates": []
+  },
+  "qmt_datadir_readonly": {
+    "root": "D:\\国金证券QMT交易端\\datadir",
+    "exists": true,
+    "exchanges": {
+      "SH": {
+        "total_dat_files": 2547,
+        "a_share_dat_files": 2318,
+        "empty_or_short_files": 0,
+        "total_size_mb": 48.41,
+        "files_starting_le_2019_12_31": 0,
+        "a_share_starting_le_2019_12_31": 0,
+        "files_starting_le_2024_12_31": 402,
+        "a_share_starting_le_2024_12_31": 338,
+        "earliest_date_any": "2023-09-12",
+        "earliest_file_any": "110081.DAT",
+        "earliest_date_a_share": "2024-08-26",
+        "earliest_file_a_share": "688165.DAT",
+        "records_min_med_max": [
+          6,
+          298,
+          774
+        ],
+        "a_share_records_min_med_max": [
+          15,
+          298,
+          538
+        ],
+        "first_record_year_histogram": {
+          "2023": 6,
+          "2024": 396,
+          "2025": 1359,
+          "2026": 786
+        }
+      },
+      "SZ": {
+        "total_dat_files": 3152,
+        "a_share_dat_files": 2907,
+        "empty_or_short_files": 1,
+        "total_size_mb": 60.39,
+        "files_starting_le_2019_12_31": 0,
+        "a_share_starting_le_2019_12_31": 0,
+        "files_starting_le_2024_12_31": 523,
+        "a_share_starting_le_2024_12_31": 470,
+        "earliest_date_any": "2023-11-10",
+        "earliest_file_any": "127095.DAT",
+        "earliest_date_a_share": "2024-08-16",
+        "earliest_file_a_share": "300131.DAT",
+        "records_min_med_max": [
+          3,
+          304,
+          740
+        ],
+        "a_share_records_min_med_max": [
+          3,
+          308,
+          538
+        ],
+        "first_record_year_histogram": {
+          "2023": 13,
+          "2024": 510,
+          "2025": 1660,
+          "2026": 968
+        }
+      },
+      "BJ": {
+        "total_dat_files": 357,
+        "a_share_dat_files": 357,
+        "empty_or_short_files": 0,
+        "total_size_mb": 6.26,
+        "files_starting_le_2019_12_31": 0,
+        "a_share_starting_le_2019_12_31": 0,
+        "files_starting_le_2024_12_31": 49,
+        "a_share_starting_le_2024_12_31": 49,
+        "earliest_date_any": "2024-09-05",
+        "earliest_file_any": "920961.DAT",
+        "earliest_date_a_share": "2024-09-05",
+        "earliest_file_a_share": "920961.DAT",
+        "records_min_med_max": [
+          8,
+          274,
+          536
+        ],
+        "a_share_records_min_med_max": [
+          8,
+          274,
+          536
+        ],
+        "first_record_year_histogram": {
+          "2024": 49,
+          "2025": 169,
+          "2026": 139
+        }
+      }
+    },
+    "userdata_mini_datadir": {
+      "exists": true,
+      "subdirs": [
+        "DividData",
+        "Sector",
+        "Weight",
+        "increase",
+        "marketlistinfo"
+      ],
+      "has_86400": false
+    }
+  }
+}

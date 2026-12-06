@@ -1,0 +1,484 @@
+{
+  "selection_span": [
+    "2021-07-01",
+    "2021-12-31"
+  ],
+  "best_cfg_id": 20,
+  "best_params": {
+    "depth": 2,
+    "width": 512,
+    "loss_type": "pearson_ic",
+    "multi_task": false,
+    "dropout": 0.25,
+    "weight_decay": 0.005,
+    "lr": 0.001
+  },
+  "chosen_input_mode": "raw",
+  "frozen_epochs": {
+    "3m": 30,
+    "6m": 16,
+    "12m": 18,
+    "expanding": 6,
+    "exp_hl3": 6,
+    "exp_hl6": 6,
+    "exp_hl12": 6,
+    "stale_3m_12m": 30
+  },
+  "window_selection": {
+    "3m": {
+      "epochs": 30,
+      "ic_all": 0.054085,
+      "by_epoch": {
+        "12": 0.045758,
+        "20": 0.050392,
+        "30": 0.054085
+      }
+    },
+    "6m": {
+      "epochs": 16,
+      "ic_all": 0.071958,
+      "by_epoch": {
+        "10": 0.066563,
+        "16": 0.071958,
+        "24": 0.067907
+      }
+    },
+    "12m": {
+      "epochs": 18,
+      "ic_all": 0.067911,
+      "by_epoch": {
+        "8": 0.067538,
+        "12": 0.066185,
+        "18": 0.067911
+      }
+    },
+    "expanding": {
+      "epochs": 6,
+      "ic_all": 0.083755,
+      "by_epoch": {
+        "6": 0.083755,
+        "10": 0.083315,
+        "14": 0.080078
+      }
+    }
+  },
+  "nn_input_2x2": {
+    "rg_ic_all": 0.083755,
+    "raw_ic_all": 0.086073
+  },
+  "n2_selection_span": {
+    "ic_all": 0.093699,
+    "ic_ex": 0.093764,
+    "elapsed_sec": 2852.39,
+    "days_per_batch_n2": 1
+  },
+  "n5_stop_rule": {
+    "best_n_sel_ic": 0.093699,
+    "best_l_sel_ic": 0.10232,
+    "gap_n_minus_l": -0.008621,
+    "threshold": -0.005,
+    "skip_n5": true
+  },
+  "pretest_mde80_p1": {
+    "sel_mean_diff": -0.008621467229325693,
+    "sel_hac6_se": 0.015609486990606186,
+    "n_sel_days": 125,
+    "projected_se_726": 0.00647702131502912,
+    "mde80_726": 0.018145927173588202,
+    "descriptive_only_flag": true
+  },
+  "pretest_mde80_p2": {
+    "sel_hac6_se": 0.007804743495303093,
+    "projected_se_726": 0.00323851065751456,
+    "mde80_726": 0.009072963586794101,
+    "descriptive_only_flag": true
+  },
+  "grid24_results": [
+    {
+      "cfg_id": 0,
+      "params": {
+        "depth": 2,
+        "width": 256,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": 0.080269,
+      "ic_ex": 0.080237,
+      "hac6_t": 4.51,
+      "elapsed_sec": 104.94
+    },
+    {
+      "cfg_id": 1,
+      "params": {
+        "depth": 2,
+        "width": 256,
+        "loss_type": "pearson_ic",
+        "multi_task": true,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": 0.081339,
+      "ic_ex": 0.081304,
+      "hac6_t": 5.16,
+      "elapsed_sec": 105.19
+    },
+    {
+      "cfg_id": 2,
+      "params": {
+        "depth": 2,
+        "width": 256,
+        "loss_type": "listnet",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": -0.068364,
+      "ic_ex": -0.069519,
+      "hac6_t": -2.39,
+      "elapsed_sec": 107.66
+    },
+    {
+      "cfg_id": 3,
+      "params": {
+        "depth": 2,
+        "width": 256,
+        "loss_type": "listnet",
+        "multi_task": true,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": -0.065384,
+      "ic_ex": -0.066515,
+      "hac6_t": -2.27,
+      "elapsed_sec": 108.95
+    },
+    {
+      "cfg_id": 4,
+      "params": {
+        "depth": 2,
+        "width": 512,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": 0.078348,
+      "ic_ex": 0.078374,
+      "hac6_t": 4.39,
+      "elapsed_sec": 176.22
+    },
+    {
+      "cfg_id": 5,
+      "params": {
+        "depth": 2,
+        "width": 512,
+        "loss_type": "pearson_ic",
+        "multi_task": true,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": 0.077253,
+      "ic_ex": 0.07718,
+      "hac6_t": 5.01,
+      "elapsed_sec": 176.63
+    },
+    {
+      "cfg_id": 6,
+      "params": {
+        "depth": 2,
+        "width": 512,
+        "loss_type": "listnet",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": -0.069185,
+      "ic_ex": -0.070345,
+      "hac6_t": -2.42,
+      "elapsed_sec": 179.44
+    },
+    {
+      "cfg_id": 7,
+      "params": {
+        "depth": 2,
+        "width": 512,
+        "loss_type": "listnet",
+        "multi_task": true,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": -0.065439,
+      "ic_ex": -0.06656,
+      "hac6_t": -2.26,
+      "elapsed_sec": 181.59
+    },
+    {
+      "cfg_id": 8,
+      "params": {
+        "depth": 4,
+        "width": 256,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": 0.077239,
+      "ic_ex": 0.077302,
+      "hac6_t": 4.22,
+      "elapsed_sec": 148.97
+    },
+    {
+      "cfg_id": 9,
+      "params": {
+        "depth": 4,
+        "width": 256,
+        "loss_type": "pearson_ic",
+        "multi_task": true,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": 0.078753,
+      "ic_ex": 0.078697,
+      "hac6_t": 5.16,
+      "elapsed_sec": 150.23
+    },
+    {
+      "cfg_id": 10,
+      "params": {
+        "depth": 4,
+        "width": 256,
+        "loss_type": "listnet",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": -0.071195,
+      "ic_ex": -0.072374,
+      "hac6_t": -2.46,
+      "elapsed_sec": 157.86
+    },
+    {
+      "cfg_id": 11,
+      "params": {
+        "depth": 4,
+        "width": 256,
+        "loss_type": "listnet",
+        "multi_task": true,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": -0.065441,
+      "ic_ex": -0.066556,
+      "hac6_t": -2.24,
+      "elapsed_sec": 160.47
+    },
+    {
+      "cfg_id": 12,
+      "params": {
+        "depth": 4,
+        "width": 512,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": 0.077551,
+      "ic_ex": 0.077596,
+      "hac6_t": 4.35,
+      "elapsed_sec": 281.97
+    },
+    {
+      "cfg_id": 13,
+      "params": {
+        "depth": 4,
+        "width": 512,
+        "loss_type": "pearson_ic",
+        "multi_task": true,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": 0.078154,
+      "ic_ex": 0.078126,
+      "hac6_t": 5.05,
+      "elapsed_sec": 282.41
+    },
+    {
+      "cfg_id": 14,
+      "params": {
+        "depth": 4,
+        "width": 512,
+        "loss_type": "listnet",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": -0.06928,
+      "ic_ex": -0.070439,
+      "hac6_t": -2.41,
+      "elapsed_sec": 286.93
+    },
+    {
+      "cfg_id": 15,
+      "params": {
+        "depth": 4,
+        "width": 512,
+        "loss_type": "listnet",
+        "multi_task": true,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0015
+      },
+      "ic_all": -0.065224,
+      "ic_ex": -0.066357,
+      "hac6_t": -2.26,
+      "elapsed_sec": 288.88
+    },
+    {
+      "cfg_id": 16,
+      "params": {
+        "depth": 2,
+        "width": 256,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.05,
+        "weight_decay": 0.0001,
+        "lr": 0.0015
+      },
+      "ic_all": 0.080833,
+      "ic_ex": 0.080799,
+      "hac6_t": 4.5,
+      "elapsed_sec": 109.46
+    },
+    {
+      "cfg_id": 17,
+      "params": {
+        "depth": 2,
+        "width": 256,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.3,
+        "weight_decay": 0.005,
+        "lr": 0.0015
+      },
+      "ic_all": 0.077768,
+      "ic_ex": 0.077734,
+      "hac6_t": 4.42,
+      "elapsed_sec": 104.82
+    },
+    {
+      "cfg_id": 18,
+      "params": {
+        "depth": 2,
+        "width": 256,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0008
+      },
+      "ic_all": 0.081735,
+      "ic_ex": 0.081695,
+      "hac6_t": 4.68,
+      "elapsed_sec": 103.98
+    },
+    {
+      "cfg_id": 19,
+      "params": {
+        "depth": 2,
+        "width": 256,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.15,
+        "weight_decay": 0.001,
+        "lr": 0.0025
+      },
+      "ic_all": 0.075861,
+      "ic_ex": 0.075819,
+      "hac6_t": 4.14,
+      "elapsed_sec": 103.62
+    },
+    {
+      "cfg_id": 20,
+      "params": {
+        "depth": 2,
+        "width": 512,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.25,
+        "weight_decay": 0.005,
+        "lr": 0.001
+      },
+      "ic_all": 0.083315,
+      "ic_ex": 0.083341,
+      "hac6_t": 4.67,
+      "elapsed_sec": 177.68
+    },
+    {
+      "cfg_id": 21,
+      "params": {
+        "depth": 4,
+        "width": 256,
+        "loss_type": "pearson_ic",
+        "multi_task": false,
+        "dropout": 0.25,
+        "weight_decay": 0.005,
+        "lr": 0.001
+      },
+      "ic_all": 0.080854,
+      "ic_ex": 0.080878,
+      "hac6_t": 4.46,
+      "elapsed_sec": 147.75
+    },
+    {
+      "cfg_id": 22,
+      "params": {
+        "depth": 2,
+        "width": 256,
+        "loss_type": "listnet",
+        "multi_task": false,
+        "dropout": 0.25,
+        "weight_decay": 0.005,
+        "lr": 0.001
+      },
+      "ic_all": -0.068596,
+      "ic_ex": -0.069754,
+      "hac6_t": -2.38,
+      "elapsed_sec": 106.77
+    },
+    {
+      "cfg_id": 23,
+      "params": {
+        "depth": 2,
+        "width": 512,
+        "loss_type": "pearson_ic",
+        "multi_task": true,
+        "dropout": 0.25,
+        "weight_decay": 0.005,
+        "lr": 0.001
+      },
+      "ic_all": 0.081565,
+      "ic_ex": 0.081565,
+      "hac6_t": 5.32,
+      "elapsed_sec": 177.33
+    }
+  ],
+  "elapsed_sec": 6793.18,
+  "rss_gib": 3.78
+}

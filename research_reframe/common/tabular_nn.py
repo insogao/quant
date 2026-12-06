@@ -193,8 +193,24 @@ class GPUDayPackedDataset:
 
         # Store features on GPU in FP16 to keep VRAM tiny (~1.9 GiB even for 5.3M rows!); FP32 on CPU
         feat_dtype = np.float16 if self.device.type == "cuda" else np.float32
-        self.x_num = torch.from_numpy(np.ascontiguousarray(x_num[order], dtype=feat_dtype)).to(self.device)
-        self.x_nan = torch.from_numpy(np.ascontiguousarray(x_nan[order], dtype=feat_dtype)).to(self.device)
+        if x_num.dtype == feat_dtype:
+            xn_ord = x_num[order]
+        else:
+            xn_ord = np.empty(x_num.shape, dtype=feat_dtype)
+            for st in range(0, len(order), 262144):
+                en = min(len(order), st + 262144)
+                xn_ord[st:en] = x_num[order[st:en]].astype(feat_dtype, copy=False)
+        self.x_num = torch.from_numpy(np.ascontiguousarray(xn_ord)).to(self.device)
+        del xn_ord
+        if x_nan.dtype == feat_dtype:
+            xna_ord = x_nan[order]
+        else:
+            xna_ord = np.empty(x_nan.shape, dtype=feat_dtype)
+            for st in range(0, len(order), 262144):
+                en = min(len(order), st + 262144)
+                xna_ord[st:en] = x_nan[order[st:en]].astype(feat_dtype, copy=False)
+        self.x_nan = torch.from_numpy(np.ascontiguousarray(xna_ord)).to(self.device)
+        del xna_ord
         yt = np.ascontiguousarray(y_targets[order], dtype=np.float32)
         if yt.ndim == 1:
             yt = yt[:, None]
@@ -292,22 +308,52 @@ def prepare_nn_inputs(
     num_mean: np.ndarray | None = None,
     num_std: np.ndarray | None = None,
     fit_stats: bool = False,
+    out_dtype: Any = np.float32,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Assemble `(x_num [N, 95], x_nan [N, 89], mean [95], std [95])` with strictly train-fitted scaling."""
-    nan_flags = (~np.isfinite(x_feat)).astype(np.float32)
-    comb = np.concatenate([x_feat.astype(np.float32, copy=False), x_mkt.astype(np.float32, copy=False)], axis=1)
+    n_rows, c_feat = x_feat.shape
+    c_mkt = x_mkt.shape[1]
+    c_tot = c_feat + c_mkt
     if fit_stats or num_mean is None or num_std is None:
-        # Train-only finite mean/std (clipping extreme raw tails at ±5 SD)
-        with np.errstate(all="ignore"):
-            mu = np.nanmean(comb, axis=0).astype(np.float32)
-            sd = np.nanstd(comb, axis=0).astype(np.float32)
-        mu = np.where(np.isfinite(mu), mu, 0.0).astype(np.float32)
+        # Chunked exact finite mean/std (zero full-size float32 temp copy!)
+        cnt = np.zeros(c_tot, dtype=np.float64)
+        s1 = np.zeros(c_tot, dtype=np.float64)
+        s2 = np.zeros(c_tot, dtype=np.float64)
+        for st in range(0, n_rows, 262144):
+            en = min(n_rows, st + 262144)
+            xf = np.asarray(x_feat[st:en], dtype=np.float32)
+            xm = np.asarray(x_mkt[st:en], dtype=np.float32)
+            for off, blk in ((0, xf), (c_feat, xm)):
+                fin = np.isfinite(blk)
+                val = np.where(fin, blk, 0.0).astype(np.float64)
+                c_end = off + blk.shape[1]
+                cnt[off:c_end] += fin.sum(axis=0)
+                s1[off:c_end] += val.sum(axis=0)
+                s2[off:c_end] += (val * val).sum(axis=0)
+        safe_cnt = np.maximum(cnt, 1.0)
+        mu64 = np.where(cnt > 0, s1 / safe_cnt, 0.0)
+        var64 = np.where(cnt > 0, np.maximum(s2 / safe_cnt - mu64 * mu64, 0.0), 1.0)
+        mu = mu64.astype(np.float32)
+        sd = np.sqrt(var64).astype(np.float32)
         sd = np.where(np.isfinite(sd) & (sd > 1e-6), sd, 1.0).astype(np.float32)
     else:
         mu, sd = num_mean, num_std
 
-    x_num = np.where(np.isfinite(comb), (comb - mu) / sd, 0.0).astype(np.float32)
-    np.clip(x_num, -5.0, 5.0, out=x_num)
+    x_num = np.empty((n_rows, c_tot), dtype=out_dtype)
+    nan_flags = np.empty((n_rows, c_feat), dtype=out_dtype)
+    for st in range(0, n_rows, 262144):
+        en = min(n_rows, st + 262144)
+        xf = np.asarray(x_feat[st:en], dtype=np.float32)
+        xm = np.asarray(x_mkt[st:en], dtype=np.float32)
+        fin_f = np.isfinite(xf)
+        nan_flags[st:en] = (~fin_f).astype(out_dtype)
+        zf = np.where(fin_f, (xf - mu[:c_feat]) / sd[:c_feat], 0.0)
+        np.clip(zf, -5.0, 5.0, out=zf)
+        x_num[st:en, :c_feat] = zf.astype(out_dtype, copy=False)
+        fin_m = np.isfinite(xm)
+        zm = np.where(fin_m, (xm - mu[c_feat:]) / sd[c_feat:], 0.0)
+        np.clip(zm, -5.0, 5.0, out=zm)
+        x_num[st:en, c_feat:] = zm.astype(out_dtype, copy=False)
     return x_num, nan_flags, mu, sd
 
 
@@ -315,7 +361,12 @@ def _gather_day_batch(
     ds: GPUDayPackedDataset,
     batch_day_indices: np.ndarray,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, list[tuple[int, int]], torch.Tensor]:
-    """Gather a batch of trading days on GPU using fast index slices."""
+    """Gather a batch of trading days on GPU (zero-copy contiguous slice when `len == 1`)."""
+    if len(batch_day_indices) == 1:
+        di = int(batch_day_indices[0])
+        st, en = int(ds.day_starts[di]), int(ds.day_ends[di])
+        dw = ds.day_weights[di : di + 1]
+        return ds.x_num[st:en], ds.x_nan[st:en], ds.y[st:en], ds.y_valid[st:en], [(0, en - st)], dw
     idx_parts = []
     slices: list[tuple[int, int]] = []
     cur = 0
@@ -484,6 +535,9 @@ def train_tabular_nn(
 
     elapsed = time.perf_counter() - t0
     mon_stats = mon.result() if mon is not None else None
+    peak_alloc = round(float(torch.cuda.max_memory_allocated(device)) / (1024**3), 3) if device.type == "cuda" else 0.0
+    peak_res = round(float(torch.cuda.max_memory_reserved(device)) / (1024**3), 3) if device.type == "cuda" else 0.0
+    del opt, scheduler, swa_state, ref_params
     enforce_tree_limit()
 
     info: dict[str, Any] = {
@@ -491,6 +545,9 @@ def train_tabular_nn(
         "swa_count": int(swa_count),
         "mean_loss": float(loss_acc.item() / max(step, 1)),
         "elapsed_sec": round(elapsed, 3),
+        "sec_per_epoch": round(elapsed / max(cfg.epochs, 1), 3),
+        "peak_vram_alloc_gib": peak_alloc,
+        "peak_vram_reserved_gib": peak_res,
         "rss_gib": round(tree_rss_gib(), 2),
         "monitor": mon_stats,
     }
@@ -503,7 +560,7 @@ def predict_tabular_nn(
     x_num: np.ndarray,
     x_nan: np.ndarray,
     *,
-    batch_rows: int = 65536,
+    batch_rows: int = 8192,
     device: torch.device | str = "cuda",
 ) -> np.ndarray:
     """Predict `hold_resid5` head (averaged across `K` TabM members) in BF16."""

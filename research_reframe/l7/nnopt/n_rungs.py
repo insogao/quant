@@ -95,19 +95,35 @@ def _train_nn_cell(
 
     mt = bool(best_params["multi_task"])
     y_ok = np.isfinite(y_rank_mat[:, 1])
-    preds_acc = np.zeros(len(span_idx), dtype=np.float64)
+    ckpt_p = PREDS_DIR / f"_ckpt_{cell_name}.npz"
+    if save_parquet and ckpt_p.exists():
+        with np.load(ckpt_p) as ck:
+            preds_acc = ck["preds_acc"].astype(np.float64)
+            start_fi = int(ck["next_fi"])
+        print(f"  [Resume ckpt {cell_name}] from refit {start_fi}/{len(folds)}", flush=True)
+    else:
+        preds_acc = np.zeros(len(span_idx), dtype=np.float64)
+        start_fi = 0
 
-    for fi, f in enumerate(folds):
+    torch.cuda.empty_cache()
+    torch.cuda.reset_peak_memory_stats()
+    cell_sec_per_ep: list[float] = []
+    cell_gpu_utils: list[float] = []
+
+    for fi in range(start_fi, len(folds)):
+        f = folds[fi]
         tr_idx, tr_w = select_train_indices(row_dates, led_use, elig, y_ok, f.t_k, window, fc_start=FC_START_DEFAULT)
         pr_idx = select_pred_indices(row_dates, elig, f.t_k, f.t_next)
 
-        xn_tr, xna_tr, mu, sd = prepare_nn_inputs(np.asarray(X_feat[tr_idx], dtype=np.float32), x_mkt_all[tr_idx], fit_stats=True)
-        xn_pr, xna_pr, _, _ = prepare_nn_inputs(np.asarray(X_feat[pr_idx], dtype=np.float32), x_mkt_all[pr_idx], num_mean=mu, num_std=sd)
+        xn_tr, xna_tr, mu, sd = prepare_nn_inputs(np.asarray(X_feat[tr_idx], dtype=np.float32), x_mkt_all[tr_idx], fit_stats=True, out_dtype=np.float16)
         y_tr = y_rank_mat[tr_idx] if mt else y_rank_mat[tr_idx, 1:2]
         gpu_ds = GPUDayPackedDataset(xn_tr, xna_tr, day_ids[tr_idx], y_tr, row_weights=tr_w, device="cuda")
+        del xn_tr, xna_tr, y_tr
+        gc.collect()
+        xn_pr, xna_pr, _, _ = prepare_nn_inputs(np.asarray(X_feat[pr_idx], dtype=np.float32), x_mkt_all[pr_idx], num_mean=mu, num_std=sd)
 
         p_fold = np.zeros(len(pr_idx), dtype=np.float64)
-        for sd_val in seeds:
+        for si, sd_val in enumerate(seeds):
             cfg = TabularNNConfig(
                 n_num_features=95,
                 n_nan_features=89,
@@ -122,21 +138,35 @@ def _train_nn_cell(
                 weight_decay=float(best_params["weight_decay"]),
                 epochs=int(epochs),
                 days_per_batch=int(days_per_batch),
+                swa_last_frac=0.50 if int(epochs) <= 3 else 0.25,
                 seed=int(sd_val) + fi * 17,
             )
-            model, _ = train_tabular_nn(gpu_ds, cfg)
+            mon_tag = f"{cell_name}_f{fi}_s{si}" if (fi == start_fi and si == 0) else None
+            model, tr_info = train_tabular_nn(gpu_ds, cfg, monitor_stage=mon_tag)
+            cell_sec_per_ep.append(float(tr_info["sec_per_epoch"]))
+            if tr_info.get("monitor") and tr_info["monitor"].get("mean_gpu_util") is not None:
+                cell_gpu_utils.append(float(tr_info["monitor"]["mean_gpu_util"]))
             p_fold += predict_tabular_nn(model, xn_pr, xna_pr, device="cuda").astype(np.float64) / float(len(seeds))
             del model
+            torch.cuda.empty_cache()
 
         preds_acc[pos_map[pr_idx]] = p_fold
-        del gpu_ds, xn_tr, xna_tr, xn_pr, xna_pr
+        del gpu_ds, xn_pr, xna_pr
         torch.cuda.empty_cache()
 
-        if (fi + 1) % 12 == 0 or (fi + 1) == len(folds):
+        if save_parquet:
+            tmp_ck = PREDS_DIR / f"_ckpt_{cell_name}.tmp.npz"
+            np.savez(tmp_ck, preds_acc=preds_acc.astype(np.float32), next_fi=np.int32(fi + 1))
+            tmp_ck.replace(ckpt_p)
+
+        if fi == start_fi or (fi + 1) % 3 == 0 or (fi + 1) == len(folds):
             gc.collect()
+            alloc_g = torch.cuda.max_memory_allocated() / (1024**3)
+            res_g = torch.cuda.max_memory_reserved() / (1024**3)
             print(
                 f"    [{cell_name}] refit {fi+1:3d}/{len(folds)} (t_k={f.t_k}, rows={len(tr_idx):,}, "
-                f"elapsed={time.perf_counter()-t0:.1f}s, RSS={tree_rss_gib():.2f}GiB)",
+                f"elapsed={time.perf_counter()-t0:.1f}s, s/ep={np.mean(cell_sec_per_ep[-len(seeds):]):.1f}, "
+                f"VRAM alloc/res={alloc_g:.2f}/{res_g:.2f}GiB, RSS={tree_rss_gib():.2f}GiB)",
                 flush=True,
             )
 
@@ -150,6 +180,8 @@ def _train_nn_cell(
         })
         assert_max_date_le_2024(df_out, f"nnopt_{cell_name}")
         df_out.write_parquet(out_p, compression="zstd")
+        if ckpt_p.exists():
+            ckpt_p.unlink()
 
     info = {
         "cell": cell_name,
@@ -160,9 +192,18 @@ def _train_nn_cell(
         "epochs": epochs,
         "n_refits": len(folds),
         "elapsed_sec": round(time.perf_counter() - t0, 2),
+        "mean_sec_per_epoch": round(float(np.mean(cell_sec_per_ep)), 2) if cell_sec_per_ep else None,
+        "peak_vram_alloc_gib": round(float(torch.cuda.max_memory_allocated()) / (1024**3), 3),
+        "peak_vram_reserved_gib": round(float(torch.cuda.max_memory_reserved()) / (1024**3), 3),
+        "mean_gpu_util": round(float(np.mean(cell_gpu_utils)), 1) if cell_gpu_utils else None,
     }
     log_attempt("l7_nnopt_n_rungs", info, idea_id="I046", fits=len(folds) * len(seeds), max_date_read=span_end)
-    print(f"  [DONE {cell_name}] {len(folds)} refits x {len(seeds)} seeds (K={n_members}) in {info['elapsed_sec']:.1f}s", flush=True)
+    print(
+        f"  [DONE {cell_name}] {len(folds)} refits x {len(seeds)} seeds (K={n_members}) in {info['elapsed_sec']:.1f}s | "
+        f"VRAM alloc/res={info['peak_vram_alloc_gib']:.2f}/{info['peak_vram_reserved_gib']:.2f}GiB | "
+        f"s/ep={info['mean_sec_per_epoch']} | gpu_util={info['mean_gpu_util']}%",
+        flush=True,
+    )
     return preds_f, info
 
 
@@ -198,7 +239,7 @@ def _run_n3_video_mode(
         return pl.read_parquet(out_p)["prediction"].to_numpy().astype(np.float32), {"cell": cell_name, "cached": True}
 
     t0 = time.perf_counter()
-    folds = build_refit_schedule(np.unique(row_dates), span_start, span_end, step=step_name := "weekly")
+    folds = build_refit_schedule(np.unique(row_dates), span_start, span_end, step="weekly")
     pos_map = np.full(len(meta), -1, dtype=np.int32)
     pos_map[span_idx] = np.arange(len(span_idx), dtype=np.int32)
     preds_out = np.full(len(span_idx), np.nan, dtype=np.float32)
@@ -210,15 +251,21 @@ def _run_n3_video_mode(
     prev_mu: np.ndarray | None = None
     prev_sd: np.ndarray | None = None
     prev_tk: dt.date | None = None
+    torch.cuda.empty_cache()
+    torch.cuda.reset_peak_memory_stats()
+    n3_sec_per_ep: list[float] = []
+    n3_gpu_utils: list[float] = []
 
     for fi, f in enumerate(folds):
         pr_idx = select_pred_indices(row_dates, elig, f.t_k, f.t_next)
 
         if prev_state is None:
             tr_idx, tr_w = select_train_indices(row_dates, led_use, elig, y_ok, f.t_k, "expanding", fc_start=FC_START_DEFAULT)
-            xn_tr, xna_tr, prev_mu, prev_sd = prepare_nn_inputs(np.asarray(X_feat[tr_idx], dtype=np.float32), x_mkt_all[tr_idx], fit_stats=True)
+            xn_tr, xna_tr, prev_mu, prev_sd = prepare_nn_inputs(np.asarray(X_feat[tr_idx], dtype=np.float32), x_mkt_all[tr_idx], fit_stats=True, out_dtype=np.float16)
             y_tr = y_rank_mat[tr_idx] if mt else y_rank_mat[tr_idx, 1:2]
             gpu_ds = GPUDayPackedDataset(xn_tr, xna_tr, day_ids[tr_idx], y_tr, row_weights=tr_w, device="cuda")
+            del xn_tr, xna_tr, y_tr
+            gc.collect()
             cfg = TabularNNConfig(
                 n_num_features=95, n_nan_features=89, plr_freq=4,
                 depth=int(best_params["depth"]), width=int(best_params["width"]),
@@ -227,13 +274,17 @@ def _run_n3_video_mode(
                 lr=float(best_params["lr"]), weight_decay=float(best_params["weight_decay"]),
                 epochs=int(init_epochs), days_per_batch=int(days_per_batch), seed=SEED,
             )
-            model, _ = train_tabular_nn(gpu_ds, cfg)
-            del gpu_ds, xn_tr, xna_tr
+            model, tr_i = train_tabular_nn(gpu_ds, cfg, monitor_stage=f"{cell_name}_init")
+            n3_sec_per_ep.append(float(tr_i["sec_per_epoch"]))
+            if tr_i.get("monitor") and tr_i["monitor"].get("mean_gpu_util") is not None:
+                n3_gpu_utils.append(float(tr_i["monitor"]["mean_gpu_util"]))
+            del gpu_ds
         else:
             tr_idx, tr_w = select_train_indices(row_dates, led_use, elig, y_ok, f.t_k, replay_window, fc_start=FC_START_DEFAULT)
-            xn_tr, xna_tr, _, _ = prepare_nn_inputs(np.asarray(X_feat[tr_idx], dtype=np.float32), x_mkt_all[tr_idx], num_mean=prev_mu, num_std=prev_sd)
+            xn_tr, xna_tr, _, _ = prepare_nn_inputs(np.asarray(X_feat[tr_idx], dtype=np.float32), x_mkt_all[tr_idx], num_mean=prev_mu, num_std=prev_sd, out_dtype=np.float16)
             y_tr = y_rank_mat[tr_idx] if mt else y_rank_mat[tr_idx, 1:2]
             gpu_ds = GPUDayPackedDataset(xn_tr, xna_tr, day_ids[tr_idx], y_tr, row_weights=tr_w, device="cuda")
+            del xn_tr, xna_tr, y_tr
 
             # Identify newest-week day indices inside gpu_ds
             prev_tk_64 = np.datetime64(prev_tk, "D")
@@ -252,14 +303,18 @@ def _run_n3_video_mode(
                 weight_decay=float(best_params["weight_decay"]),
                 epochs=1, days_per_batch=max(2, int(days_per_batch)), seed=SEED + fi * 13,
             )
-            model, _ = train_tabular_nn(
+            model, tr_i = train_tabular_nn(
                 gpu_ds, cfg,
                 init_state_dict=prev_state,
                 n_steps_override=int(n_steps_wk),
                 new_day_indices=new_day_pos,
                 new_replay_ratio=float(new_replay_ratio),
+                monitor_stage=f"{cell_name}_wk1" if fi == 1 else None,
             )
-            del gpu_ds, xn_tr, xna_tr
+            n3_sec_per_ep.append(float(tr_i["sec_per_epoch"]))
+            if tr_i.get("monitor") and tr_i["monitor"].get("mean_gpu_util") is not None:
+                n3_gpu_utils.append(float(tr_i["monitor"]["mean_gpu_util"]))
+            del gpu_ds
 
         xn_pr, xna_pr, _, _ = prepare_nn_inputs(np.asarray(X_feat[pr_idx], dtype=np.float32), x_mkt_all[pr_idx], num_mean=prev_mu, num_std=prev_sd)
         preds_out[pos_map[pr_idx]] = predict_tabular_nn(model, xn_pr, xna_pr, device="cuda")
@@ -282,8 +337,22 @@ def _run_n3_video_mode(
         assert_max_date_le_2024(df_out, f"nnopt_{cell_name}")
         df_out.write_parquet(out_p, compression="zstd")
 
-    info = {"cell": cell_name, "n_steps_wk": n_steps_wk, "new_replay_ratio": new_replay_ratio, "replay_window": replay_window, "n_members": n_members, "elapsed_sec": round(time.perf_counter() - t0, 2)}
+    info = {
+        "cell": cell_name, "n_steps_wk": n_steps_wk, "new_replay_ratio": new_replay_ratio,
+        "replay_window": replay_window, "n_members": n_members,
+        "elapsed_sec": round(time.perf_counter() - t0, 2),
+        "mean_sec_per_epoch": round(float(np.mean(n3_sec_per_ep)), 2) if n3_sec_per_ep else None,
+        "peak_vram_alloc_gib": round(float(torch.cuda.max_memory_allocated()) / (1024**3), 3),
+        "peak_vram_reserved_gib": round(float(torch.cuda.max_memory_reserved()) / (1024**3), 3),
+        "mean_gpu_util": round(float(np.mean(n3_gpu_utils)), 1) if n3_gpu_utils else None,
+    }
     log_attempt("l7_nnopt_n_rungs", info, idea_id="I046", fits=len(folds), max_date_read=span_end)
+    print(
+        f"  [DONE {cell_name}] {len(folds)} wks in {info['elapsed_sec']:.1f}s | "
+        f"VRAM alloc/res={info['peak_vram_alloc_gib']:.2f}/{info['peak_vram_reserved_gib']:.2f}GiB | "
+        f"s/ep={info['mean_sec_per_epoch']} | gpu_util={info['mean_gpu_util']}%",
+        flush=True,
+    )
     return preds_out, info
 
 
@@ -356,8 +425,26 @@ def _run_n4_pretrain_l2sp(
     pre_mu: np.ndarray | None = None
     pre_sd: np.ndarray | None = None
 
+    ckpt_n4 = PREDS_DIR / f"_ckpt_{cell_name}.pt"
+    if save_parquet and ckpt_n4.exists():
+        ck = torch.load(ckpt_n4, map_location="cpu", weights_only=False)
+        preds_out = ck["preds_out"].astype(np.float32)
+        pre_state = ck["pre_state"]
+        pre_mu = ck["pre_mu"]
+        pre_sd = ck["pre_sd"]
+        start_fi = int(ck["next_fi"])
+        print(f"  [Resume ckpt {cell_name}] from refit {start_fi}/{len(folds)}", flush=True)
+    else:
+        start_fi = 0
+
+    torch.cuda.empty_cache()
+    torch.cuda.reset_peak_memory_stats()
+    n4_sec_per_ep: list[float] = []
+    n4_gpu_utils: list[float] = []
+
     # Refresh 2012..t_k pretrain weights semi-annually (every 6 months, strictly < t_k!) and fine-tune monthly with L2-SP!
-    for fi, f in enumerate(folds):
+    for fi in range(start_fi, len(folds)):
+        f = folds[fi]
         if pre_state is None or (fi % 6 == 0):
             tr_exp, _ = select_train_indices(rd24, led24, el24, yok24, f.t_k, "expanding", fc_start=FC_START_DEFAULT)
             X_pre_comb = np.vstack([X19_sub, np.asarray(X24[tr_exp], dtype=np.float32)])
@@ -365,10 +452,12 @@ def _run_n4_pretrain_l2sp(
             y_pre_comb = np.vstack([y19_sub, y24_mat[tr_exp] if mt else y24_mat[tr_exp, 1:2]])
             did_pre = np.concatenate([did19, did24[tr_exp]])
 
-            xn_p, xna_p, pre_mu, pre_sd = prepare_nn_inputs(X_pre_comb, xm_pre_comb, fit_stats=True)
+            xn_p, xna_p, pre_mu, pre_sd = prepare_nn_inputs(X_pre_comb, xm_pre_comb, fit_stats=True, out_dtype=np.float16)
             del X_pre_comb, xm_pre_comb
+            gc.collect()
             gpu_pre = GPUDayPackedDataset(xn_p, xna_p, did_pre, y_pre_comb, device="cuda")
             del xn_p, xna_p, y_pre_comb, did_pre
+            gc.collect()
 
             cfg_pre = TabularNNConfig(
                 n_num_features=95, n_nan_features=89, plr_freq=4,
@@ -378,7 +467,9 @@ def _run_n4_pretrain_l2sp(
                 lr=float(best_params["lr"]), weight_decay=float(best_params["weight_decay"]),
                 epochs=int(pre_epochs), days_per_batch=max(1, int(days_per_batch)), seed=SEED + fi,
             )
-            m_pre, _ = train_tabular_nn(gpu_pre, cfg_pre)
+            m_pre, tr_p = train_tabular_nn(gpu_pre, cfg_pre, monitor_stage=f"{cell_name}_pre{fi}" if fi == start_fi else None)
+            if tr_p.get("monitor") and tr_p["monitor"].get("mean_gpu_util") is not None:
+                n4_gpu_utils.append(float(tr_p["monitor"]["mean_gpu_util"]))
             pre_state = {k: v.detach().cpu().clone() for k, v in m_pre.state_dict().items()}
             del gpu_pre, m_pre
             torch.cuda.empty_cache()
@@ -387,10 +478,12 @@ def _run_n4_pretrain_l2sp(
         # Monthly L2-SP fine-tuning on last `ft_window`!
         tr_ft, tr_w = select_train_indices(rd24, led24, el24, yok24, f.t_k, ft_window, fc_start=FC_START_DEFAULT)
         pr_idx = select_pred_indices(rd24, el24, f.t_k, f.t_next)
-        xn_ft, xna_ft, _, _ = prepare_nn_inputs(np.asarray(X24[tr_ft], dtype=np.float32), xmkt24[tr_ft], num_mean=pre_mu, num_std=pre_sd)
-        xn_pr, xna_pr, _, _ = prepare_nn_inputs(np.asarray(X24[pr_idx], dtype=np.float32), xmkt24[pr_idx], num_mean=pre_mu, num_std=pre_sd)
+        xn_ft, xna_ft, _, _ = prepare_nn_inputs(np.asarray(X24[tr_ft], dtype=np.float32), xmkt24[tr_ft], num_mean=pre_mu, num_std=pre_sd, out_dtype=np.float16)
+        xn_pr, xna_pr, _, _ = prepare_nn_inputs(np.asarray(X24[pr_idx], dtype=np.float32), xmkt24[pr_idx], num_mean=pre_mu, num_std=pre_sd, out_dtype=np.float16)
         y_ft = y24_mat[tr_ft] if mt else y24_mat[tr_ft, 1:2]
         gpu_ft = GPUDayPackedDataset(xn_ft, xna_ft, did24[tr_ft], y_ft, row_weights=tr_w, device="cuda")
+        del xn_ft, xna_ft, y_ft
+        gc.collect()
 
         cfg_ft = TabularNNConfig(
             n_num_features=95, n_nan_features=89, plr_freq=4,
@@ -402,14 +495,24 @@ def _run_n4_pretrain_l2sp(
             l2_sp_lambda=float(l2_sp_lambda),
             epochs=int(ft_epochs), days_per_batch=max(1, int(days_per_batch)), seed=SEED + 500 + fi,
         )
-        m_ft, _ = train_tabular_nn(gpu_ft, cfg_ft, init_state_dict=pre_state, pretrained_ref_state=pre_state)
+        m_ft, tr_f = train_tabular_nn(gpu_ft, cfg_ft, init_state_dict=pre_state, pretrained_ref_state=pre_state, monitor_stage=f"{cell_name}_ft{fi}" if fi == start_fi else None)
+        n4_sec_per_ep.append(float(tr_f["sec_per_epoch"]))
+        if tr_f.get("monitor") and tr_f["monitor"].get("mean_gpu_util") is not None:
+            n4_gpu_utils.append(float(tr_f["monitor"]["mean_gpu_util"]))
         preds_out[pos_map[pr_idx]] = predict_tabular_nn(m_ft, xn_pr, xna_pr, device="cuda")
-        del gpu_ft, m_ft, xn_ft, xna_ft, xn_pr, xna_pr
+        del gpu_ft, m_ft, xn_pr, xna_pr
         torch.cuda.empty_cache()
+
+        if save_parquet:
+            tmp_n4 = PREDS_DIR / f"_ckpt_{cell_name}.tmp.pt"
+            torch.save({"preds_out": preds_out, "pre_state": pre_state, "pre_mu": pre_mu, "pre_sd": pre_sd, "next_fi": fi + 1}, tmp_n4)
+            tmp_n4.replace(ckpt_n4)
 
         if (fi + 1) % 6 == 0 or (fi + 1) == len(folds):
             gc.collect()
-            print(f"    [{cell_name}] refit {fi+1:2d}/{len(folds)} (elapsed={time.perf_counter()-t0:.1f}s)", flush=True)
+            alloc_g = torch.cuda.max_memory_allocated() / (1024**3)
+            res_g = torch.cuda.max_memory_reserved() / (1024**3)
+            print(f"    [{cell_name}] refit {fi+1:2d}/{len(folds)} (elapsed={time.perf_counter()-t0:.1f}s, VRAM={alloc_g:.2f}/{res_g:.2f}GiB, RSS={tree_rss_gib():.2f}GiB)", flush=True)
 
     del X19_sub, xmkt19_sub, y19_sub, pre_state
     gc.collect()
@@ -423,14 +526,31 @@ def _run_n4_pretrain_l2sp(
         })
         assert_max_date_le_2024(df_out, f"nnopt_{cell_name}")
         df_out.write_parquet(out_p, compression="zstd")
+        if ckpt_n4.exists():
+            ckpt_n4.unlink()
 
-    info = {"cell": cell_name, "ft_window": ft_window, "l2_sp_lambda": l2_sp_lambda, "n_members": n_members, "elapsed_sec": round(time.perf_counter() - t0, 2)}
+    info = {
+        "cell": cell_name, "ft_window": ft_window, "l2_sp_lambda": l2_sp_lambda, "n_members": n_members,
+        "elapsed_sec": round(time.perf_counter() - t0, 2),
+        "mean_sec_per_epoch": round(float(np.mean(n4_sec_per_ep)), 2) if n4_sec_per_ep else None,
+        "peak_vram_alloc_gib": round(float(torch.cuda.max_memory_allocated()) / (1024**3), 3),
+        "peak_vram_reserved_gib": round(float(torch.cuda.max_memory_reserved()) / (1024**3), 3),
+        "mean_gpu_util": round(float(np.mean(n4_gpu_utils)), 1) if n4_gpu_utils else None,
+    }
     log_attempt("l7_nnopt_n_rungs", info, idea_id="I046", fits=len(folds), max_date_read=span_end)
+    print(
+        f"  [DONE {cell_name}] {len(folds)} refits in {info['elapsed_sec']:.1f}s | "
+        f"VRAM alloc/res={info['peak_vram_alloc_gib']:.2f}/{info['peak_vram_reserved_gib']:.2f}GiB | "
+        f"s/ep={info['mean_sec_per_epoch']} | gpu_util={info['mean_gpu_util']}%",
+        flush=True,
+    )
     return preds_out, info
 
 
 def run_all_n_rungs() -> dict[str, Any]:
     assert torch.cuda.is_available(), "CUDA GPU required!"
+    # Hard-cap CUDA allocator at 78% (~6.24 GiB on 8 GiB RTX 4060) to prevent Windows WDDM shared-RAM spill!
+    torch.cuda.set_per_process_memory_fraction(0.78, 0)
     t0 = time.perf_counter()
     PREDS_DIR.mkdir(parents=True, exist_ok=True)
     n1_sel = json.loads(N1_SEL_JSON.read_text(encoding="utf-8"))
@@ -466,14 +586,17 @@ def run_all_n_rungs() -> dict[str, Any]:
 
     # ------------------------------------------------------------------
     # Compute Cap Check (§6): project N-surface wall time and apply fallback order if > 6.0h
+    # Measured from n1_select.py on RTX 4060 (w512 d2: K1=6.5s/ep at 3.5M rows; K8 dpb=1=55s/ep at 3.5M rows)
     # ------------------------------------------------------------------
-    # Measured per-epoch sec at avg expanding (3.5M rows) for K=1:
     ep_exp = int(frozen_epochs["expanding"])
-    sec_per_ep_k1 = 3.6 if best_params["width"] == 256 else 10.7
+    sec_per_ep_k1 = 3.6 if best_params["width"] == 256 else 6.5
+    sec_per_ep_k8 = 26.0 if best_params["width"] == 256 else 55.0
     sec_exp_k1 = sec_per_ep_k1 * ep_exp
-    proj_n1_monthly_hr = 36 * (2 * 0.25 + 0.35 + 0.45 + 4.0) * sec_exp_k1 / 3600.0
-    proj_n1_weekly_hr = 152 * (0.25 + 0.35 + 1.0) * sec_exp_k1 / 3600.0
-    proj_n2_exp_hr = 36 * 3 * (min(ep_exp, 6) * (29.0 if best_params["width"] == 256 else 65.0)) / 3600.0
+    proj_n1_monthly_hr = 36 * (2 * 0.45 + 0.55 + 0.85 + 4.0) * sec_exp_k1 / 3600.0
+    proj_n1_weekly_hr = 152 * (0.45 + 0.55 + 1.0) * sec_exp_k1 / 3600.0
+    # At dpb=1, 2 epochs on expanding (~800 days) = 1,600 optimizer steps (>2.5x N1's 600 steps at dpb=8!)
+    ep_n2_exp = 2 if best_params["width"] == 512 else min(ep_exp, 4)
+    proj_n2_exp_hr = 36 * 3 * (ep_n2_exp * sec_per_ep_k8) / 3600.0
     proj_total_hr = proj_n1_monthly_hr + proj_n1_weekly_hr + proj_n2_exp_hr
 
     # Pre-declared §6 fallback order: (1) drop weekly N1 cells first, (2) drop exp_hl12, (3) drop W=12m NN
@@ -492,50 +615,62 @@ def run_all_n_rungs() -> dict[str, Any]:
     if proj_total_hr > 6.0:
         run_n1_12m = False
         fallback_applied.append("DROP_N1_12M")
-        proj_total_hr -= 36 * 0.45 * sec_exp_k1 / 3600.0
+        proj_total_hr -= 36 * 0.85 * sec_exp_k1 / 3600.0
 
-    # Cap N2 epochs on expanding at min(ep_exp, 6) (~1,350 steps at dpb=2) if K=8 x 3 seeds > 3.5h
-    ep_n2_exp = min(ep_exp, 6)
     print(
-        f"[N-Rungs Budget] width={best_params['width']} depth={best_params['depth']} ep_exp={ep_exp} | "
-        f"N1_monthly={proj_n1_monthly_hr:.2f}h, N1_weekly={proj_n1_weekly_hr:.2f}h, N2_exp={proj_n2_exp_hr:.2f}h | "
-        f"fallback={fallback_applied or ['NONE']}",
+        f"[N-Rungs Budget] width={best_params['width']} depth={best_params['depth']} ep_exp={ep_exp} ep_n2_exp={ep_n2_exp} | "
+        f"N1_monthly={proj_n1_monthly_hr:.2f}h, N1_weekly={proj_n1_weekly_hr:.2f}h, N2_exp={proj_n2_exp_hr:.2f}h, "
+        f"post_fallback={proj_total_hr:.2f}h | fallback={fallback_applied or ['NONE']}",
         flush=True,
     )
 
-    # 1. Selection-span tuning for N3 (new:replay in {1:1, 1:4}, steps in {20, 40}) & N4 (lambda in {1e-4, 1e-2}, ft_w in {6m, expanding})
-    print("\n[N-Rungs] 1/4 Selection-span check (2021-07..2021-12) for N3 & N4...", flush=True)
-    n3_sel_scores = {}
-    for ratio_lbl, ratio_val, n_st in [("1:1_s20", 0.50, 20), ("1:4_s20", 0.20, 20), ("1:4_s40", 0.20, 40)]:
-        p_s, _ = _run_n3_video_mode(
-            f"N3_sel_{ratio_lbl}", meta24, X24, xmkt24, rd24, led24, el24, did24, y24_mat,
-            best_params, init_epochs=min(ep_exp, 6), n_steps_wk=n_st, new_replay_ratio=ratio_val,
-            replay_window="expanding", n_members=8, days_per_batch=dpb_n2,
-            span_start=SEL_START, span_end=SEL_END, save_parquet=False,
-        )
-        n3_sel_scores[ratio_lbl] = {"ic": round(_sel_ic(p_s), 6), "ratio": ratio_val, "steps": n_st}
-        print(f"  [Sel N3 {ratio_lbl}] IC_all={n3_sel_scores[ratio_lbl]['ic']:.5f}", flush=True)
-    best_n3_key = max(n3_sel_scores, key=lambda k: n3_sel_scores[k]["ic"])
-    best_n3_cfg = n3_sel_scores[best_n3_key]
-
-    ds19 = build_or_load_2011_2019_pretrain_cache()
-    meta19 = ds19["meta"]
-    X19 = ds19["x_raw"] if input_mode == "raw" else ds19["x_rg"]
-    xmkt19 = meta19.select("date").join(ds19["mkt_state"], on="date", how="left", maintain_order="left").select(MKT_STATE_COLS).to_numpy().astype(np.float32)
-
-    n4_sel_scores = {}
-    for lam_lbl, lam_val in [("lam_small_1e-4", 1e-4), ("lam_large_1e-2", 1e-2)]:
-        for ft_w in ("6m", "expanding"):
-            key = f"{ft_w}_{lam_lbl}"
-            p_s, _ = _run_n4_pretrain_l2sp(
-                f"N4_sel_{key}", ft_w, lam_val, meta24, X24, xmkt24, meta19, X19, xmkt19,
-                best_params, pre_epochs=4, ft_epochs=4, n_members=8, days_per_batch=dpb_n2,
+    # 1. Selection-span tuning for N3 & N4 (load from n3_n4_sel_cache.json if already run!)
+    sel_cache_p = RESULTS_DIR / "n3_n4_sel_cache.json"
+    if sel_cache_p.exists():
+        sc = json.loads(sel_cache_p.read_text(encoding="utf-8"))
+        n3_sel_scores = sc["n3_sel_scores"]
+        best_n3_key = sc["best_n3_key"]
+        best_n3_cfg = n3_sel_scores[best_n3_key]
+        n4_sel_scores = sc["n4_sel_scores"]
+        best_n4_key = sc["best_n4_key"]
+        best_n4_cfg = n4_sel_scores[best_n4_key]
+        print(f"\n[N-Rungs] 1/4 Loaded cached N3/N4 selection: N3={best_n3_key} ({best_n3_cfg['ic']:.5f}), N4={best_n4_key} ({best_n4_cfg['ic']:.5f})", flush=True)
+    else:
+        print("\n[N-Rungs] 1/4 Selection-span check (2021-07..2021-12) for N3 & N4...", flush=True)
+        n3_sel_scores = {}
+        for ratio_lbl, ratio_val, n_st in [("1:1_s20", 0.50, 20), ("1:4_s20", 0.20, 20), ("1:4_s40", 0.20, 40)]:
+            p_s, _ = _run_n3_video_mode(
+                f"N3_sel_{ratio_lbl}", meta24, X24, xmkt24, rd24, led24, el24, did24, y24_mat,
+                best_params, init_epochs=ep_n2_exp, n_steps_wk=n_st, new_replay_ratio=ratio_val,
+                replay_window="expanding", n_members=8, days_per_batch=dpb_n2,
                 span_start=SEL_START, span_end=SEL_END, save_parquet=False,
             )
-            n4_sel_scores[key] = {"ic": round(_sel_ic(p_s), 6), "ft_window": ft_w, "l2_sp_lambda": lam_val}
-            print(f"  [Sel N4 {key:24s}] IC_all={n4_sel_scores[key]['ic']:.5f}", flush=True)
-    best_n4_key = max(n4_sel_scores, key=lambda k: n4_sel_scores[k]["ic"])
-    best_n4_cfg = n4_sel_scores[best_n4_key]
+            n3_sel_scores[ratio_lbl] = {"ic": round(_sel_ic(p_s), 6), "ratio": ratio_val, "steps": n_st}
+            print(f"  [Sel N3 {ratio_lbl}] IC_all={n3_sel_scores[ratio_lbl]['ic']:.5f}", flush=True)
+        best_n3_key = max(n3_sel_scores, key=lambda k: n3_sel_scores[k]["ic"])
+        best_n3_cfg = n3_sel_scores[best_n3_key]
+
+        ds19_tmp = build_or_load_2011_2019_pretrain_cache()
+        meta19_tmp = ds19_tmp["meta"]
+        X19_tmp = ds19_tmp["x_raw"] if input_mode == "raw" else ds19_tmp["x_rg"]
+        xmkt19_tmp = meta19_tmp.select("date").join(ds19_tmp["mkt_state"], on="date", how="left", maintain_order="left").select(MKT_STATE_COLS).to_numpy().astype(np.float32)
+
+        n4_sel_scores = {}
+        for lam_lbl, lam_val in [("lam_small_1e-4", 1e-4), ("lam_large_1e-2", 1e-2)]:
+            for ft_w in ("6m", "expanding"):
+                key = f"{ft_w}_{lam_lbl}"
+                p_s, _ = _run_n4_pretrain_l2sp(
+                    f"N4_sel_{key}", ft_w, lam_val, meta24, X24, xmkt24, meta19_tmp, X19_tmp, xmkt19_tmp,
+                    best_params, pre_epochs=2, ft_epochs=2, n_members=8, days_per_batch=dpb_n2,
+                    span_start=SEL_START, span_end=SEL_END, save_parquet=False,
+                )
+                n4_sel_scores[key] = {"ic": round(_sel_ic(p_s), 6), "ft_window": ft_w, "l2_sp_lambda": lam_val}
+                print(f"  [Sel N4 {key:24s}] IC_all={n4_sel_scores[key]['ic']:.5f}", flush=True)
+        del ds19_tmp, meta19_tmp, X19_tmp, xmkt19_tmp
+        gc.collect()
+        best_n4_key = max(n4_sel_scores, key=lambda k: n4_sel_scores[k]["ic"])
+        best_n4_cfg = n4_sel_scores[best_n4_key]
+        sel_cache_p.write_text(json.dumps({"n3_sel_scores": n3_sel_scores, "best_n3_key": best_n3_key, "n4_sel_scores": n4_sel_scores, "best_n4_key": best_n4_key}, indent=2), encoding="utf-8")
 
     # Pick overall best N rung STRICTLY on selection span (N2, N3, N4 for P1!)
     sel_n_ladder = {
@@ -575,8 +710,8 @@ def run_all_n_rungs() -> dict[str, Any]:
     print("\n[N-Rungs] 3/4 Running N2 (TabM K=8 x 3 seeds) on expanding, 3m, 6m...", flush=True)
     for cname, win, ep_use in [
         ("N2_expanding_M", "expanding", ep_n2_exp),
-        ("N2_3m_M", "3m", min(int(frozen_epochs["3m"]), 16)),
-        ("N2_6m_M", "6m", min(int(frozen_epochs["6m"]), 12)),
+        ("N2_3m_M", "3m", min(int(frozen_epochs["3m"]), 8)),
+        ("N2_6m_M", "6m", min(int(frozen_epochs["6m"]), 5)),
     ]:
         _, info = _train_nn_cell(
             cname, win, "monthly", meta24, X24, xmkt24, rd24, led24, el24, did24, y24_mat,
@@ -592,11 +727,18 @@ def run_all_n_rungs() -> dict[str, Any]:
         new_replay_ratio=float(best_n3_cfg["ratio"]), replay_window="expanding",
         n_members=8, days_per_batch=dpb_n2, span_start=TEST_START, span_end=TEST_END, save_parquet=True,
     )
+
+    # Load 2011–2019 pretrain cache ONLY now (keeps RSS low during N2 & N3!)
+    gc.collect()
+    ds19 = build_or_load_2011_2019_pretrain_cache()
+    meta19 = ds19["meta"]
+    X19 = ds19["x_raw"] if input_mode == "raw" else ds19["x_rg"]
+    xmkt19 = meta19.select("date").join(ds19["mkt_state"], on="date", how="left", maintain_order="left").select(MKT_STATE_COLS).to_numpy().astype(np.float32)
     n4_name = f"N4_pre_{best_n4_cfg['ft_window']}_M"
     _, run_infos[n4_name] = _run_n4_pretrain_l2sp(
         n4_name, str(best_n4_cfg["ft_window"]), float(best_n4_cfg["l2_sp_lambda"]),
         meta24, X24, xmkt24, meta19, X19, xmkt19,
-        best_params, pre_epochs=4, ft_epochs=4, n_members=8, days_per_batch=dpb_n2,
+        best_params, pre_epochs=2, ft_epochs=2, n_members=8, days_per_batch=dpb_n2,
         span_start=TEST_START, span_end=TEST_END, save_parquet=True,
     )
 

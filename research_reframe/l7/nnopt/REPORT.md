@@ -1,7 +1,7 @@
 # L7 NNOPT (`I046`) — Final Report: Neural-Network Optimisation & Walk-Forward Windows
 
 - **Date:** 2026-12-06 | **Spec:** [`L7_NNOPT_SYNTHESIS_v0.2.md`](file:///D:/quant/research_reframe/l7_design/L7_NNOPT_SYNTHESIS_v0.2.md) | **Pre-Reg:** [`PREREG.md`](file:///D:/quant/research_reframe/l7/nnopt/PREREG.md) (`sha256: 1a12718ada9e694bed8eb1b4cdff90130bf17d7958e91742b8e9c3e27c2cff7a`).
-- **Interim Track W Report:** [`REPORT_W.md`](file:///D:/quant/research_reframe/l7/nnopt/REPORT_W.md) | **Step 0 Audit:** [`STEP0.md`](file:///D:/quant/research_reframe/l7/nnopt/STEP0.md).
+- **Interim Track W Report:** [`REPORT_W.md`](file:///D:/quant/research_reframe/l7/nnopt/REPORT_W.md) | **Step 0 Audit:** [`STEP0.md`](file:///D:/quant/research_reframe/l7/nnopt/STEP0.md) | **Amendment v0.2b (Post-Hoc / Descriptive):** [`REPORT_v02b.md`](file:///D:/quant/research_reframe/l7/nnopt/REPORT_v02b.md).
 - **Scope:** `2022–2024` (`726` days) is spent; all results are **candidate / descriptive only**. Strictly `<= 2024-12-31`.
 - **GPU Gate (`common.resources.Monitor`):** PASSED across all 6 profiled stages (`79.3%–99.1%` GPU util `>= 70%`, `1.07–3.02 GiB` VRAM).
 - **§6 6-Hour Compute Cap Fallback Recorded:** L1 surface = `NONE` (`2.55h`); N-surface = `['DROP_N1_WEEKLY_CELLS']`.

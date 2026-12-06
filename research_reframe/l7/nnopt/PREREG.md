@@ -46,3 +46,20 @@
 ## 5. Compute Cap & Fallback Order (§6)
 - Projected L1 stage time from Step 2 profiling: `~3.0–4.0h <= 6.0h` (no fallback needed for L1).
 - If any stage's projected wall time exceeds `6.0 hours`, thin the grid strictly in order: (1) drop weekly cells first, (2) drop half-life 12, (3) drop `W = 12m` NN cells, and record the exact fallback in the report.
+
+---
+
+## Amendment v0.2b (2026-12-07 — Received AFTER v0.2 P1/P2 Test-Span Results Were Viewed; Strictly Post-Hoc / Descriptive Only)
+
+> **Transparency Notice:** This amendment arrived after v0.2 `REPORT.md` (`E045`) had already evaluated and viewed `2022–2024` P1/P2 test-span results. Per the coordinator's explicit governance rule, ALL v0.2b results below are treated as **strictly descriptive only**, while all v0.2b hyperparameters and neutralization strengths `φ` are still selected strictly on the `2021-07..2021-12` selection span.
+
+Verbatim architect specification:
+
+> Architect amendment NNOPT v0.2b (do NOT interrupt what you are running; fold these in at the next natural point, before any P1/P2 test-span result is viewed). Record it verbatim in PREREG.md as "Amendment v0.2b (2026-12-06, before P1/P2 results)". Motivation: Kaggle/Numerai winning-solution patterns (Jane Street 2021 supervised denoising AE+MLP; Jane Street 2024 multi-responder; Numerai era-robustness + feature neutralization). REPORT_W is read: short windows lose on sample size, not recency; no change to Track W.
+>
+> 1. N1 adds 6 configs (and L1 gets 6 matched extra configs, e.g. extra_trees / dart / larger num_leaves, to keep trial parity), all chosen on 2021-07..12 only:
+>    a. Supervised denoising AE trunk: Gaussian input noise sigma ∈ {0.1, 0.3} on rank-gauss inputs, decoder reconstruction head (loss weight 0.5) + the existing multi-task heads; prediction uses only the hold_resid5 head.
+>    b. Era-robust loss: per-day IC loss with penalty, L = −mean_d(IC_d) + κ·std_d(IC_d) over days in the batch (batch = whole days), κ ∈ {0.5, 1.0}.
+>    c. Auxiliary-target expansion (JS-2024 style): add heads for hold_resid1, hold_resid10, ret5 rank, and vol5 rank (prediction head unchanged); label_end purge uses the longest horizon used.
+> 2. New Track U: Numerai-style partial neutralization (post-hoc, no retraining). For a prediction p on day d: p_neut = p − φ·X(XᵀX)⁻¹Xᵀp, cross-sectionally per day, X = [rank amount20, rank vol20, rank IVOL20, rank ret20, rank sg0-beta(60d), board dummies, sw_l1 dummies]; φ ∈ {0, 0.25, 0.5, 0.75, 1.0}; also an "X without sw_l1" variant. Apply to L1_expanding and (later) best N. φ chosen on 2021-07..12 by daily-IC Sharpe; report the full φ surface on 2022–2024 descriptively with B-ledger log-growth / MDD / Calmar, three lenses, and compare against DR11 liquidity-balanced B (l7/dr/DR11) and the combination (neutralized score + liquidity-balanced B). Also report the per-day exposure of raw vs neutralized scores to each X column, and the max-drawdown-window attribution.
+> 3. Primary family unchanged (P1, P2, P3; Holm m=3). Track U and the new N1 variants are descriptive / feed selection only.

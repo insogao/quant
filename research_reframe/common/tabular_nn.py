@@ -48,6 +48,22 @@ class TabularNNConfig:
     l2_sp_lambda: float = 0.0       # >0 for N4 fine-tuning toward pretrained weights
     grad_clip: float = 1.0
     seed: int = 20261205
+    # Optional head overrides (None -> legacy behaviour, bit-identical to pre-EXITLABEL runs):
+    n_heads: int | None = None                       # legacy: 3 if multi_task else 1
+    head_weights: tuple[float, ...] | None = None    # legacy: (0.25, 1.0, 0.25) if multi_task else (1.0,)
+    primary_idx: int | None = None                   # legacy: 1 if multi_task else 0 (scored head)
+
+    def resolved_n_heads(self) -> int:
+        return int(self.n_heads) if self.n_heads is not None else (3 if self.multi_task else 1)
+
+    def resolved_head_weights(self) -> tuple[float, ...]:
+        if self.head_weights is not None:
+            assert len(self.head_weights) == self.resolved_n_heads(), 'head_weights length != n_heads'
+            return tuple(float(w) for w in self.head_weights)
+        return (0.25, 1.0, 0.25) if self.multi_task else (1.0,)
+
+    def resolved_primary_idx(self) -> int:
+        return int(self.primary_idx) if self.primary_idx is not None else (1 if self.multi_task else 0)
 
 
 class BatchEnsembleLinear(nn.Module):
@@ -149,7 +165,7 @@ class TabularResMLP(nn.Module):
         )
         self.blocks = nn.ModuleList([PreNormResBlock(cfg.width, cfg.dropout, cfg.n_members) for _ in range(cfg.depth)])
         self.out_ln = nn.LayerNorm(cfg.width)
-        n_heads = 3 if cfg.multi_task else 1
+        n_heads = cfg.resolved_n_heads()
         self.head = BatchEnsembleLinear(cfg.width, n_heads, n_members=cfg.n_members)
 
     def forward_trunk(self, x_num: torch.Tensor, x_nan: torch.Tensor) -> torch.Tensor:
@@ -238,10 +254,12 @@ def compute_day_cross_sectional_loss(
     multi_task: bool = False,
     tau_y: float = 0.10,
     tau_p: float = 1.0,
+    head_weights: tuple[float, ...] | None = None,
 ) -> torch.Tensor:
     """Exact per-day cross-sectional Pearson-IC or ListNet loss across `K` members (and multi-task heads)."""
     preds_f = preds.float()
-    head_weights = (0.25, 1.0, 0.25) if multi_task else (1.0,)
+    if head_weights is None:
+        head_weights = (0.25, 1.0, 0.25) if multi_task else (1.0,)
     n_heads = preds_f.shape[-1]
 
     # Vectorized padding to (B_days, S_max, ...) for fast GPU reduction without per-day Python overhead
@@ -466,6 +484,7 @@ def train_tabular_nn(
                         preds, yb, yv, sl, dw,
                         loss_type=cfg.loss_type, multi_task=cfg.multi_task,
                         tau_y=cfg.listnet_tau_y, tau_p=cfg.listnet_tau_p,
+                        head_weights=cfg.resolved_head_weights(),
                     )
                 loss.backward()
                 if cfg.grad_clip > 0.0:
@@ -498,6 +517,7 @@ def train_tabular_nn(
                             preds, yb, yv, sl, dw,
                             loss_type=cfg.loss_type, multi_task=cfg.multi_task,
                             tau_y=cfg.listnet_tau_y, tau_p=cfg.listnet_tau_p,
+                            head_weights=cfg.resolved_head_weights(),
                         )
                         if ref_params:
                             l2sp = torch.zeros((), device=device, dtype=torch.float32)
@@ -569,7 +589,7 @@ def predict_tabular_nn(
     use_amp = dev.type == "cuda"
     N = len(x_num)
     out = np.empty(N, dtype=np.float32)
-    h5_idx = 1 if model.cfg.multi_task else 0
+    h5_idx = model.cfg.resolved_primary_idx()
 
     feat_dtype = np.float16 if use_amp else np.float32
     for st in range(0, N, batch_rows):
@@ -578,5 +598,33 @@ def predict_tabular_nn(
         xna = torch.from_numpy(np.ascontiguousarray(x_nan[st:en], dtype=feat_dtype)).to(dev, non_blocking=True)
         with torch.amp.autocast(device_type=dev.type, dtype=torch.bfloat16, enabled=use_amp):
             p = model(xn, xna)[:, :, h5_idx].mean(dim=1)  # average over K members -> (batch,)
+        out[st:en] = p.float().cpu().numpy()
+    return out
+
+
+@torch.no_grad()
+def predict_tabular_nn_heads(
+    model: TabularResMLP,
+    x_num: np.ndarray,
+    x_nan: np.ndarray,
+    *,
+    batch_rows: int = 8192,
+    device: torch.device | str = "cuda",
+    amp_dtype: torch.dtype = torch.bfloat16,
+) -> np.ndarray:
+    """Predict ALL heads `(N, n_heads)` (each averaged across `K` TabM members)."""
+    model.eval()
+    dev = torch.device(device)
+    use_amp = dev.type == "cuda"
+    N = len(x_num)
+    H = model.cfg.resolved_n_heads()
+    out = np.empty((N, H), dtype=np.float32)
+    feat_dtype = np.float16 if use_amp else np.float32
+    for st in range(0, N, batch_rows):
+        en = min(N, st + batch_rows)
+        xn = torch.from_numpy(np.ascontiguousarray(x_num[st:en], dtype=feat_dtype)).to(dev, non_blocking=True)
+        xna = torch.from_numpy(np.ascontiguousarray(x_nan[st:en], dtype=feat_dtype)).to(dev, non_blocking=True)
+        with torch.amp.autocast(device_type=dev.type, dtype=amp_dtype, enabled=use_amp):
+            p = model(xn, xna).mean(dim=1)  # (batch, H)
         out[st:en] = p.float().cpu().numpy()
     return out

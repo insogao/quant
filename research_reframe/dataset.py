@@ -38,7 +38,7 @@ def aggregate_minutes(x):
         (pl.col('high').max()/pl.col('open').first()-1).alias('mup'),
     ).sort(KEY)
 
-def build_daily(start='2020-01',end='2026-09',dest=None):
+def build_daily(start='2020-01',end='2026-09',dest=None,source_dir=None):
     dest=Path(dest or OUT/'data/daily');dest.mkdir(parents=True,exist_ok=True)
     timings=[]
     for year in range(int(start[:4]),int(end[:4])+1):
@@ -47,7 +47,7 @@ def build_daily(start='2020-01',end='2026-09',dest=None):
             if not start<=ym<=end:continue
             out=dest/f'{ym}.parquet'
             if out.exists():continue
-            source=ROOT/(f'{year}.parquet' if year<2026 else f'{ym}.parquet')
+            source=(Path(source_dir) if source_dir is not None else ROOT)/(f'{year}.parquet' if year<2026 else f'{ym}.parquet')
             if not source.exists():continue
             disk_check();t=time.perf_counter()
             a=np.datetime64(f'{ym}-01T00:00')-np.timedelta64(8,'h'); ny,nm=(year+1,1) if month==12 else (year,month+1)

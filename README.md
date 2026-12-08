@@ -20,4 +20,8 @@ This is a research record: code, design docs, dual reviews, reports and experime
 - Data at or after 2026-10-01 is sealed. The 2022–2024 validation years are "spent", so any result on them is candidate-only.
 - Every result is reported in three lenses: full, ex-BSE, and ex-2024-09..11.
 - Primary metrics are log-growth, max drawdown and Calmar, with 242-day annualisation.
+- **2026-12-07 amendment:**
+  - 2022–2024 may be used as a development set with purged, embargoed time-block cross-validation, but **only for brand-new decisions that were never tested on 2022–2024** (for example NN hyperparameter and capacity grids).
+  - The conclusions of E001–E044 stay as they were (candidate-level). Relabelling the period does not upgrade them to "validated".
+  - Every report that uses this rule must state: "2022–2024 is used as a development set, but 44 prior results on this period were visible to the architect, so it is not a blind validation of those earlier conclusions."
 - Analysis uses full parameter surfaces with family-wise correction (Holm, Romano–Wolf), not single hand-picked settings.

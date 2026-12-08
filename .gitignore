@@ -77,3 +77,8 @@ research_reframe/holdout/data/
 research_reframe/reports/addendum/*_contributions*.csv
 research_reframe/l7/i020/results/grid_results.csv
 research_reframe/l7/dr/DR10/results/dr10_daily_metrics.csv
+# packaged cloud batches / mirror staging (copies of code+data; reproducible from manifests)
+tools/mirror/stage/
+tools/kaggle/*/
+# >1MB result dumps
+research_reframe/l7/rearview/results/stageB_meta.json

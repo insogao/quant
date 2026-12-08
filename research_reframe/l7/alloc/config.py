@@ -17,6 +17,7 @@ from typing import Any
 import polars as pl
 
 from ...l5.probe.data import tree_rss_gib
+from research_reframe.common.paths import quant_root as _quant_root
 
 # Hard date boundaries
 HARD_CUTOFF_DATE: dt.date = dt.date(2025, 1, 1)
@@ -37,7 +38,7 @@ STAMP_CUT_DATE: dt.date = dt.date(2023, 8, 28)      # A-share stamp duty cut 10b
 MAX_RSS_GIB: float = 5.0
 
 # Paths
-QUANT_ROOT: Path = Path(r"D:\quant")
+QUANT_ROOT: Path = _quant_root()  # QUANT_DATA_ROOT env var, default D:\quant (common/paths.py)
 REFRAME_ROOT: Path = QUANT_ROOT / "research_reframe"
 DATA_DIR: Path = REFRAME_ROOT / "data"
 ALLOC_DIR: Path = REFRAME_ROOT / "l7" / "alloc"

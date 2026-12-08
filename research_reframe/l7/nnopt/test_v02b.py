@@ -10,6 +10,7 @@ import torch
 
 from research_reframe.common.tabular_nn import TabularNNConfig
 from research_reframe.l7.nnopt.track_u_neutralize import neutralize_day_vector
+from research_reframe.l7.nnopt.v02b_dae_n2_n4 import TabMDAENet, predict_tabm_dae
 from research_reframe.l7.nnopt.v02b_parity_configs import (
     V02bNNConfig,
     V02bTabularNet,
@@ -73,3 +74,19 @@ def test_dae_eval_determinism_and_era_robust_loss() -> None:
     l_k1 = compute_v02b_loss(preds, None, xn[:40], y, yv, [(0, 20), (20, 40)], head_weights=(1.0,), era_kappa=1.0)
     assert abs(float(l_k0.item()) - (-0.5)) < 1e-3
     assert abs(float(l_k1.item()) - 0.0) < 1e-3
+
+
+def test_tabm_dae_k8_eval_determinism_and_shapes() -> None:
+    torch.manual_seed(7)
+    cfg = TabularNNConfig(n_num_features=12, n_nan_features=8, plr_freq=2, depth=1, width=32, dropout=0.0, n_members=8, multi_task=True)
+    m = TabMDAENet(cfg, dae_sigma=0.1)
+    xn = torch.randn(40, 12)
+    xna = torch.zeros(40, 8)
+    m.train()
+    p1, r1 = m(xn, xna)
+    p2, _ = m(xn, xna)
+    assert p1.shape == (40, 8, 3) and r1.shape == (40, 12)
+    assert float((p1 - p2).abs().max().item()) > 1e-5
+    p_ev1 = predict_tabm_dae(m, xn.numpy(), xna.numpy(), batch_rows=16, device="cpu")
+    p_ev2 = predict_tabm_dae(m, xn.numpy(), xna.numpy(), batch_rows=16, device="cpu")
+    assert p_ev1.shape == (40,) and float(np.max(np.abs(p_ev1 - p_ev2))) == 0.0

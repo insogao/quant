@@ -1,0 +1,99 @@
+{
+  "start_date": "2020-01-01",
+  "end_date": "2024-12-31",
+  "n_total_cb_days": 505025,
+  "n_eligible_cb_days": 192354,
+  "eligible_share": 0.3809,
+  "overall_non_solve_rate_r5": 0.01849,
+  "used_prospectus_coupons": true,
+  "eastmoney_floor_available": true,
+  "non_solve_by_year": {
+    "2020": {
+      "n_elig_cb_days": 30157,
+      "n_non_solve": 741,
+      "non_solve_rate": 0.02457,
+      "r4_non_solve_rate": 0.03356,
+      "r6_non_solve_rate": 0.01555
+    },
+    "2021": {
+      "n_elig_cb_days": 34784,
+      "n_non_solve": 1334,
+      "non_solve_rate": 0.03835,
+      "r4_non_solve_rate": 0.0562,
+      "r6_non_solve_rate": 0.02786
+    },
+    "2022": {
+      "n_elig_cb_days": 37384,
+      "n_non_solve": 91,
+      "non_solve_rate": 0.00243,
+      "r4_non_solve_rate": 0.00265,
+      "r6_non_solve_rate": 0.00262
+    },
+    "2023": {
+      "n_elig_cb_days": 53324,
+      "n_non_solve": 282,
+      "non_solve_rate": 0.00529,
+      "r4_non_solve_rate": 0.00593,
+      "r6_non_solve_rate": 0.00549
+    },
+    "2024": {
+      "n_elig_cb_days": 36705,
+      "n_non_solve": 1108,
+      "non_solve_rate": 0.03019,
+      "r4_non_solve_rate": 0.03637,
+      "r6_non_solve_rate": 0.02316
+    }
+  },
+  "non_solve_by_hold_resid5_decile": {
+    "D1": {
+      "n": 19122,
+      "mean_hold_resid5_bp": -830.82,
+      "non_solve_rate": 0.02071
+    },
+    "D2": {
+      "n": 19122,
+      "mean_hold_resid5_bp": -439.14,
+      "non_solve_rate": 0.01867
+    },
+    "D3": {
+      "n": 19122,
+      "mean_hold_resid5_bp": -292.89,
+      "non_solve_rate": 0.01877
+    },
+    "D4": {
+      "n": 19122,
+      "mean_hold_resid5_bp": -188.87,
+      "non_solve_rate": 0.01888
+    },
+    "D5": {
+      "n": 19122,
+      "mean_hold_resid5_bp": -100.07,
+      "non_solve_rate": 0.0182
+    },
+    "D6": {
+      "n": 19121,
+      "mean_hold_resid5_bp": -13.93,
+      "non_solve_rate": 0.01841
+    },
+    "D7": {
+      "n": 19122,
+      "mean_hold_resid5_bp": 81.36,
+      "non_solve_rate": 0.01684
+    },
+    "D8": {
+      "n": 19122,
+      "mean_hold_resid5_bp": 201.22,
+      "non_solve_rate": 0.01841
+    },
+    "D9": {
+      "n": 19122,
+      "mean_hold_resid5_bp": 391.08,
+      "non_solve_rate": 0.01789
+    },
+    "D10": {
+      "n": 19122,
+      "mean_hold_resid5_bp": 1022.55,
+      "non_solve_rate": 0.01836
+    }
+  }
+}

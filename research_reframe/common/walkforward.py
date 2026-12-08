@@ -32,7 +32,7 @@ WINDOW_NAMES: tuple[str, ...] = (
     "exp_hl12",
     "stale_3m_12m",
 )
-STEP_NAMES: tuple[str, ...] = ("monthly", "weekly", "annual")
+STEP_NAMES: tuple[str, ...] = ("monthly", "weekly", "annual", "quarterly")
 
 
 def add_calendar_months(d: dt.date, months: int) -> dt.date:
@@ -148,6 +148,8 @@ def build_refit_schedule(
     for d in span:
         if step == "monthly":
             b: tuple[int, int] | int = (d.year, d.month)
+        elif step == "quarterly":
+            b = (d.year, (d.month - 1) // 3)
         elif step == "weekly":
             iso = d.isocalendar()
             b = (iso.year, iso.week)

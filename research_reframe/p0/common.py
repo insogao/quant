@@ -6,11 +6,13 @@ os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 os.environ.setdefault('MKL_NUM_THREADS', '1')
 import sys, json, hashlib, threading, time, datetime
 from pathlib import Path
-sys.path.insert(0, r'D:\quant')
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root (== D:\quant locally)
+from research_reframe.common.paths import quant_root as _quant_root
+sys.path.insert(0, str(_quant_root()))
 import psutil
 import polars as pl
 
-OUT = Path(r'D:\quant\research_reframe')
+OUT = _quant_root() / 'research_reframe'  # QUANT_DATA_ROOT env var, default D:\quant (common/paths.py)
 P0 = OUT / 'p0'
 DP0 = OUT / 'data/p0'
 ATTEMPTS = OUT / 'research_log/attempts.jsonl'

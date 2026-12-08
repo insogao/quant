@@ -74,7 +74,7 @@ __all__ = [
     "load_minute_vwap_for_keys",
 ]
 
-CACHE_SCHEMA_VERSION = "common_trunc_panel_v1"
+CACHE_SCHEMA_VERSION = "common_trunc_panel_v2_no_prebse"
 OPEN_SG0_SCHEMA_VERSION = "common_open_sg0_ew_v1"
 
 

@@ -26,7 +26,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 # Configure CPU thread caps strictly from env vars BEFORE numeric imports
 _DEFAULT_THREADS = os.environ.get("HISTX_THREADS", "6")
@@ -345,6 +345,24 @@ def _worker_markov_placebo(args: tuple[str, list[int]]) -> list[tuple[int, float
     return out
 
 
+def parse_placebo_block(spec: str) -> tuple[int, int]:
+    """Parse 0-based `i/N` shard specification (`0 <= i < N`, `N >= 1`)."""
+    parts = spec.strip().split("/")
+    if len(parts) != 2:
+        raise ValueError(f"Invalid --placebo-block {spec!r}; expected 'i/N' (0-based, e.g. '0/4')")
+    idx, total = int(parts[0]), int(parts[1])
+    if total < 1 or idx < 0 or idx >= total:
+        raise ValueError(f"Invalid --placebo-block {spec!r}; require 0 <= i < N and N >= 1")
+    return idx, total
+
+
+def placebo_block_draw_indices(n_draws: int, block_idx: int, n_blocks: int) -> list[int]:
+    """Contiguous disjoint partition of `0..n_draws-1` into `n_blocks` blocks."""
+    lo = (block_idx * n_draws) // n_blocks
+    hi = ((block_idx + 1) * n_draws) // n_blocks
+    return list(range(lo, hi))
+
+
 def _run_placebo_family_checkpointed(
     ckpt_path: Path,
     n_draws: int,
@@ -352,20 +370,30 @@ def _run_placebo_family_checkpointed(
     worker_fn: Any,
     task_prefix: tuple[Any, ...],
     workers: int,
+    *,
+    draw_indices: list[int] | None = None,
+    block_meta: tuple[int, int] | None = None,
 ) -> dict[str, Any]:
-    """Run `n_draws` placebo draws in 50-draw chunks with disk checkpointing."""
+    """Run placebo draws for `draw_indices` (default `0..n_draws-1`) seeded strictly per draw index
+    (`seed = seed_base + draw_idx`), with 50-draw disk checkpointing and deterministic `k < 100`
+    `sample_diffs` ordering so sharded blocks merge bit-identically to an unsharded run."""
+    target_indices = list(range(n_draws)) if draw_indices is None else [int(k) for k in draw_indices]
     done: dict[int, tuple[float, float]] = {}
-    sample_diffs: list[np.ndarray] = []
+    sample_diffs_by_k: dict[int, np.ndarray] = {}
     if ckpt_path.exists():
         saved = json.loads(ckpt_path.read_text(encoding="utf-8"))
         for r in saved.get("draws", []):
             done[int(r["seed"])] = (float(r["delta_logg_pp"]), float(r["mdd_pct"]))
-        if (ckpt_path.with_suffix(".npz")).exists():
+        if ckpt_path.with_suffix(".npz").exists():
             npz = np.load(ckpt_path.with_suffix(".npz"))
-            sample_diffs = [npz[k] for k in sorted(npz.files)]
+            for key in npz.files:
+                if key.startswith("k"):
+                    sample_diffs_by_k[int(key[1:])] = npz[key]
+                elif key.startswith("d"):
+                    sample_diffs_by_k[int(key[1:])] = npz[key]
 
-    all_seeds = [seed_base + k for k in range(n_draws)]
-    todo = [sd for sd in all_seeds if sd not in done]
+    target_seeds = [seed_base + k for k in target_indices]
+    todo = [sd for sd in target_seeds if sd not in done]
     chunk_sz = 50
     for c0 in range(0, len(todo), chunk_sz):
         batch = todo[c0 : c0 + chunk_sz]
@@ -379,18 +407,546 @@ def _run_placebo_family_checkpointed(
                 for part in ex.map(worker_fn, [(*task_prefix, ch) for ch in sub]):
                     res.extend(part)
         for sd, d_pp, mdd_p, diff_v in res:
-            done[int(sd)] = (float(d_pp), float(mdd_p))
-            if len(sample_diffs) < 100:
-                sample_diffs.append(diff_v)
-        # Checkpoint after every 50 draws
-        rows = [{"seed": sd, "delta_logg_pp": round(done[sd][0], 4), "mdd_pct": round(done[sd][1], 4)} for sd in sorted(done)]
-        ckpt_path.write_text(json.dumps({"n_done": len(rows), "draws": rows}), encoding="utf-8")
-        if sample_diffs:
-            np.savez_compressed(ckpt_path.with_suffix(".npz"), **{f"d{k:03d}": v for k, v in enumerate(sample_diffs)})
-        print(f"    [Placebo {ckpt_path.stem}] {len(done)}/{n_draws} draws checkpointed (RSS={_rss_gib():.2f} GiB)", flush=True)
+            sd_i = int(sd)
+            k_i = sd_i - seed_base
+            done[sd_i] = (float(d_pp), float(mdd_p))
+            if 0 <= k_i < 100:
+                sample_diffs_by_k[k_i] = diff_v
+        # Checkpoint after every 50 draws (full float64 precision for exact bit-identity on merge)
+        rows = [
+            {"draw_idx": sd - seed_base, "seed": sd, "delta_logg_pp": float(done[sd][0]), "mdd_pct": float(done[sd][1])}
+            for sd in sorted(done)
+        ]
+        payload: dict[str, Any] = {
+            "n_draws_total": int(n_draws),
+            "seed_base": int(seed_base),
+            "n_done": len(rows),
+            "draws": rows,
+        }
+        if block_meta is not None:
+            payload["block"] = [int(block_meta[0]), int(block_meta[1])]
+        ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+        ckpt_path.write_text(json.dumps(payload), encoding="utf-8")
+        if sample_diffs_by_k:
+            np.savez_compressed(
+                ckpt_path.with_suffix(".npz"),
+                **{f"k{k:03d}": sample_diffs_by_k[k] for k in sorted(sample_diffs_by_k)},
+            )
+        print(
+            f"    [Placebo {ckpt_path.stem}] {len(done)}/{len(target_seeds)} draws checkpointed (RSS={_rss_gib():.2f} GiB)",
+            flush=True,
+        )
 
+    vals = np.array([done[sd][0] for sd in target_seeds], dtype=np.float64)
+    ordered_diffs = [sample_diffs_by_k[k] for k in sorted(sample_diffs_by_k)]
+    return {"n_draws": len(target_seeds), "delta_logg_draws": vals, "sample_diffs": ordered_diffs}
+
+
+def merge_placebo_family_ckpts(
+    output_dir: Path,
+    family_name: str,
+    n_draws: int,
+    seed_base: int,
+    shard_dirs: Sequence[Path] = (),
+) -> dict[str, Any]:
+    """Merge all block or unsharded placebo checkpoints for `family_name` across `output_dir`
+    (including `_kaggle/**/placebo_ckpts/`) and `shard_dirs`, asserting complete `0..n_draws-1` coverage."""
+    roots = [output_dir, *[Path(d) for d in shard_dirs]]
+    cand_files: list[Path] = []
+    seen: set[Path] = set()
+    patterns = (f"placebo_{family_name}_b*of*.json", f"placebo_{family_name}.json")
+    for r in roots:
+        if not r.exists():
+            continue
+        for pat in patterns:
+            for p in sorted(r.rglob(pat)):
+                rp = p.resolve()
+                if rp not in seen:
+                    seen.add(rp)
+                    cand_files.append(p)
+
+    done: dict[int, tuple[float, float]] = {}
+    diffs_by_k: dict[int, np.ndarray] = {}
+    for fp in cand_files:
+        saved = json.loads(fp.read_text(encoding="utf-8"))
+        for r in saved.get("draws", []):
+            sd = int(r["seed"])
+            done[sd] = (float(r["delta_logg_pp"]), float(r["mdd_pct"]))
+        npz_p = fp.with_suffix(".npz")
+        if npz_p.exists():
+            npz = np.load(npz_p)
+            for key in npz.files:
+                if key.startswith(("k", "d")):
+                    diffs_by_k[int(key[1:])] = npz[key]
+
+    all_seeds = [seed_base + k for k in range(n_draws)]
+    missing = [k for k, sd in enumerate(all_seeds) if sd not in done]
+    if missing:
+        raise FileNotFoundError(
+            f"[HISTX merge {family_name}] Missing {len(missing)}/{n_draws} placebo draws "
+            f"(first 10 indices: {missing[:10]}) under {output_dir}"
+        )
     vals = np.array([done[sd][0] for sd in all_seeds], dtype=np.float64)
+    sample_diffs = [diffs_by_k[k] for k in range(min(100, n_draws)) if k in diffs_by_k]
     return {"n_draws": n_draws, "delta_logg_draws": vals, "sample_diffs": sample_diffs}
+
+
+PLACEBO_FAMILIES: tuple[tuple[str, str, int], ...] = (
+    ("P1a", "p1_matched", 10000),
+    ("P1a_loser", "p1_loser", 20000),
+    ("P1b", "p1_matched", 30000),
+    ("P1b_loser", "p1_loser", 40000),
+    ("P2", "markov", 50000),
+    ("P3", "markov", 60000),
+)
+
+
+def _find_json_under(output_dir: Path, filename: str, shard_dirs: Sequence[Path] = ()) -> Path | None:
+    roots = [output_dir, *[Path(d) for d in shard_dirs]]
+    for r in roots:
+        p = r / filename
+        if p.exists():
+            return p
+        for cand in sorted(r.rglob(filename)):
+            if cand.is_file():
+                return cand
+    return None
+
+
+def _summarize_base_book_slice(
+    df: pd.DataFrame,
+    mask: np.ndarray,
+    *,
+    initial_cash: float = 1_000_000.0,
+) -> dict[str, Any]:
+    """Summarize Base book LogG, MDD, Calmar, Sharpe, and annualized turnover over boolean `mask`."""
+    dts = pd.to_datetime(df["date"]).dt.date.tolist()
+    rets = df["return_"].to_numpy(dtype=np.float64)
+    prev_navs = df["nav"].shift(1, fill_value=float(initial_cash)).to_numpy(dtype=np.float64)
+    daily_to = 0.5 * df["turnover_notional"].to_numpy(dtype=np.float64) / np.maximum(prev_navs, 1e-9)
+    sub_dts = [d for d, k in zip(dts, mask) if k]
+    sub_rets = rets[mask]
+    summ = summarize_nav_curve(sub_dts, sub_rets)
+    if len(sub_rets) >= 5:
+        summ["annual_turnover"] = round(float(daily_to[mask].mean() * TRADING_DAYS_PER_YEAR_CN), 3)
+    else:
+        summ["annual_turnover"] = None
+    return summ
+
+
+def _summarize_bm_slice(
+    dates: list[dt.date],
+    series: pd.Series,
+    mask: np.ndarray,
+    *,
+    require_full: bool = False,
+) -> dict[str, Any]:
+    """Summarize benchmark series over `mask` WITHOUT zero-filling missing days."""
+    vals = series.to_numpy(dtype=np.float64)[mask]
+    sub_dts = [d for d, k in zip(dates, mask) if k]
+    valid = np.isfinite(vals)
+    n_tot = int(len(vals))
+    n_val = int(valid.sum())
+    if n_val < 5:
+        return {"available": False, "n_days": n_tot, "valid_days": n_val}
+    if require_full and n_val < max(n_tot - 2, int(0.99 * n_tot)):
+        first_valid = str(sub_dts[int(np.argmax(valid))])
+        return {"available": False, "n_days": n_tot, "valid_days": n_val, "valid_start": first_valid}
+    v_dts = [d for d, ok in zip(sub_dts, valid) if ok]
+    summ = summarize_nav_curve(v_dts, vals[valid])
+    summ["available"] = True
+    summ["valid_days"] = n_val
+    summ["total_days"] = n_tot
+    if n_val < max(n_tot - 2, int(0.99 * n_tot)):
+        summ["partial"] = True
+        summ["valid_start"] = str(v_dts[0])
+    return summ
+
+
+def _compute_base_and_benchmarks_tables(
+    paths: dict[str, Path],
+    score_start_d: dt.date,
+    out_dir: Path,
+) -> dict[str, Any]:
+    """Run ONLY Base book + benchmarks on discovery (<=2021-12-31) and replication (<=2024-12-31).
+    Zero placebo draws, zero overlay reruns; verifies bit-identity vs archived stage1 BASE returns.
+    """
+    bm_names = ("EW_Universe_Net", "EW_MicroCap_Q1_Net", "CSI300", "CSI500", "CSI1000")
+
+    # --- Discovery (2013-04-01..2021-12-31) ---
+    span_disc = load_histx_span("discovery", paths, include_secondaries_aux=False)
+    df_bd, st_bd = _run_spec_on_span(span_disc, "BASE", lens_cfg=EXEC_V2_DEFAULT)
+    dts_all_d = pd.to_datetime(df_bd["date"]).dt.date.tolist()
+    m_sc_d = np.array([d >= score_start_d for d in dts_all_d], dtype=bool)
+    dts_d = [d for d, k in zip(dts_all_d, m_sc_d) if k]
+    r_bd = df_bd["return_"].to_numpy(dtype=np.float64)[m_sc_d]
+
+    ret_pq = out_dir / "stage1_discovery_returns.parquet"
+    base_parity_max_diff: float | None = None
+    if ret_pq.exists():
+        arch = pd.read_parquet(ret_pq)
+        arch_base = arch["BASE"].to_numpy(dtype=np.float64)
+        assert len(arch_base) == len(r_bd), f"Base length mismatch: local {len(r_bd)} vs archived {len(arch_base)}"
+        base_parity_max_diff = float(np.max(np.abs(arch_base - r_bd)))
+        assert base_parity_max_diff < 1e-10, f"Base return parity mismatch: max|diff|={base_parity_max_diff}"
+
+    bm_disc = build_span_benchmarks(
+        span_disc["prepared"], span_disc["aux"], span_disc["elig_by_date"], paths, dts_d, max_date=HIST_MAX_DATE
+    )
+
+    csi_valid_start: str | None = None
+    if "CSI300" in bm_disc:
+        fin = np.isfinite(bm_disc["CSI300"].to_numpy(dtype=np.float64))
+        if fin.any():
+            csi_valid_start = str(dts_d[int(np.argmax(fin))])
+
+    disc_slices_bm: list[tuple[str, np.ndarray, bool]] = [
+        ("Full", np.ones(len(dts_d), dtype=bool), True),
+        ("ex-2015", np.array([d.year != 2015 for d in dts_d], dtype=bool), True),
+    ]
+    if csi_valid_start is not None:
+        c0 = dt.date.fromisoformat(csi_valid_start)
+        disc_slices_bm.append((f"Avail ({csi_valid_start[:7]}..2021-12)", np.array([d >= c0 for d in dts_d], dtype=bool), True))
+    for yr in range(score_start_d.year, HIST_MAX_DATE.year + 1):
+        disc_slices_bm.append((str(yr), np.array([d.year == yr for d in dts_d], dtype=bool), False))
+
+    disc_table: dict[str, dict[str, Any]] = {}
+    for label, m_sub, req_full in disc_slices_bm:
+        # Map scored-slice mask back onto full df_bd mask
+        m_full_df = np.zeros(len(dts_all_d), dtype=bool)
+        m_full_df[m_sc_d] = m_sub
+        row: dict[str, Any] = {"BASE": _summarize_base_book_slice(df_bd, m_full_df)}
+        for bn in bm_names:
+            if bn in bm_disc:
+                row[bn] = _summarize_bm_slice(dts_d, bm_disc[bn], m_sub, require_full=req_full)
+            else:
+                row[bn] = {"available": False}
+        disc_table[label] = row
+
+    del span_disc, df_bd
+    gc.collect()
+
+    # --- Replication (2022-01-04..2024-12-31) ---
+    span_rep = load_histx_span("replication", paths, include_secondaries_aux=False)
+    score_start_r = dt.date(2022, 1, 4)
+    df_rb, _ = _run_spec_on_span(span_rep, "BASE", lens_cfg=EXEC_V2_DEFAULT)
+    df_rb_exbse, _ = _run_spec_on_span(span_rep, "BASE", lens_cfg=EXEC_V2_DEFAULT, ex_bse=True)
+    dts_all_r = pd.to_datetime(df_rb["date"]).dt.date.tolist()
+    m_sc_r = np.array([d >= score_start_r for d in dts_all_r], dtype=bool)
+    dts_r = [d for d, k in zip(dts_all_r, m_sc_r) if k]
+    m_exep_r = np.array([not (EX_EPISODE_START <= d <= EX_EPISODE_END) for d in dts_r], dtype=bool)
+
+    bm_rep_full = build_span_benchmarks(
+        span_rep["prepared"], span_rep["aux"], span_rep["elig_by_date"], paths, dts_r, max_date=REP_MAX_DATE
+    )
+    _, sid_r, _ = span_rep["prepared"]
+    bse_ids_r = {idx for s, idx in sid_r.items() if is_bse_sym(s)}
+    elig_exbse = {d: {s for s in es if s not in bse_ids_r} for d, es in span_rep["elig_by_date"].items()}
+    bm_rep_exbse = build_span_benchmarks(
+        span_rep["prepared"], span_rep["aux"], elig_exbse, paths, dts_r, max_date=REP_MAX_DATE
+    )
+
+    m_full_r_df = m_sc_r.copy()
+    m_exep_r_df = np.zeros(len(dts_all_r), dtype=bool)
+    m_exep_r_df[m_sc_r] = m_exep_r
+
+    rep_table: dict[str, dict[str, Any]] = {}
+    for label, df_b_cur, m_df_cur, bm_cur, m_bm_cur in (
+        ("Full", df_rb, m_full_r_df, bm_rep_full, np.ones(len(dts_r), dtype=bool)),
+        ("ex-BSE", df_rb_exbse, m_full_r_df, bm_rep_exbse, np.ones(len(dts_r), dtype=bool)),
+        ("ex-2024-09..11", df_rb, m_exep_r_df, bm_rep_full, m_exep_r),
+    ):
+        row = {"BASE": _summarize_base_book_slice(df_b_cur, m_df_cur)}
+        for bn in bm_names:
+            if bn in bm_cur:
+                row[bn] = _summarize_bm_slice(dts_r, bm_cur[bn], m_bm_cur, require_full=True)
+            else:
+                row[bn] = {"available": False}
+        rep_table[label] = row
+
+    del span_rep, df_rb, df_rb_exbse
+    gc.collect()
+
+    return {
+        "base_parity_max_diff": base_parity_max_diff,
+        "csi_index_valid_start": csi_valid_start,
+        "discovery": disc_table,
+        "replication": rep_table,
+    }
+
+
+def _build_scorecard_and_summary(
+    *,
+    paths: dict[str, Path],
+    out_dir: Path,
+    score_start_d: dt.date,
+    base_d_summ: dict[str, Any],
+    bm_disc_summ: dict[str, Any],
+    disc_primaries: dict[str, Any],
+    placebo_results: dict[str, Any],
+    mde_results: dict[str, Any],
+    sec_rows: list[dict[str, Any]],
+    rep_primaries: dict[str, Any],
+    n_placebo: int,
+    b_boot: int,
+    elapsed_sec: float,
+    base_and_benchmarks: dict[str, Any] | None = None,
+    architect_review: str | None = None,
+) -> dict[str, Any]:
+    """Assemble final `m = 4` Holm scorecard, `stage3_histx_summary.json`, and `REPORT_HISTX.md`."""
+    prereg_sha = hashlib.sha256(paths["prereg_histx"].read_bytes()).hexdigest() if paths["prereg_histx"].exists() else "N/A"
+    prim_names = ("P1a", "P1b", "P2", "P3")
+    raw_ps_daily = [float(disc_primaries[p]["daily_full"]["p_joint"]) for p in prim_names]
+    holm_daily = holm_adjust(raw_ps_daily)
+    raw_ps_trade_family = []
+    raw_ps_best = []
+    for p in prim_names:
+        p_d = float(disc_primaries[p]["daily_full"]["p_joint"])
+        if p in ("P1a", "P1b"):
+            p_tr = float(disc_primaries[p]["trade_level_coprimary"]["p_1sided"])
+            raw_ps_trade_family.append(p_tr)
+            raw_ps_best.append(min(p_d, p_tr))
+        else:
+            raw_ps_trade_family.append(p_d)
+            raw_ps_best.append(p_d)
+    holm_trade_family = holm_adjust(raw_ps_trade_family)
+    holm_best = holm_adjust(raw_ps_best)
+
+    scorecard: dict[str, Any] = {}
+    for idx_p, p in enumerate(prim_names):
+        dp = disc_primaries[p]
+        rp = rep_primaries[p]
+        pl = placebo_results[p]
+        r1 = bool(holm_best[idx_p] < 0.05)
+        r2 = bool(pl["pass_rule2_p_lt_010"])
+        r3 = bool(dp["daily_ex2015"]["delta_logg_pp"] is not None and dp["daily_ex2015"]["delta_logg_pp"] > 0.0 and dp["daily_ex2015"]["hac_t"] is not None and dp["daily_ex2015"]["hac_t"] > 1.5)
+        r4 = bool(dp["daily_full"]["delta_logg_pp"] is not None and dp["daily_full"]["delta_logg_pp"] > 0.0 and dp["delta_mdd_pp"] <= 1.0)
+        r5 = bool(rp["pass_rule5_no_reversal"])
+        r6 = bool(dp["lens_vwap5_delta_pp"] > 0.0 and dp["lens_nl50_delta_pp"] > 0.0 and rp["vwap5_delta_pp"] >= 0.0 and rp["nl50_delta_pp"] >= 0.0)
+        n_pass = sum([r1, r2, r3, r4, r5, r6])
+        sc_item: dict[str, Any] = {
+            "p_joint_daily": round(raw_ps_daily[idx_p], 6),
+            "p_holm_m4_daily": round(float(holm_daily[idx_p]), 6),
+            "p_holm_m4_effective": round(float(holm_best[idx_p]), 6),
+            "rule1_stats_holm": r1,
+            "rule2_placebo_lt010": r2,
+            "rule3_ex2015_t_gt1p5": r3,
+            "rule4_geom_logg_mdd": r4,
+            "rule5_rep_no_reversal": r5,
+            "rule6_robust_vwap5_nl50": r6,
+            "pass_count": f"{n_pass}/6",
+            "verdict": "PASS_CANDIDATE" if n_pass == 6 else "FAIL_CLOSED",
+        }
+        if p in ("P1a", "P1b"):
+            sc_item["p_trade_1sided"] = round(raw_ps_trade_family[idx_p], 6)
+            sc_item["p_holm_m4_trade"] = round(float(holm_trade_family[idx_p]), 6)
+        scorecard[p] = sc_item
+
+    summary: dict[str, Any] = {
+        "meta": {
+            "study": "L7 HISTX v0.2 (I061 Z哥 Exit Overlay + I057 Universe Filters)",
+            "prereg_sha256": prereg_sha,
+            "discovery_score_start": str(score_start_d),
+            "discovery_max_date": str(HIST_MAX_DATE),
+            "replication_max_date": str(REP_MAX_DATE),
+            "n_placebo": int(n_placebo),
+            "b_boot": int(b_boot),
+            "m_secondary_rw": len(sec_rows),
+            "elapsed_sec": round(elapsed_sec, 1),
+            "protocol_sentence": PROTOCOL_SENTENCE,
+        },
+        "discovery_base": base_d_summ,
+        "discovery_benchmarks": bm_disc_summ,
+        "discovery_primaries": disc_primaries,
+        "placebos": placebo_results,
+        "mde80": mde_results,
+        "secondary_surface_rw": sec_rows,
+        "replication_2022_2024": rep_primaries,
+        "scorecard_m4_holm": scorecard,
+    }
+    if base_and_benchmarks is not None:
+        summary["base_and_benchmarks"] = base_and_benchmarks
+    if architect_review:
+        summary["architect_review"] = architect_review
+    (out_dir / "stage2_placebos_mde.json").write_text(
+        json.dumps({"placebos": placebo_results, "mde80": mde_results}, indent=2), encoding="utf-8"
+    )
+    (out_dir / "stage3_histx_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    _write_report_histx_md(summary, out_dir / "REPORT_HISTX.md")
+    return summary
+
+
+def run_histx_placebo_block(
+    paths: dict[str, Path],
+    out_dir: Path,
+    block_spec: str,
+    *,
+    n_placebo: int = 500,
+    workers: int = 2,
+    cli_score_start: str | None = None,
+) -> dict[str, Any]:
+    """Run ONLY placebo block `i/N` (0-based) for all 6 HISTX placebo families and checkpoint."""
+    t0 = time.perf_counter()
+    b_idx, n_blocks = parse_placebo_block(block_spec)
+    draw_indices = placebo_block_draw_indices(n_placebo, b_idx, n_blocks)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    placebo_dir = out_dir / "placebo_ckpts"
+    placebo_dir.mkdir(parents=True, exist_ok=True)
+
+    span_disc = load_histx_span("discovery", paths, include_secondaries_aux=False)
+    score_start_d = _resolve_score_start(span_disc, cli_score_start)
+    ov_start_d = score_start_d if span_disc["pred_min_date"] < score_start_d else None
+    dates_d, _, arrays_d = span_disc["prepared"]
+
+    # Lightweight base + trigger-cell capture + Markov parameter fit (~10s)
+    df_base_d, _ = _run_spec_on_span(span_disc, "BASE", lens_cfg=EXEC_V2_DEFAULT)
+    _, r_base_d = _extract_scored_slice(df_base_d, score_start_d)
+    trigger_cells_map: dict[str, dict[int, dict[tuple[int, int], int]]] = {"P1a": {}, "P1b": {}}
+    for pname in ("P1a", "P1b"):
+        _run_spec_on_span(
+            span_disc, pname, lens_cfg=EXEC_V2_DEFAULT, overlay_start_date=ov_start_d,
+            record_trigger_cells=trigger_cells_map[pname],
+        )
+    markov_p2 = fit_markov_mask_params(build_price_floor_mask(arrays_d, 2.0), span_disc["signals"], dates_d, span_disc["aux"])
+    markov_p3 = fit_markov_mask_params(build_liquidity_floor_mask(span_disc["aux"], quintile=False), span_disc["signals"], dates_d, span_disc["aux"])
+
+    _G_CTX.clear()
+    _G_CTX.update({
+        "prepared": span_disc["prepared"],
+        "signals": span_disc["signals"],
+        "sg_map": span_disc["sg_map"],
+        "aux": span_disc["aux"],
+        "score_start": score_start_d,
+        "overlay_start": ov_start_d,
+        "base_rets": r_base_d,
+        "trigger_cells": trigger_cells_map,
+        "markov_params": {"P2": markov_p2, "P3": markov_p3},
+    })
+
+    print(
+        f"[HISTX placebo-block {b_idx}/{n_blocks}] Running draws {draw_indices[0]}..{draw_indices[-1]} "
+        f"({len(draw_indices)}/{n_placebo}) x 6 families (workers={workers})...",
+        flush=True,
+    )
+    meta_out: dict[str, Any] = {"block": [b_idx, n_blocks], "n_draws_total": n_placebo, "draw_count": len(draw_indices), "families": {}}
+    for nm, kind, seed_off in PLACEBO_FAMILIES:
+        ckpt = placebo_dir / f"placebo_{nm}_b{b_idx}of{n_blocks}.json"
+        if kind.startswith("p1_"):
+            base_nm = nm.split("_")[0]
+            res_pl = _run_placebo_family_checkpointed(
+                ckpt, n_placebo, SEED_HISTX + seed_off, _worker_p1_placebo,
+                (base_nm, 5, kind == "p1_loser"), workers,
+                draw_indices=draw_indices, block_meta=(b_idx, n_blocks),
+            )
+        else:
+            res_pl = _run_placebo_family_checkpointed(
+                ckpt, n_placebo, SEED_HISTX + seed_off, _worker_markov_placebo,
+                (nm,), workers,
+                draw_indices=draw_indices, block_meta=(b_idx, n_blocks),
+            )
+        meta_out["families"][nm] = {"n_done": res_pl["n_draws"], "ckpt": str(ckpt.name)}
+
+    _G_CTX.clear()
+    meta_out["elapsed_sec"] = round(time.perf_counter() - t0, 1)
+    print(f"[HISTX placebo-block {b_idx}/{n_blocks}] DONE in {meta_out['elapsed_sec']}s", flush=True)
+    return meta_out
+
+
+def aggregate_histx_from_checkpoints(
+    paths: dict[str, Path],
+    out_dir: Path,
+    *,
+    n_placebo: int = 500,
+    b_boot: int = 5000,
+    cli_score_start: str | None = None,
+    shard_dirs: Sequence[Path] = (),
+) -> dict[str, Any]:
+    """Merge primaries, secondary surface, replication, and all placebo blocks -> write summary & report."""
+    t0 = time.perf_counter()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    s1_p = _find_json_under(out_dir, "stage1_discovery_primaries.json", shard_dirs)
+    s3a_p = _find_json_under(out_dir, "stage3a_secondary.json", shard_dirs)
+    s3b_p = _find_json_under(out_dir, "stage3b_replication.json", shard_dirs)
+    s3_arch_p = _find_json_under(out_dir, "stage3_histx_summary.json", shard_dirs)
+    s3_arch = json.loads(s3_arch_p.read_text(encoding="utf-8")) if s3_arch_p is not None else None
+
+    have_sec = s3a_p is not None or (s3_arch is not None and "secondary_surface_rw" in s3_arch)
+    have_rep = s3b_p is not None or (s3_arch is not None and "replication_2022_2024" in s3_arch)
+
+    if s1_p is None or not have_sec or not have_rep:
+        # Run primaries + secondaries + replication once if only placebo blocks were sharded
+        print("[HISTX aggregate-only] Missing stage1/3a/3b checkpoints -> running non-placebo stages first...", flush=True)
+        run_full_histx_study(
+            paths, out_dir, n_placebo=n_placebo, b_boot=b_boot, workers=1,
+            cli_score_start=cli_score_start, skip_placebos=True,
+        )
+        s1_p = out_dir / "stage1_discovery_primaries.json"
+        s3a_p = out_dir / "stage3a_secondary.json"
+        s3b_p = out_dir / "stage3b_replication.json"
+
+    s1 = json.loads(s1_p.read_text(encoding="utf-8"))
+    base_d_summ = s1["base"]
+    bm_disc_summ = s1["benchmarks"]
+    disc_primaries = s1["primaries"]
+    score_start_d = dt.date.fromisoformat(s1.get("score_start", cli_score_start or "2013-04-01"))
+    sec_rows = json.loads(s3a_p.read_text(encoding="utf-8"))["secondary_surface_rw"] if s3a_p is not None else s3_arch["secondary_surface_rw"]
+    rep_primaries = json.loads(s3b_p.read_text(encoding="utf-8"))["replication_2022_2024"] if s3b_p is not None else s3_arch["replication_2022_2024"]
+    arch_review = s3_arch.get("architect_review") if s3_arch is not None else None
+
+    base_and_bm: dict[str, Any] | None = s3_arch.get("base_and_benchmarks") if s3_arch is not None else None
+    if (
+        base_and_bm is None
+        and paths.get("panel_11_21") is not None
+        and paths["panel_11_21"].exists()
+        and paths.get("panel_20_24") is not None
+        and paths["panel_20_24"].exists()
+    ):
+        print("[HISTX aggregate-only] Computing Base book & Benchmarks breakdown (no placebo draws)...", flush=True)
+        base_and_bm = _compute_base_and_benchmarks_tables(paths, score_start_d, out_dir)
+
+    placebo_results: dict[str, Any] = {}
+    mde_results: dict[str, Any] = {}
+    for nm, kind, seed_off in PLACEBO_FAMILIES:
+        res_pl = merge_placebo_family_ckpts(out_dir, nm, n_placebo, SEED_HISTX + seed_off, shard_dirs=shard_dirs)
+        base_nm = nm.split("_")[0] if kind.startswith("p1_") else nm
+        obs_pp = float(disc_primaries[base_nm]["daily_full"]["delta_logg_pp"])
+        draws = res_pl["delta_logg_draws"]
+        p_beat = float((1 + np.sum(draws >= obs_pp)) / (len(draws) + 1))
+        placebo_results[nm] = {
+            "n_draws": int(len(draws)),
+            "obs_delta_logg_pp": round(obs_pp, 3),
+            "placebo_mean_pp": round(float(np.mean(draws)), 3),
+            "placebo_sd_pp": round(float(np.std(draws, ddof=1)), 3),
+            "placebo_p90_pp": round(float(np.percentile(draws, 90)), 3),
+            "placebo_p95_pp": round(float(np.percentile(draws, 95)), 3),
+            "p_beat_1sided": round(p_beat, 4),
+            "pass_rule2_p_lt_010": bool(p_beat < 0.10),
+        }
+        if nm in ("P1a", "P1b", "P2", "P3"):
+            mde_results[nm] = estimate_blinded_mde80(res_pl["sample_diffs"], alpha_holm_first=0.05 / 4.0, lag=10)
+
+    summary = _build_scorecard_and_summary(
+        paths=paths,
+        out_dir=out_dir,
+        score_start_d=score_start_d,
+        base_d_summ=base_d_summ,
+        bm_disc_summ=bm_disc_summ,
+        disc_primaries=disc_primaries,
+        placebo_results=placebo_results,
+        mde_results=mde_results,
+        sec_rows=sec_rows,
+        rep_primaries=rep_primaries,
+        n_placebo=n_placebo,
+        b_boot=b_boot,
+        elapsed_sec=time.perf_counter() - t0,
+        base_and_benchmarks=base_and_bm,
+        architect_review=arch_review,
+    )
+    print(f"[HISTX aggregate-only] DONE in {summary['meta']['elapsed_sec']}s -> {out_dir / 'REPORT_HISTX.md'}", flush=True)
+    return summary
 
 
 def run_full_histx_study(
@@ -401,6 +957,7 @@ def run_full_histx_study(
     b_boot: int = 5000,
     workers: int = 2,
     cli_score_start: str | None = None,
+    skip_placebos: bool = False,
 ) -> dict[str, Any]:
     """Execute full cloud-CPU HISTX study (Stages 1 -> 2 -> 3 -> REPORT_HISTX.md)."""
     t0 = time.perf_counter()
@@ -515,73 +1072,72 @@ def run_full_histx_study(
 
     # Save Stage 1 checkpoint
     pd.DataFrame({"date": dts_d, **disc_ret_curves}).to_parquet(out_dir / "stage1_discovery_returns.parquet", index=False)
-    (out_dir / "stage1_discovery_primaries.json").write_text(json.dumps({"base": base_d_summ, "benchmarks": bm_disc_summ, "primaries": disc_primaries}, indent=2), encoding="utf-8")
+    (out_dir / "stage1_discovery_primaries.json").write_text(
+        json.dumps({"score_start": str(score_start_d), "base": base_d_summ, "benchmarks": bm_disc_summ, "primaries": disc_primaries}, indent=2),
+        encoding="utf-8",
+    )
 
     # -----------------------------------------------------------------------
     # Stage 2: Placebos (500 draws each, checkpointed) & Blinded MDE80
     # -----------------------------------------------------------------------
-    print(f"[Stage 2] Running {n_placebo}-draw placebos & blinded MDE80...", flush=True)
-    markov_p2 = fit_markov_mask_params(build_price_floor_mask(arrays_d, 2.0), span_disc["signals"], dates_d, span_disc["aux"])
-    markov_p3 = fit_markov_mask_params(build_liquidity_floor_mask(span_disc["aux"], quintile=False), span_disc["signals"], dates_d, span_disc["aux"])
-
-    _G_CTX.clear()
-    _G_CTX.update({
-        "prepared": span_disc["prepared"],
-        "signals": span_disc["signals"],
-        "sg_map": span_disc["sg_map"],
-        "aux": span_disc["aux"],
-        "score_start": score_start_d,
-        "overlay_start": ov_start_d,
-        "base_rets": r_base_d,
-        "trigger_cells": trigger_cells_map,
-        "markov_params": {"P2": markov_p2, "P3": markov_p3},
-    })
-
-    placebo_dir = out_dir / "placebo_ckpts"
-    placebo_dir.mkdir(parents=True, exist_ok=True)
     placebo_results: dict[str, Any] = {}
     mde_results: dict[str, Any] = {}
+    if not skip_placebos:
+        print(f"[Stage 2] Running {n_placebo}-draw placebos & blinded MDE80...", flush=True)
+        markov_p2 = fit_markov_mask_params(build_price_floor_mask(arrays_d, 2.0), span_disc["signals"], dates_d, span_disc["aux"])
+        markov_p3 = fit_markov_mask_params(build_liquidity_floor_mask(span_disc["aux"], quintile=False), span_disc["signals"], dates_d, span_disc["aux"])
 
-    for nm, kind, seed_off in (
-        ("P1a", "p1_matched", 10000),
-        ("P1a_loser", "p1_loser", 20000),
-        ("P1b", "p1_matched", 30000),
-        ("P1b_loser", "p1_loser", 40000),
-        ("P2", "markov", 50000),
-        ("P3", "markov", 60000),
-    ):
-        ckpt = placebo_dir / f"placebo_{nm}.json"
-        if kind.startswith("p1_"):
-            base_nm = nm.split("_")[0]
-            res_pl = _run_placebo_family_checkpointed(
-                ckpt, n_placebo, SEED_HISTX + seed_off, _worker_p1_placebo,
-                (base_nm, 5, kind == "p1_loser"), workers,
-            )
-            obs_pp = float(disc_primaries[base_nm]["daily_full"]["delta_logg_pp"])
-        else:
-            res_pl = _run_placebo_family_checkpointed(
-                ckpt, n_placebo, SEED_HISTX + seed_off, _worker_markov_placebo,
-                (nm,), workers,
-            )
-            obs_pp = float(disc_primaries[nm]["daily_full"]["delta_logg_pp"])
+        _G_CTX.clear()
+        _G_CTX.update({
+            "prepared": span_disc["prepared"],
+            "signals": span_disc["signals"],
+            "sg_map": span_disc["sg_map"],
+            "aux": span_disc["aux"],
+            "score_start": score_start_d,
+            "overlay_start": ov_start_d,
+            "base_rets": r_base_d,
+            "trigger_cells": trigger_cells_map,
+            "markov_params": {"P2": markov_p2, "P3": markov_p3},
+        })
 
-        draws = res_pl["delta_logg_draws"]
-        p_beat = float((1 + np.sum(draws >= obs_pp)) / (len(draws) + 1))
-        placebo_results[nm] = {
-            "n_draws": int(len(draws)),
-            "obs_delta_logg_pp": round(obs_pp, 3),
-            "placebo_mean_pp": round(float(np.mean(draws)), 3),
-            "placebo_sd_pp": round(float(np.std(draws, ddof=1)), 3),
-            "placebo_p90_pp": round(float(np.percentile(draws, 90)), 3),
-            "placebo_p95_pp": round(float(np.percentile(draws, 95)), 3),
-            "p_beat_1sided": round(p_beat, 4),
-            "pass_rule2_p_lt_010": bool(p_beat < 0.10),
-        }
-        if nm in ("P1a", "P1b", "P2", "P3"):
-            mde_results[nm] = estimate_blinded_mde80(res_pl["sample_diffs"], alpha_holm_first=0.05 / 4.0, lag=10)
-            print(f"  [MDE & Placebo {nm}] MDE80={mde_results[nm]['mde80_pp_yr']}pp/yr (IR={mde_results[nm]['mde80_ir']}) | obs={obs_pp:.2f}pp vs pl_mean={placebo_results[nm]['placebo_mean_pp']}pp (p_beat={p_beat:.4f})", flush=True)
+        placebo_dir = out_dir / "placebo_ckpts"
+        placebo_dir.mkdir(parents=True, exist_ok=True)
 
-    (out_dir / "stage2_placebos_mde.json").write_text(json.dumps({"placebos": placebo_results, "mde80": mde_results}, indent=2), encoding="utf-8")
+        for nm, kind, seed_off in PLACEBO_FAMILIES:
+            ckpt = placebo_dir / f"placebo_{nm}.json"
+            if kind.startswith("p1_"):
+                base_nm = nm.split("_")[0]
+                res_pl = _run_placebo_family_checkpointed(
+                    ckpt, n_placebo, SEED_HISTX + seed_off, _worker_p1_placebo,
+                    (base_nm, 5, kind == "p1_loser"), workers,
+                )
+                obs_pp = float(disc_primaries[base_nm]["daily_full"]["delta_logg_pp"])
+            else:
+                res_pl = _run_placebo_family_checkpointed(
+                    ckpt, n_placebo, SEED_HISTX + seed_off, _worker_markov_placebo,
+                    (nm,), workers,
+                )
+                obs_pp = float(disc_primaries[nm]["daily_full"]["delta_logg_pp"])
+
+            draws = res_pl["delta_logg_draws"]
+            p_beat = float((1 + np.sum(draws >= obs_pp)) / (len(draws) + 1))
+            placebo_results[nm] = {
+                "n_draws": int(len(draws)),
+                "obs_delta_logg_pp": round(obs_pp, 3),
+                "placebo_mean_pp": round(float(np.mean(draws)), 3),
+                "placebo_sd_pp": round(float(np.std(draws, ddof=1)), 3),
+                "placebo_p90_pp": round(float(np.percentile(draws, 90)), 3),
+                "placebo_p95_pp": round(float(np.percentile(draws, 95)), 3),
+                "p_beat_1sided": round(p_beat, 4),
+                "pass_rule2_p_lt_010": bool(p_beat < 0.10),
+            }
+            if nm in ("P1a", "P1b", "P2", "P3"):
+                mde_results[nm] = estimate_blinded_mde80(res_pl["sample_diffs"], alpha_holm_first=0.05 / 4.0, lag=10)
+                print(f"  [MDE & Placebo {nm}] MDE80={mde_results[nm]['mde80_pp_yr']}pp/yr (IR={mde_results[nm]['mde80_ir']}) | obs={obs_pp:.2f}pp vs pl_mean={placebo_results[nm]['placebo_mean_pp']}pp (p_beat={p_beat:.4f})", flush=True)
+
+        (out_dir / "stage2_placebos_mde.json").write_text(json.dumps({"placebos": placebo_results, "mde80": mde_results}, indent=2), encoding="utf-8")
+    else:
+        print("[Stage 2] Skipped (--primaries-only); placebo blocks will be merged by --aggregate-only.", flush=True)
 
     # -----------------------------------------------------------------------
     # Stage 3A: §3 Secondary Surface on Discovery 2013-2021 (Romano-Wolf)
@@ -590,11 +1146,14 @@ def run_full_histx_study(
     sec_specs_stdb = [
         "S01_P1ab", "S02_P1a_Intraday", "S03_FixedStop3pct_Ctrl", "S04_WikiEntryLow98",
         "S05_P1b_m2", "S06_P1b_m4", "S07_P1a_BE0", "S08_P1a_BE05R", "S09_P1a_BE10R",
+        "S10_P1a_1455VWAP",
         "S11a_P1a_B1Only", "S11b_P1a_NonB1", "S11c_P1b_B1Only", "S11d_P1b_NonB1",
         "S12_F1_1p5RMB", "S13_F1_3p0RMB", "S14_F2_Quintile", "S15_F1_Plus_F2", "S16_F1_Plus_P1a",
     ]
-    if "px_1455" in span_disc["aux"]:
-        sec_specs_stdb.insert(9, "S10_P1a_1455VWAP")
+    if "px_1455" not in span_disc["aux"] or "vwap_1455_1500" not in span_disc["aux"]:
+        raise FileNotFoundError(
+            f"Missing required 14:55 VWAP cache for declared secondary S10_P1a_1455VWAP: {paths['vwap_1455_opt']}"
+        )
 
     sec_rows: list[dict[str, Any]] = []
     rw_cols: list[np.ndarray] = []
@@ -634,6 +1193,7 @@ def run_full_histx_study(
     p_rw = romano_wolf_stepdown_stationary(X_rw, B=min(b_boot, 3000), mean_block=20.0, seed=SEED_HISTX + 900, one_sided_positive=True)
     for idx_r, pr in enumerate(p_rw):
         sec_rows[idx_r]["rw_p_adj"] = round(float(pr), 4)
+    (out_dir / "stage3a_secondary.json").write_text(json.dumps({"secondary_surface_rw": sec_rows}, indent=2), encoding="utf-8")
 
     # Free discovery arrays before loading replication 2022-2024
     _G_CTX.clear()
@@ -689,73 +1249,48 @@ def run_full_histx_study(
             "pass_rule5_no_reversal": bool(no_rev),
         }
 
+    (out_dir / "stage3b_replication.json").write_text(
+        json.dumps({"replication_2022_2024": rep_primaries}, indent=2), encoding="utf-8"
+    )
+    if skip_placebos:
+        print(f"[Done] HISTX non-placebo stages (1/3A/3B) checkpointed in {time.perf_counter()-t0:.1f}s -> {out_dir}", flush=True)
+        return {
+            "discovery_primaries": disc_primaries,
+            "secondary_surface_rw": sec_rows,
+            "replication_2022_2024": rep_primaries,
+        }
+
     # -----------------------------------------------------------------------
     # Stage 4: Final m = 4 Holm–Bonferroni & 6-Part Pass Scorecard (§2)
     # -----------------------------------------------------------------------
-    raw_ps_daily = [float(disc_primaries[p]["daily_full"]["p_joint"]) for p in prim_names]
-    holm_daily = holm_adjust(raw_ps_daily)
-    raw_ps_best = []
-    for p in prim_names:
-        p_d = float(disc_primaries[p]["daily_full"]["p_joint"])
-        if p in ("P1a", "P1b"):
-            p_tr = float(disc_primaries[p]["trade_level_coprimary"]["p_1sided"])
-            raw_ps_best.append(min(p_d, p_tr))
-        else:
-            raw_ps_best.append(p_d)
-    holm_best = holm_adjust(raw_ps_best)
-
-    scorecard: dict[str, Any] = {}
-    for idx_p, p in enumerate(prim_names):
-        dp = disc_primaries[p]
-        rp = rep_primaries[p]
-        pl = placebo_results[p]
-        r1 = bool(holm_best[idx_p] < 0.05)
-        r2 = bool(pl["pass_rule2_p_lt_010"])
-        r3 = bool(dp["daily_ex2015"]["delta_logg_pp"] is not None and dp["daily_ex2015"]["delta_logg_pp"] > 0.0 and dp["daily_ex2015"]["hac_t"] is not None and dp["daily_ex2015"]["hac_t"] > 1.5)
-        r4 = bool(dp["daily_full"]["delta_logg_pp"] is not None and dp["daily_full"]["delta_logg_pp"] > 0.0 and dp["delta_mdd_pp"] <= 1.0)
-        r5 = bool(rp["pass_rule5_no_reversal"])
-        r6 = bool(dp["lens_vwap5_delta_pp"] > 0.0 and dp["lens_nl50_delta_pp"] > 0.0 and rp["vwap5_delta_pp"] >= 0.0 and rp["nl50_delta_pp"] >= 0.0)
-        n_pass = sum([r1, r2, r3, r4, r5, r6])
-        scorecard[p] = {
-            "p_joint_daily": round(raw_ps_daily[idx_p], 6),
-            "p_holm_m4_daily": round(float(holm_daily[idx_p]), 6),
-            "p_holm_m4_effective": round(float(holm_best[idx_p]), 6),
-            "rule1_stats_holm": r1,
-            "rule2_placebo_lt010": r2,
-            "rule3_ex2015_t_gt1p5": r3,
-            "rule4_geom_logg_mdd": r4,
-            "rule5_rep_no_reversal": r5,
-            "rule6_robust_vwap5_nl50": r6,
-            "pass_count": f"{n_pass}/6",
-            "verdict": "PASS_CANDIDATE" if n_pass == 6 else "FAIL_CLOSED",
-        }
-
-    summary = {
-        "meta": {
-            "study": "L7 HISTX v0.2 (I061 Z哥 Exit Overlay + I057 Universe Filters)",
-            "prereg_sha256": prereg_sha,
-            "discovery_score_start": str(score_start_d),
-            "discovery_max_date": str(HIST_MAX_DATE),
-            "replication_max_date": str(REP_MAX_DATE),
-            "n_placebo": int(n_placebo),
-            "b_boot": int(b_boot),
-            "m_secondary_rw": len(sec_rows),
-            "elapsed_sec": round(time.perf_counter() - t0, 1),
-            "protocol_sentence": PROTOCOL_SENTENCE,
-        },
-        "discovery_base": base_d_summ,
-        "discovery_benchmarks": bm_disc_summ,
-        "discovery_primaries": disc_primaries,
-        "placebos": placebo_results,
-        "mde80": mde_results,
-        "secondary_surface_rw": sec_rows,
-        "replication_2022_2024": rep_primaries,
-        "scorecard_m4_holm": scorecard,
-    }
-    (out_dir / "stage3_histx_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    _write_report_histx_md(summary, out_dir / "REPORT_HISTX.md")
+    summary = _build_scorecard_and_summary(
+        paths=paths,
+        out_dir=out_dir,
+        score_start_d=score_start_d,
+        base_d_summ=base_d_summ,
+        bm_disc_summ=bm_disc_summ,
+        disc_primaries=disc_primaries,
+        placebo_results=placebo_results,
+        mde_results=mde_results,
+        sec_rows=sec_rows,
+        rep_primaries=rep_primaries,
+        n_placebo=n_placebo,
+        b_boot=b_boot,
+        elapsed_sec=time.perf_counter() - t0,
+    )
     print(f"[Done] L7 HISTX complete in {time.perf_counter()-t0:.1f}s -> {out_dir / 'REPORT_HISTX.md'}", flush=True)
     return summary
+
+
+def _fmt_bm_cell(obj: dict[str, Any] | None) -> str:
+    if not obj or not obj.get("available"):
+        return "N/A"
+    lg = obj.get("log_growth_pct")
+    mdd = obj.get("mdd_pct")
+    if lg is None or mdd is None:
+        return "N/A"
+    suffix = "*" if obj.get("partial") else ""
+    return f"{lg:+.2f}% / {mdd:.1f}%{suffix}"
 
 
 def _write_report_histx_md(s: dict[str, Any], path: Path) -> None:
@@ -768,10 +1303,56 @@ def _write_report_histx_md(s: dict[str, Any], path: Path) -> None:
         "- **Protocol Notice (verbatim):**",
         f"  > {s['meta']['protocol_sentence']}",
         "",
-        "## 1. Final `m = 4` Holm Scorecard (`§2`, All 6 Rules Required)",
+    ]
+
+    bb = s.get("base_and_benchmarks")
+    if bb:
+        csi_start = bb.get("csi_index_valid_start") or "2018-08-24"
+        lines.extend([
+            "## 1. Opening Returns Table: Base Book (`StdB_Net`) & Benchmarks (`§5`)",
+            "",
+            "### 1.1 Discovery Span (`2013-04-01..2021-12-31`, Hard Cap `<= 2021-12-31`)",
+            f"> Benchmarks show `LogG (%/yr) / MDD (%)`. Local `cb_quant_db/index_daily` starts **`{csi_start}`** (no pre-`{csi_start}` rows; missing dates are NOT zero-filled). `*` marks partial-year `2018` (`{csi_start}..2018-12-31`, `86` days). Base-book parity vs archived Kaggle `stage1_discovery_returns.parquet`: `max|diff| = {bb.get('base_parity_max_diff')}`.",
+            "",
+            "| Lens / Year | Days | Base LogG (%) | Base MDD (%) | Base Calmar | Base Sharpe | Base TO | `EW_Universe_Net` | `EW_MicroCap_Q1_Net` | `CSI300` | `CSI500` | `CSI1000` |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ])
+        for lbl, row in bb["discovery"].items():
+            b = row["BASE"]
+            cal = f"{b['calmar']:.3f}" if b.get("calmar") is not None else "N/A"
+            shp = f"{b['sharpe']:.3f}" if b.get("sharpe") is not None else "N/A"
+            to = f"{b['annual_turnover']:.3f}" if b.get("annual_turnover") is not None else "N/A"
+            lines.append(
+                f"| `{lbl}` | {b['n_days']} | {b['log_growth_pct']:+.3f} | {b['mdd_pct']:.3f} | {cal} | {shp} | {to} | "
+                f"{_fmt_bm_cell(row.get('EW_Universe_Net'))} | {_fmt_bm_cell(row.get('EW_MicroCap_Q1_Net'))} | "
+                f"{_fmt_bm_cell(row.get('CSI300'))} | {_fmt_bm_cell(row.get('CSI500'))} | {_fmt_bm_cell(row.get('CSI1000'))} |"
+            )
+
+        lines.extend([
+            "",
+            "### 1.2 Replication Span (`2022-01-04..2024-12-31`, Hard Cap `<= 2024-12-31`)",
+            "> `ex-BSE` excludes BSE tickers (`8*/4*/92*`) from both Base and `EW_*` benchmarks; `CSI300/500/1000` are exchange indices unaffected by BSE.",
+            "",
+            "| Lens | Days | Base LogG (%) | Base MDD (%) | Base Calmar | Base Sharpe | Base TO | `EW_Universe_Net` | `EW_MicroCap_Q1_Net` | `CSI300` | `CSI500` | `CSI1000` |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ])
+        for lbl, row in bb["replication"].items():
+            b = row["BASE"]
+            cal = f"{b['calmar']:.3f}" if b.get("calmar") is not None else "N/A"
+            shp = f"{b['sharpe']:.3f}" if b.get("sharpe") is not None else "N/A"
+            to = f"{b['annual_turnover']:.3f}" if b.get("annual_turnover") is not None else "N/A"
+            lines.append(
+                f"| `{lbl}` | {b['n_days']} | {b['log_growth_pct']:+.3f} | {b['mdd_pct']:.3f} | {cal} | {shp} | {to} | "
+                f"{_fmt_bm_cell(row.get('EW_Universe_Net'))} | {_fmt_bm_cell(row.get('EW_MicroCap_Q1_Net'))} | "
+                f"{_fmt_bm_cell(row.get('CSI300'))} | {_fmt_bm_cell(row.get('CSI500'))} | {_fmt_bm_cell(row.get('CSI1000'))} |"
+            )
+        lines.append("")
+
+    lines.extend([
+        "## 2. Final `m = 4` Holm Scorecard (`§2`, All 6 Rules Required)",
         "| Primary | Disc `ΔLogG` (pp/yr) | HAC `t` | Holm `p_adj` | Placebo `p` | `ex-2015 t` | `ΔMDD` (pp) | Rep No-Rev | VWAP5 / NL50 | Pass | Verdict |",
         "|---|---:|---:|---:|---:|---:|---:|:---:|:---:|:---:|:---:|",
-    ]
+    ])
     for p in ("P1a", "P1b", "P2", "P3"):
         sc = s["scorecard_m4_holm"][p]
         dp = s["discovery_primaries"][p]
@@ -779,20 +1360,49 @@ def _write_report_histx_md(s: dict[str, Any], path: Path) -> None:
         lines.append(
             f"| `{p}` | {dp['daily_full']['delta_logg_pp']} | {dp['daily_full']['hac_t']} | {sc['p_holm_m4_effective']} | {pl['p_beat_1sided']} | {dp['daily_ex2015']['hac_t']} | {dp['delta_mdd_pp']} | {sc['rule5_rep_no_reversal']} | {dp['lens_vwap5_delta_pp']} / {dp['lens_nl50_delta_pp']} | {sc['pass_count']} | **`{sc['verdict']}`** |"
         )
-    lines.extend(["", "## 2. Blinded MDE80 (`pp/yr` & IR, `> 2.5 pp/yr` => daily test descriptive-only)", "| Primary | Median TE (%/yr) | MDE80 (`pp/yr`) | MDE80 (IR) | Daily Descriptive-Only |", "|---|---:|---:|---:|:---:|"])
+
+    lines.extend([
+        "",
+        "## 3. P1 Trade-Level Co-Primary (`§2`, Touched Trades Entered `>= 2013-04-01`)",
+        "| Primary | Touched Trades | Matched in Base | Entry-Week Clusters | Mean `Δ` Net Log Ret (bp/trade) | Cluster SE (bp) | Clustered `t` | 1-Sided `p` | Holm `p_adj` (`m=4`, Trade) | Effective Holm `p_adj` |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ])
+    for p in ("P1a", "P1b"):
+        tc = s["discovery_primaries"][p].get("trade_level_coprimary") or {}
+        sc = s["scorecard_m4_holm"][p]
+        lines.append(
+            f"| `{p}` | {tc.get('n_touched')} | {tc.get('matched_in_base')} | {tc.get('n_clusters')} | {tc.get('mean_diff_bp')} | {tc.get('se_bp')} | {tc.get('t_cluster')} | {tc.get('p_1sided')} | {sc.get('p_holm_m4_trade')} | {sc.get('p_holm_m4_effective')} |"
+        )
+    tc_a = s["discovery_primaries"]["P1a"].get("trade_level_coprimary") or {}
+    tc_b = s["discovery_primaries"]["P1b"].get("trade_level_coprimary") or {}
+    sc_a = s["scorecard_m4_holm"]["P1a"]
+    sc_b = s["scorecard_m4_holm"]["P1b"]
+    ex15_a = s["discovery_primaries"]["P1a"]["daily_ex2015"].get("hac_t")
+    ex15_b = s["discovery_primaries"]["P1b"]["daily_ex2015"].get("hac_t")
+    lines.append(
+        f"> `P1a` (`{tc_a.get('mean_diff_bp')} bp/trade`, `t = {tc_a.get('t_cluster')}`, `p_Holm = {sc_a.get('p_holm_m4_trade')}`) "
+        f"and `P1b` (`{tc_b.get('mean_diff_bp')} bp/trade`, `t = {tc_b.get('t_cluster')}`, `p_Holm = {sc_b.get('p_holm_m4_trade')}`) "
+        f"both fail the trade-level co-primary. Regardless of the trade-level co-primary, `P1a` and `P1b` fail the geometric (`ΔLogG < 0`) "
+        f"and `ex-2015` (`HAC t = {ex15_a}` / `{ex15_b} < 1.5`) pass rules."
+    )
+
+    lines.extend(["", "## 4. Blinded MDE80 (`pp/yr` & IR, `> 2.5 pp/yr` => daily test descriptive-only)", "| Primary | Median TE (%/yr) | MDE80 (`pp/yr`) | MDE80 (IR) | Daily Descriptive-Only |", "|---|---:|---:|---:|:---:|"])
     for p in ("P1a", "P1b", "P2", "P3"):
         m = s["mde80"][p]
         lines.append(f"| `{p}` | {m.get('median_te_pct_yr')} | {m.get('mde80_pp_yr')} | {m.get('mde80_ir')} | {m.get('descriptive_only_daily_gt_2p5pp')} |")
 
-    lines.extend(["", "## 3. Size- & Vol-Adjusted Alpha, Turnover, & Cost (`§5`)", "| Primary | `α` (`pp/yr`) | `α` HAC `t` | `β_MC-Univ` | `β_Vol` | Annual TO | Total Fee (RMB) |", "|---|---:|---:|---:|---:|---:|---:|"])
+    lines.extend(["", "## 5. Size- & Vol-Adjusted Alpha, Turnover, & Cost (`§5`)", "| Primary | `α` (`pp/yr`) | `α` HAC `t` | `β_MC-Univ` | `β_Vol` | Annual TO | Total Fee (RMB) |", "|---|---:|---:|---:|---:|---:|---:|"])
     for p in ("P1a", "P1b", "P2", "P3"):
         dp = s["discovery_primaries"][p]
         sv = dp["size_vol_alpha"]
         lines.append(f"| `{p}` | {sv.get('alpha_pp_yr')} | {sv.get('alpha_hac_t')} | {sv.get('beta_microcap_minus_univ')} | {sv.get('beta_vol_low_minus_high')} | {dp['summary']['annual_turnover']} | {dp['summary']['total_fee']} |")
 
-    lines.extend(["", f"## 4. Secondary Surface (`M_sec = {len(s['secondary_surface_rw'])}`, Descriptive Romano–Wolf)", "| Book | Spec | `ΔLogG` (pp/yr) | HAC `t` | MDD (%) | TO | RW `p_adj` |", "|---|---|---:|---:|---:|---:|---:|"])
+    lines.extend(["", f"## 6. Secondary Surface (`M_sec = {len(s['secondary_surface_rw'])}`, Descriptive Romano–Wolf)", "| Book | Spec | `ΔLogG` (pp/yr) | HAC `t` | MDD (%) | TO | RW `p_adj` |", "|---|---|---:|---:|---:|---:|---:|"])
     for r in s["secondary_surface_rw"]:
         lines.append(f"| `{r['book']}` | `{r['spec']}` | {r['delta_logg_pp']} | {r['hac_t']} | {r['mdd_pct']} | {r['annual_turnover']} | {r['rw_p_adj']} |")
+
+    if s.get("architect_review"):
+        lines.extend(["", "## 7. Architect Review", "", s["architect_review"].strip()])
 
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -806,6 +1416,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--b-boot", type=int, default=5000, help="Stationary bootstrap draws (default 5000).")
     ap.add_argument("--workers", type=int, default=int(os.environ.get("HISTX_WORKERS", "2")), help="Worker processes (default 2 for 12.7GB Colab, 4 for Kaggle).")
     ap.add_argument("--score-start", type=str, default=None, help="Override discovery scoring start YYYY-MM-DD.")
+    ap.add_argument("--placebo-block", type=str, default=None, help="0-based 'i/N': run only placebo block i of N and checkpoint.")
+    ap.add_argument("--primaries-only", action="store_true", help="Run Stages 1, 3A, 3B (skip Stage 2 placebos) for sharded runs.")
+    ap.add_argument("--aggregate-only", action="store_true", help="Merge primaries, all placebo blocks, and bootstrap -> write summary & report.")
+    ap.add_argument("--shard-dirs", type=Path, nargs="*", default=(), help="Optional extra shard directories for --aggregate-only.")
     return ap.parse_args(argv)
 
 
@@ -815,6 +1429,26 @@ def main(argv: list[str] | None = None) -> None:
     if args.profile_base_only:
         run_profile_base_only(paths, args.output_dir, args.score_start)
         return
+    if args.placebo_block:
+        run_histx_placebo_block(
+            paths,
+            args.output_dir,
+            args.placebo_block,
+            n_placebo=args.n_placebo,
+            workers=args.workers,
+            cli_score_start=args.score_start,
+        )
+        return
+    if args.aggregate_only:
+        aggregate_histx_from_checkpoints(
+            paths,
+            args.output_dir,
+            n_placebo=args.n_placebo,
+            b_boot=args.b_boot,
+            cli_score_start=args.score_start,
+            shard_dirs=args.shard_dirs,
+        )
+        return
     run_full_histx_study(
         paths,
         args.output_dir,
@@ -822,6 +1456,7 @@ def main(argv: list[str] | None = None) -> None:
         b_boot=args.b_boot,
         workers=args.workers,
         cli_score_start=args.score_start,
+        skip_placebos=args.primaries_only,
     )
 
 

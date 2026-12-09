@@ -1,0 +1,13 @@
+{
+ "variant": "S13_half_kelly_ew",
+ "n_days": 2188,
+ "annual_turnover": 11.84,
+ "total_fee": 2455910.03,
+ "n_trades": 10738,
+ "n_stale": 90,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 5.322362994775176e-09,
+ "span": "discovery",
+ "sec": 3.34
+}

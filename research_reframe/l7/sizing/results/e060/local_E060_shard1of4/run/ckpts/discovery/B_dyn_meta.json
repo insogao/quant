@@ -1,0 +1,13 @@
+{
+ "variant": "B_dyn",
+ "n_days": 2188,
+ "annual_turnover": 20.218,
+ "total_fee": 2501665.88,
+ "n_trades": 19806,
+ "n_stale": 85,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 6.28642737865448e-09,
+ "span": "discovery",
+ "sec": 3.92
+}

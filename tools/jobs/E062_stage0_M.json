@@ -1,0 +1,241 @@
+{
+  "job_id": "E062_stage0_M",
+  "idea": "I042;I073;I076",
+  "name": "L7 ADAPT Stage 0 Synthetic Gate (Rung M, W0-W11 x 5 fresh gate panels x 3 seeds) + 2019Q1 Real-Fold Profile Gate on Colab L4",
+  "spec_path": "research_reframe/l7_design/L7_ADAPT_SYNTHESIS_v0.2.md",
+  "spec_sha256": "83750864e3ec24b83f7e696fd8b187cc35471464b29e0693f3a1a9de01b8a440",
+  "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+  "seed_separation_audit": {
+    "tuning_base_seed": 20261208,
+    "gate_base_seed": 20271208,
+    "tuning_panel_seeds": {
+      "W1_p0": 278491904,
+      "W2_p0": 1670558154,
+      "W3_p0": 1739948970,
+      "W8_p0": 1785002611,
+      "W9_p0": 1262651463
+    },
+    "gate_panel_seeds": {
+      "W0_p0": 1905737272,
+      "W0_p1": 27482472,
+      "W0_p2": 433628943,
+      "W0_p3": 557195837,
+      "W0_p4": 1085451889,
+      "W1_p0": 445835060,
+      "W1_p1": 838398170,
+      "W1_p2": 649371258,
+      "W1_p3": 1248027281,
+      "W1_p4": 862352030,
+      "W2_p0": 1354874989,
+      "W2_p1": 690030849,
+      "W2_p2": 1815176210,
+      "W2_p3": 1883872964,
+      "W2_p4": 798729169,
+      "W3_p0": 784909006,
+      "W3_p1": 506556508,
+      "W3_p2": 2100365614,
+      "W3_p3": 886750186,
+      "W3_p4": 260070262,
+      "W4_p0": 454102476,
+      "W4_p1": 747771634,
+      "W4_p2": 514799616,
+      "W4_p3": 1180173120,
+      "W4_p4": 52046174,
+      "W5_p0": 1310270130,
+      "W5_p1": 1581579869,
+      "W5_p2": 1986182575,
+      "W5_p3": 1028174510,
+      "W5_p4": 1444184391,
+      "W6_p0": 480304300,
+      "W6_p1": 1015478458,
+      "W6_p2": 382961984,
+      "W6_p3": 1900421021,
+      "W6_p4": 1121570180,
+      "W7_p0": 1874703248,
+      "W7_p1": 2107820143,
+      "W7_p2": 860493944,
+      "W7_p3": 1282482544,
+      "W7_p4": 156666319,
+      "W8_p0": 318068301,
+      "W8_p1": 547003937,
+      "W8_p2": 1108898467,
+      "W8_p3": 606869964,
+      "W8_p4": 1731459961,
+      "W9_p0": 1523764853,
+      "W9_p1": 1690799691,
+      "W9_p2": 603444510,
+      "W9_p3": 1605589267,
+      "W9_p4": 1585816118,
+      "W10_p0": 1150689169,
+      "W10_p1": 634092909,
+      "W10_p2": 1673756945,
+      "W10_p3": 1327678453,
+      "W10_p4": 1566565464,
+      "W11_p0": 1631478576,
+      "W11_p1": 230402481,
+      "W11_p2": 1705604448,
+      "W11_p3": 1406260122,
+      "W11_p4": 992401484
+    },
+    "overlap_count": 0
+  },
+  "hp_change_log": [
+    {
+      "param": "G2Encoder.ch_scale",
+      "old": "None (1.0 all)",
+      "new": "[40, 50, 45, 25, 2, 3, 1, 3]",
+      "reason": "Balance ~0.02 log-return vs ~1.0 z-score scales"
+    },
+    {
+      "param": "G2Encoder pooling",
+      "old": "recent_proj(20x8) + [last_1w, all_mean]",
+      "new": "5d-patch + 5d-mean + [last_1w, last_4w, all_mean]",
+      "reason": "Remove unregularized 160-dim skip; match \u00a72 pure weekly patch"
+    },
+    {
+      "param": "G1Memory readout",
+      "old": "h[-1]",
+      "new": "0.5*(h[-1]+mean(h[-10:])) + 0.5*today_skip(m_t)",
+      "reason": "Preserve both single-day shock & 10d regime trend"
+    },
+    {
+      "param": "G4Fusion.film_net[-1].weight",
+      "old": "zeros",
+      "new": "normal(std=0.02)",
+      "reason": "Non-zero initial grad into G1Memory/G1Compressor"
+    },
+    {
+      "param": "dropout (S & M)",
+      "old": "0.10",
+      "new": "0.20",
+      "reason": "Reduce synthetic overfitting on 179 training days"
+    },
+    {
+      "param": "epochs_g2_pre / g3_pre / fusion",
+      "old": "3 / 3 / 6",
+      "new": "3 / 3 / 4",
+      "reason": "W2 G2-only learning curve peaked at ep 3, degraded by ep 6+"
+    },
+    {
+      "param": "lr / fusion_enc_mult / fusion_g1g4_mult",
+      "old": "1.5e-3 / 0.40 / 1.00",
+      "new": "1.0e-3 / 0.25 / 1.50",
+      "reason": "Stabilize encoders during fusion while adapting G1/G4"
+    },
+    {
+      "param": "weight_decay",
+      "old": "1e-3",
+      "new": "3e-2",
+      "reason": "Stronger L2 regularization"
+    },
+    {
+      "param": "ema_decay",
+      "old": "0.99",
+      "new": "0.90",
+      "reason": "Avoid early-epoch lag over ~180 accumulated fusion steps"
+    },
+    {
+      "param": "accum_days / pretrain_batch_days",
+      "old": "1 / 1",
+      "new": "4 / 8",
+      "reason": "Lower single-day gradient variance + 2.6x GPU speedup"
+    },
+    {
+      "param": "finetune_steps / lr / window_days",
+      "old": "12 / 4e-4 / 45",
+      "new": "10 / 6e-4 / 30",
+      "reason": "Crisper monthly purged fine-tune"
+    }
+  ],
+  "mirror_remote": "gdA:quant_colab/_mirror",
+  "mirror_prefixes": [
+    "research_reframe/l7/adapt/cache",
+    "research_reframe/l7/adapt/FROZEN_GENERATOR_SHA256.json",
+    "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet"
+  ],
+  "inputs": {
+    "research_reframe/l7/adapt/cache/dates.npy": "f09d02aa78f8e76508fb832588b8735baeb513317cd80725aca98e245f7a77da",
+    "research_reframe/l7/adapt/cache/etf_vocab.json": "3ff21efac58089b50c9d280377392a208a3d4c07f85faef616aed40f3498c133",
+    "research_reframe/l7/adapt/cache/g1_etf.npy": "0174b91167ebd0b098ffd2f9dfea6adb5ed4c51834ca0cc4e581cc70e9ea96f7",
+    "research_reframe/l7/adapt/cache/g1_etf_mask.npy": "6444e125934e4e63070f6464c8124bce50975e30e8430ea86411a3c41ecb6234",
+    "research_reframe/l7/adapt/cache/g1_ind.npy": "ce2956a25c56735976e38ce03659209f7c42b0ed928735fc29e9af25566f9dbe",
+    "research_reframe/l7/adapt/cache/g1_ind_exbse.npy": "7e6804029390d17fe1520c3f66d24b766fc58c3cd59e0669dacf46a69f6e0d0a",
+    "research_reframe/l7/adapt/cache/g1_ind_mask.npy": "2159d6633fd4f7cfaa2ccde005ab19e22e51522ca6476a80ea9564e2204d4e88",
+    "research_reframe/l7/adapt/cache/g1_ind_mask_exbse.npy": "2159d6633fd4f7cfaa2ccde005ab19e22e51522ca6476a80ea9564e2204d4e88",
+    "research_reframe/l7/adapt/cache/g1_macro.npy": "9494ad5a97f12d58c4929069a979636c3990c43e516c82c40916fa062953b298",
+    "research_reframe/l7/adapt/cache/g1_macro_exbse.npy": "57689f977188da7b77b173b530171b32356d3275e45f3d6791cbafe4b1ff95be",
+    "research_reframe/l7/adapt/cache/g2_context_mask.npy": "1937ba63af71f1eff2d587c8f5fed9c16b95d9022c7d40e5b50888635efb4ff5",
+    "research_reframe/l7/adapt/cache/g2_daily.npy": "051cd7e68080c87ca4ff15536c67118d410c557657c6049d859fcfd65eb13ab6",
+    "research_reframe/l7/adapt/cache/g2_is_bse.npy": "b5990425bb67165b321ddf133fa987417beabbcf3fdcadc4758098e966bd4330",
+    "research_reframe/l7/adapt/cache/g2_sw_id.npy": "44e34603da3531232cc1cb5f6c12da4dd0eaf3459306f5fefab0873ec09e5a47",
+    "research_reframe/l7/adapt/cache/g3_session.npy": "3df59fcc4c8ec1ff755168d63bfff8411ea50296b352270d26ef0500876c941d",
+    "research_reframe/l7/adapt/cache/g3_valid.npy": "8ab7e598233ac9c62c2fb8f130773c314955ea34756c59c53050173e399d484e",
+    "research_reframe/l7/adapt/cache/sw_vocab.json": "95b734700e71e4f2ccabd849040faa6f8ad76d2abcce2ceddc30e624c90782e1",
+    "research_reframe/l7/adapt/cache/symbols.npy": "f8832e1b4d2426d21ddd46b4b9ac0b8c089433580559db8402c9d33c93f74f4a",
+    "research_reframe/l7/adapt/FROZEN_GENERATOR_SHA256.json": "3830f9d1a52ca4b0a5bcda44874e77c9c3e969b087bedbcf93708d0473856414",
+    "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": "d5082801b63459aab647655505e91974eb2e30d8d3acf91acdc815aa19f53241"
+  },
+  "inputs_note": "All <=2024 inputs are synced to the default Drive mirror (gdA:quant_colab/_mirror). Synthetic panels for W0-W11 are generated ON the VM by the sha-frozen generator (nullmarket/adapt_worlds.py) using fresh GATE_BASE_SEED=20271208 (+10000 offset, 0 overlap with tuning_base_seed=20261208) and NEVER uploaded; every checkpoint and worker manifest records panel_sha256 for bit-exact cross-machine parity against local RTX 4060.",
+  "code_paths": [
+    "research_reframe/common/",
+    "research_reframe/nullmarket/",
+    "research_reframe/l7/adapt/",
+    "research_reframe/l7/noise/step0_audit.py",
+    "tools/colab/e062_stage0_m_launch.sh"
+  ],
+  "code_sha256": {
+    "research_reframe/nullmarket/adapt_worlds.py": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+    "research_reframe/l7/adapt/step0_audit.py": "8b1fbed2c12d94fc70c4a679a4b0a724312531b3ff41891fcd837a34d7a63b37",
+    "research_reframe/l7/adapt/build_caches.py": "645330072fba46e8858722ff53f887feb344bd932dce57547a945953e611ec97",
+    "research_reframe/l7/adapt/model.py": "21926bd7d2541a4bb7f55785608f1cc6c03f15f596de7f25de96a9666b1c9a57",
+    "research_reframe/l7/adapt/comparators.py": "462da88ebb1cbe335b528d2d3f9d00d028709eec95880ec061cc2e830d04007d",
+    "research_reframe/l7/adapt/train.py": "43044585b6973f4cb2cfc7a978bc18a5f1fc535dfb4183dda8021256fb3a8b33",
+    "research_reframe/l7/adapt/profile_gate.py": "a894bb6e1b561e16528a8963fbe52460ca691acf96e69266594108c46968af85",
+    "research_reframe/l7/adapt/run_stage0.py": "730802f4b26f436c31764e5cbdd9b6fdd62355a5a5c4e457e01cc70c685e9732",
+    "research_reframe/l7/adapt/tests/test_adapt.py": "9669ac6281a2c4c62225c2f2a639a0ea9e5ecda99740cc7e34ce9d0aef8314c4",
+    "tools/colab/e062_stage0_m_launch.sh": "411596ed6df37b92209c468bac5b52eb30ed570d80c53303cdff1127690a8e53"
+  },
+  "gate_tests": {
+    "paths": [
+      "research_reframe/l7/adapt/tests/test_adapt.py"
+    ],
+    "expect_passed": 7,
+    "local_only": [],
+    "local_note": "7/7 passed locally."
+  },
+  "launcher": "tools/colab/e062_stage0_m_launch.sh",
+  "command": "python -u -m research_reframe.l7.adapt.run_stage0 --output-dir {OUT_DIR} --arms ADAPT_M --device cuda --max-vram-gib 6.0",
+  "profile_gate_command": "python -u -m research_reframe.l7.adapt.run_stage0 --output-dir {OUT_DIR} --profile-gate-only",
+  "shards": [
+    "--seeds 101",
+    "--seeds 202",
+    "--seeds 303"
+  ],
+  "sharding_note": "Run profile_gate_command FIRST (solo, ~4.7 GiB VRAM, ~15s on L4) for 2019Q1 real-fold metrics, then pack all 3 seeds (101, 202, 303) concurrently on one 24 GiB L4 (~1.5 GiB VRAM each, ~4.5 GiB total). Per-(world, panel, seed) checkpoints save every ~1-2 min.",
+  "env": {
+    "OMP_NUM_THREADS": 4,
+    "OPENBLAS_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "P0_RSS_LIMIT_GIB": 24
+  },
+  "outputs": {
+    "keep": [
+      "ckpts/ADAPT_M/*",
+      "worker_manifest_*.json",
+      "profile_gate_2019Q1_M_*.json",
+      "DONE"
+    ],
+    "drop": [],
+    "drive_dir": "gdA:quant_colab/e062_stage0_M",
+    "local_dir": "research_reframe/l7/adapt/results/stage0"
+  },
+  "resources": {
+    "platform": "colab_l4",
+    "vram_gib_per_seed": 1.5,
+    "vram_gib_profile_gate": 4.8,
+    "ram_gib_peak": 6.0,
+    "pack_seeds_per_l4": 3,
+    "runtime_min_expected": 30
+  },
+  "collect": "python -u -m research_reframe.l7.adapt.run_stage0 --output-dir {LOCAL_DIR} --merge-only"
+}

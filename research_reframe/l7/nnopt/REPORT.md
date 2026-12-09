@@ -375,3 +375,66 @@
 | **DR11-LiqBal** | 2022 | `+5.88%` / `-19.8%` / `+0.30` | `-3.82%` / `-22.2%` / `-0.17` | **`+9.70%`** | `+9.70%` | `+0.00%` | `+100%` | `+0%` |
 | **DR11-LiqBal** | 2023 | `+16.18%` / `-7.4%` / `+2.38` | `+17.43%` / `-5.8%` / `+3.26` | **`-1.25%`** | `-1.28%` | `+0.03%` | `+103%` | `-3%` |
 | **DR11-LiqBal** | 2024 | `+18.99%` / `-17.7%` / `+1.18` | `+23.96%` / `-14.7%` / `+1.84` | **`-4.97%`** | `-4.52%` | `-0.45%` | `+91%` | `+9%` |
+
+
+---
+
+## 9. E049 Seed Variance (`nnopt_seedvar_b1`, Descriptive Only)
+
+> **DESCRIPTIVE ONLY:** Evaluated on the spent `2022–2024` (`720` scored eligible days) span, strictly `<= 2024-12-31`, using Colab L4 `bf16` runs `j1–j6` (`s101/s202/s303` for `N2_expanding_M` and `N4_pre_expanding_M`) alongside the original local RTX 4060 `fp32` (`orig`) runs. Execution uses canonical **`EXEC_v2`** ([`common/exec_v2.py`](file:///D:/quant/research_reframe/common/exec_v2.py)). No new pass/fail decisions; nothing is adopted from this section. Full JSON at [`seedvar_e049_summary.json`](file:///D:/quant/research_reframe/l7/nnopt/results/seedvar_e049_summary.json); standalone summary at [`REPORT_seedvar_E049.md`](file:///D:/quant/research_reframe/l7/nnopt/REPORT_seedvar_E049.md).
+
+### 9A. Per-Seed RankIC, `EXEC_v2` Returns, & Across-Seed Spread (`2022–2024`)
+
+#### `N2_expanding_M` (TabM-mini, `j1–j3` L4 `bf16` + local `orig` `fp32`)
+
+| Seed | `IC Full` | `IC ex-BSE` | `IC ex-ep` | `2022 / 2023 / 2024` | `EXEC_v2 StdB` LogG (`Full / ex-BSE / ex-ep`, MDD) | `EXEC_v2 LiqBal` LogG (`Full / ex-BSE / ex-ep`, MDD) | `50/50 + L4_pre ΔIC` (`t`) |
+|---|---:|---:|---:|---|---|---|---|
+| `orig` (local fp32) | `0.11374` | `0.11366` | `0.11683` | `0.1176 / 0.1128 / 0.1108` | `+12.57% / +11.02% / +3.83%` (`-26.6%`) | `+8.88% / +8.89% / +4.38%` (`-20.1%`) | `+0.00159` (`+1.41`) |
+| `s101 (j1)` (bf16) | `0.11417` | `0.11381` | `0.11733` | `0.1186 / 0.1118 / 0.1121` | `+16.23% / +13.15% / +6.35%` (`-26.0%`) | `+11.99% / +10.71% / +6.65%` (`-17.4%`) | `+0.00174` (`+1.61`) |
+| `s202 (j2)` (bf16) | `0.11280` | `0.11265` | `0.11563` | `0.1169 / 0.1117 / 0.1098` | `+12.95% / +11.89% / +4.87%` (`-25.9%`) | `+11.74% / +10.31% / +6.70%` (`-15.9%`) | `+0.00111` (`+0.99`) |
+| `s303 (j3)` (bf16) | `0.11451` | `0.11433` | `0.11821` | `0.1200 / 0.1124 / 0.1110` | `+14.69% / +12.75% / +6.25%` (`-25.5%`) | `+10.62% / +8.85% / +4.70%` (`-18.4%`) | `+0.00199` (`+1.74`) |
+| **3-seed `bf16` mean** | `0.11383` | `0.11360` | `0.11706` | — | `+14.62% / +12.60% / +5.82%` | `+11.45% / +9.96% / +6.02%` | `+0.00161` |
+| **3-seed `bf16` `sd`** | **`0.00091`** | **`0.00086`** | **`0.00131`** | — | **`1.64 / 0.64 / 0.83 pp`** | **`0.73 / 0.98 / 1.14 pp`** | **`0.00045`** |
+| **4-seed all `sd`** | `0.00074` | `0.00070` | `0.00108` | — | `1.69 / 0.94 / 1.20 pp` | `1.42 / 0.97 / 1.21 pp` | `0.00037` |
+| **3-seed rank avg** | **`0.11423`** | `0.11398` | `0.11747` | `0.1190 / 0.1123 / 0.1114` | **`+15.28% / +13.10% / +5.83%`** (`-25.5%`) | **`+11.35% / +10.83% / +5.88%`** (`-17.8%`) | `+0.00172` (`+1.60`) |
+
+- **Pairwise daily rank correlation (`N2`):** `s101–s202 = 0.9855`, `s101–s303 = 0.9851`, `s202–s303 = 0.9850` (**mean `0.9852`** among bf16 seeds; **`0.9857`** `orig` vs bf16). Raw 3-seed average gives `IC = 0.11424`, `StdB Full +14.15%`, `LiqBal Full +10.99%`.
+
+#### `N4_pre_expanding_M` (2012–2019 Pretrained TabM-mini, `j4–j6` L4 `bf16` + local `orig` `fp32`)
+
+| Seed | `IC Full` | `IC ex-BSE` | `IC ex-ep` | `2022 / 2023 / 2024` | `EXEC_v2 StdB` LogG (`Full / ex-BSE / ex-ep`, MDD) | `EXEC_v2 LiqBal` LogG (`Full / ex-BSE / ex-ep`, MDD) | `50/50 + L4_pre ΔIC` (`t`) |
+|---|---:|---:|---:|---|---|---|---|
+| `orig` (local fp32) | `0.11355` | `0.11311` | `0.11609` | `0.1164 / 0.1072 / 0.1172` | `+11.34% / +11.60% / +2.95%` (`-31.3%`) | `+12.56% / +13.26% / +7.04%` (`-22.3%`) | `+0.00196` (`+1.18`) |
+| `s101 (j4)` (bf16) | `0.11480` | `0.11461` | `0.11794` | `0.1160 / 0.1107 / 0.1178` | `+13.90% / +12.04% / +6.30%` (`-29.8%`) | `+14.65% / +13.72% / +9.52%` (`-22.4%`) | `+0.00264` (`+1.76`) |
+| `s202 (j5)` (bf16) | `0.11581` | `0.11536` | `0.11889` | `0.1163 / 0.1100 / 0.1213` | `+12.37% / +11.41% / +3.60%` (`-29.9%`) | `+12.81% / +14.96% / +7.21%` (`-22.3%`) | `+0.00302` (`+1.93`) |
+| `s303 (j6)` (bf16) | `0.11537` | `0.11421` | `0.11774` | `0.1170 / 0.1099 / 0.1193` | `+9.68% / +7.62% / +0.41%` (`-30.2%`) | `+10.98% / +11.22% / +5.57%` (`-22.5%`) | `+0.00276` (`+1.75`) |
+| **3-seed `bf16` mean** | `0.11533` | `0.11473` | `0.11819` | — | `+11.98% / +10.36% / +3.44%` | `+12.81% / +13.30% / +7.43%` | `+0.00281` |
+| **3-seed `bf16` `sd`** | **`0.00051`** | **`0.00058`** | **`0.00061`** | — | **`2.14 / 2.39 / 2.95 pp`** | **`1.84 / 1.91 / 1.98 pp`** | **`0.00019`** |
+| **4-seed all `sd`** | `0.00098` | `0.00096` | `0.00119` | — | `1.77 / 2.00 / 2.43 pp` | `1.50 / 1.56 / 1.62 pp` | `0.00045` |
+| **3-seed rank avg** | **`0.11631`** | `0.11565` | `0.11918` | `0.1176 / 0.1110 / 0.1204` | **`+12.24% / +10.55% / +3.98%`** (`-29.8%`) | **`+14.20% / +12.95% / +9.62%`** (`-22.4%`) | `+0.00309` (`+2.03`) |
+
+- **Pairwise daily rank correlation (`N4_pre`):** `s101–s202 = 0.9633`, `s101–s303 = 0.9636`, `s202–s303 = 0.9651` (**mean `0.9640`** among bf16 seeds; **`0.9631`** `orig` vs bf16). Raw 3-seed average gives `IC = 0.11636`, `StdB Full +10.96%`, `LiqBal Full +12.54%`. (4-seed rank bag with `orig`: `IC = 0.11601`, `StdB Full +13.22%`, `LiqBal Full +15.42%`, `MDD -21.57%`, `Cal 0.715`.)
+
+### 9B. Context Relative to Previously Reported Effects (`E045` / `E047`)
+
+1. **`B1_N4dae_L4` blend gain (`ΔIC = +0.00481`, `t = +2.00` vs `L4_pre_expanding_M` in E047): CLEARLY OUTSIDE IC seed noise.**
+   - Relative to `N4` standalone 3-seed bf16 IC `sd` (`0.00051`), `+0.00481` is **`9.4×`** seed `sd` (`4.9×` vs 4-seed `sd = 0.00098`).
+   - Relative to the actual `50/50 (N4 + L4_pre)` blend `ΔIC` seed `sd` (`0.00019` across 3 bf16 seeds; `0.00045` across 4 seeds), `+0.00481` is **`25.3×`** (3-seed) / **`10.7×`** (4-seed) blend seed `sd`. Every individual `N4` seed improves `L4_pre` in a 50/50 blend (`+0.00196` to `+0.00302`). The tree+NN orthogonal blend lift is structurally robust to NN seed noise.
+2. **E047 DAE standalone delta (`N4_pre_dae - N4_pre = +0.00224`, `N2_dae - N2 = -0.00281`, both `|t| = 0.77`): AT / BELOW COMBINED SEED + PRECISION NOISE.**
+   - Although `|±0.0022–0.0028|` is `2.3×–4.4×` the pure within-bf16 3-seed IC `sd` (`0.00051–0.00091`), comparing two single-seed runs incurs `√2 × sd_4seed ≈ 0.00139` (`95%` spread `±0.0027`) plus the `fp32 → bf16` level shift on `N4_pre` (`+0.00178` mean across `j4–j6`). Crucially, plain `N4_pre` `s202 (j5)` reaches **`IC = 0.11581`** (`+0.00226` over local `orig` `0.11355`) — literally matching E047's `N4_pre_dae` (`0.11578`, `+0.00224`) without any DAE loss at all.
+3. **Portfolio-level seed noise is much larger than IC seed noise:**
+   - Even with `0.964–0.985` pairwise score correlation, `EXEC_v2` 3-year log-growth varies across seeds by **`sd = 1.64–2.95 pp/yr`** on `StdB` (range `3.3–5.9 pp/yr`) and **`0.73–1.98 pp/yr`** on `DR11-LiqBal` (range `1.4–3.9 pp/yr`). Any single-seed portfolio comparison smaller than `~2–3 pp/yr` sits well inside NN seed variance.
+
+### 9C. 3-Seed Average Ensemble (Descriptive Only; Nothing Adopted)
+
+- **`N2_expanding_M`:** 3-seed rank averaging lifts IC modestly (`0.11383 -> 0.11423`, `+0.00040`) and `StdB Full` (`+14.62% -> +15.28%`, `+0.66 pp`), while `LiqBal Full` is flat (`+11.45% -> +11.35%`) — expected given the very high `0.9852` inter-seed correlation.
+- **`N4_pre_expanding_M`:** Because inter-seed correlation is lower (`0.9640`), 3-seed rank averaging gives a larger descriptive lift: IC rises **`+0.00098`** (`0.11533 -> 0.11631`, matching `L4_pre = 0.11661`), `LiqBal Full` rises **`+1.39 pp`** (`+12.81% -> +14.20%`), and `LiqBal ex-ep` rises **`+2.18 pp`** (`+7.43% -> +9.62%`).
+
+### 9D. Precision Bridge (`L4 bf16` vs Local `RTX 4060 fp32`, Refit-1 `2022-01-04..2022-01-28`, `19` Days, `88,972` Rows)
+
+| Comparison on Refit-1 (`2022-01`) | Local `fp32` IC | Colab L4 `bf16` IC | `ΔIC` | Mean Daily Rank Corr | Pooled Pearson | Mean `|Δpred|` | Max `|Δpred|` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Same seed (`orig` `20261128`):** `sanity_colab/N4_pre_expanding_M_orig_f1` vs local `N4_pre` | `0.15355` | `0.15708` | `+0.00353` | **`0.9932`** | `0.9917` | `0.7319` | `5.5429` |
+| **Different seed (`j4` `s101`):** `j4/N4_pre_expanding_M_s101` vs local `N4_pre` | `0.15355` | `0.14446` | `-0.00909` | **`0.9525`** | `0.9516` | `0.9530` | `9.0531` |
+
+Same-seed `bf16` vs `fp32` tracks closely (`r_rank = 0.9932`), substantially tighter than cross-seed divergence (`0.9525` on refit-1; `0.9640` full span). Over full `2022–2024`, `N2` shows essentially zero `bf16` shift (`0.11383` vs `0.11374`), whereas all three `N4_pre` L4 `bf16` seeds sit `+0.00125` to `+0.00226` above local `fp32` `orig` (`0.11355`), consistent with mild implicit regularization from `bf16` pretraining.

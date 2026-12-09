@@ -21,6 +21,11 @@ import time
 from pathlib import Path
 
 REMOTE = "gdA:quant_colab/_mirror"
+REMOTE_BY_TIER = {
+    "default": "gdA:quant_colab/_mirror",
+    "recent": "gdA:quant_colab/_mirror_recent",
+    "sealed": "gdA:quant_colab/_mirror_sealed",
+}
 
 
 def sha256(p: Path) -> str:
@@ -38,7 +43,17 @@ def main() -> None:
     ap.add_argument("--from-local", type=Path, default=None, help="verify/link from an attached copy instead of rclone")
     ap.add_argument("--manifest", type=Path, default=None)
     ap.add_argument("--transfers", type=int, default=8)
+    ap.add_argument("--tier", choices=("default", "recent", "sealed"), default="default")
+    ap.add_argument("--allow-recent", action="store_true", help="Explicit opt-in required for `_mirror_recent` (2025-01..2026-09)")
+    ap.add_argument("--allow-sealed", action="store_true", help="Explicit opt-in required for `_mirror_sealed` (>=2026-10); requires --gatekeeper-protocol")
+    ap.add_argument("--gatekeeper-protocol", type=Path, default=None, help="Frozen holdout gatekeeper protocol JSON required for sealed tier")
     a = ap.parse_args()
+    if a.tier == "recent" and not a.allow_recent:
+        raise PermissionError("Pulling `_mirror_recent` requires explicit --allow-recent flag")
+    if a.tier == "sealed":
+        if not (a.allow_recent and a.allow_sealed and a.gatekeeper_protocol is not None and a.gatekeeper_protocol.exists()):
+            raise PermissionError("Pulling `_mirror_sealed` requires --allow-recent --allow-sealed and an existing --gatekeeper-protocol file")
+    remote = REMOTE_BY_TIER[a.tier]
     t0 = time.time()
     a.dest.mkdir(parents=True, exist_ok=True)
     man_p = a.manifest or (a.dest / "MIRROR_MANIFEST.json")
@@ -46,7 +61,7 @@ def main() -> None:
         if a.from_local is not None:
             shutil.copy(a.from_local / "MIRROR_MANIFEST.json", man_p)
         else:
-            subprocess.run(["rclone", "copyto", f"{REMOTE}/MIRROR_MANIFEST.json", str(man_p)], check=True)
+            subprocess.run(["rclone", "copyto", f"{remote}/MIRROR_MANIFEST.json", str(man_p)], check=True)
     man = json.loads(man_p.read_text(encoding="utf-8"))
     want = {k: v for k, v in man["files"].items() if not v.get("dropped") and
             (v["kind"] == "code" or any(k == p or k.startswith(p.rstrip("/") + "/") for p in a.prefix))}
@@ -55,7 +70,7 @@ def main() -> None:
     if a.from_local is None:
         lst = a.dest / ".pull_list.txt"
         lst.write_text("\n".join(want), encoding="utf-8")
-        subprocess.run(["rclone", "copy", f"{REMOTE}/tree", str(a.dest), "--files-from", str(lst), "--checksum",
+        subprocess.run(["rclone", "copy", f"{remote}/tree", str(a.dest), "--files-from", str(lst), "--checksum",
                         "--transfers", str(a.transfers), "--drive-chunk-size", "64M"], check=True)
     else:
         src_root = a.from_local / "tree" if (a.from_local / "tree").is_dir() else a.from_local

@@ -1,0 +1,43 @@
+{
+ "name": "c1_wd1e-4",
+ "from": "cycle1",
+ "arch": {},
+ "hp": {
+  "weight_decay": 0.0001
+ },
+ "config_hash": "fc1e436c21069e88",
+ "selection_rule": "pooled over both cycles: n_checks_passed desc, then median IC/oracle over U1-U3 desc (pre-declared)",
+ "ranking": [
+  [
+   "c1_wd1e-4",
+   1,
+   0.4278,
+   "cycle1"
+  ],
+  [
+   "c1_wd1e-3",
+   1,
+   0.4259,
+   "cycle1"
+  ],
+  [
+   "c2_hskip",
+   1,
+   0.4064,
+   "cycle2"
+  ],
+  [
+   "c2_hskip_nopatch_ep3",
+   0,
+   0.4007,
+   "cycle2"
+  ],
+  [
+   "c2_hskip_nopatch",
+   0,
+   0.3708,
+   "cycle2"
+  ]
+ ],
+ "note": "No config passed U1-U3; frozen pass-or-fail per spec. U5 not run for cycle-1 configs (final-cycle only); frozen W9 run in the ablation phase."
+}

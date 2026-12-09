@@ -74,12 +74,137 @@ __all__ = [
     "near_limit_crn_u",
     "ExecV2Config",
     "EXEC_V2_DEFAULT",
+    "EXEC_V2_USER_FEE",
     "EXEC_V2_VWAP5",
     "EXEC_V2_NEARLIMIT50",
     "EXEC_V1_LEGACY",
+    "compute_user_fees",
+    "compute_user_buy_value",
+    "lot_round_buy_exec_v2",
     "build_exec_v2_aux_arrays",
     "run_exec_v2_ledger",
 ]
+
+USER_COMM_RATE: float = 0.000085     # 0.85‱ per side, no minimum (免五)
+USER_TRANSFER_RATE: float = 0.00001  # 0.1‱ (0.001%) per side
+STAMP_CUT_TS: pd.Timestamp = pd.Timestamp("2023-08-28")
+
+
+def compute_user_fees(
+    value: float,
+    sigma: float,
+    amount: float,
+    sell: bool,
+    date: Any,
+    price: float | None = None,
+    spread_mode: str = "tick",
+) -> dict[str, float]:
+    """User's primary account fee schedule:
+    - Commission: 0.85‱ (0.000085) per side, no minimum
+    - Transfer fee: 0.1‱ (0.00001) per side (folded into `commission` to preserve COMPONENTS keys)
+    - Stamp duty: 0.1% on sell before 2023-08-28; 0.05% on sell from 2023-08-28 onward; 0 on buy
+    - Spread & impact: exact decision_v3 tick half-spread max(5bp, 0.5*0.01/price) & sqrt impact.
+    """
+    value = float(abs(value))
+    if value <= 0.0:
+        return dict.fromkeys(COMPONENTS, 0.0)
+    comm_plus_transfer = value * (USER_COMM_RATE + USER_TRANSFER_RATE)
+    stamp_rate = 0.0005 if pd.Timestamp(date) >= STAMP_CUT_TS else 0.001
+    spread_rate = 0.0005 if (spread_mode == "flat" or price is None or float(price) <= 0.0) else max(0.0005, 0.5 * 0.01 / float(price))
+    imp_rate = min(0.10, max(0.0, float(sigma)) * math.sqrt(value / max(float(amount), 1.0)))
+    return {
+        "commission": comm_plus_transfer,
+        "minimum_premium": 0.0,
+        "stamp": value * stamp_rate if sell else 0.0,
+        "spread": value * spread_rate,
+        "impact": value * imp_rate,
+    }
+
+
+def compute_user_buy_value(
+    budget: float,
+    sigma: float,
+    amount: float,
+    costfree: bool = False,
+    price: float | None = None,
+    spread_mode: str = "tick",
+) -> float:
+    """Solve `x + sum(compute_user_fees(x, buy)) = budget` via Newton iteration (no 5-RMB min)."""
+    budget = float(budget)
+    if budget <= 0.0:
+        return 0.0
+    if costfree:
+        return budget
+    c = USER_COMM_RATE + USER_TRANSFER_RATE
+    s = 0.0005 if (spread_mode == "flat" or price is None or float(price) <= 0.0) else max(0.0005, 0.5 * 0.01 / float(price))
+    sig = max(0.0, float(sigma))
+    amt = max(float(amount), 1.0)
+    x = budget / (1.0 + c + s)
+    for _ in range(10):
+        imp = min(0.10, sig * math.sqrt(max(x, 0.0) / amt))
+        deriv = 1.0 + c + s + imp * (1.5 if imp < 0.10 else 1.0)
+        resid = x * (1.0 + c + s + imp) - budget
+        x = max(0.0, x - resid / deriv)
+    return max(0.0, min(x, budget))
+
+
+def lot_round_buy_exec_v2(
+    avail_budget: float,
+    target_budget: float,
+    fill_px: float,
+    symbol_str: str,
+    sigma: float,
+    amount: float,
+    costfree: bool,
+    spread_mode: str,
+    buy_val_fn: Callable[..., float],
+    fee_fn: Callable[..., dict[str, float]],
+    date: Any,
+    cash: float,
+    *,
+    star_one_share_increment: bool = False,
+    max_one_lot_target_mult: float | None = None,
+) -> tuple[int, float, str | None]:
+    """Board-aware A-share buy lot rounding with optional STAR 200+1 increments and oversize-lot skip rule.
+
+    - Main / ChiNext / BSE: 100-share lots (`floor`).
+    - STAR (`688*`/`689*`): min 200 shares; when `star_one_share_increment=True`, 1-share increments above 200
+      (else 100-share multiples matching legacy `_lot_round_buy`).
+    - When `max_one_lot_target_mult` is set (e.g. `1.5`):
+      * If `one_lot_val > max_one_lot_target_mult * target_budget`, skip (`reason='lot_oversize'`).
+      * If `net_val(avail) < one_lot_val <= max_one_lot_target_mult * target_budget` and `cash` covers
+        `one_lot_val + fee`, buy exactly 1 minimum lot (`200` for STAR, `100` otherwise).
+    """
+    if fill_px <= 0.0 or not np.isfinite(fill_px) or avail_budget <= 0.0:
+        return 0, 0.0, "small_lot"
+    is_star = symbol_str.startswith(("688", "689"))
+    min_lot = 200 if is_star else 100
+    one_lot_val = float(min_lot * fill_px)
+
+    if max_one_lot_target_mult is not None and target_budget > 0.0:
+        if one_lot_val > float(max_one_lot_target_mult) * float(target_budget) + 1e-9:
+            return 0, 0.0, "lot_oversize"
+
+    net_val = float(buy_val_fn(avail_budget, sigma, amount, costfree, fill_px, spread_mode))
+    if net_val >= one_lot_val - 1e-9:
+        if is_star and star_one_share_increment:
+            raw_qty = int(math.floor(net_val / fill_px + 1e-12))
+            if raw_qty < 200:
+                raw_qty = 200 if net_val >= one_lot_val - 1e-9 else 0
+        else:
+            raw_qty = int(math.floor(net_val / fill_px / 100.0 + 1e-12)) * 100
+            if is_star and raw_qty < 200:
+                raw_qty = 0
+        if raw_qty > 0:
+            return raw_qty, float(raw_qty * fill_px), None
+
+    # Allow 1 minimum lot when within (1.0x, max_one_lot_target_mult] of target_budget and affordable in cash
+    if max_one_lot_target_mult is not None and target_budget > 0.0:
+        if one_lot_val <= float(max_one_lot_target_mult) * float(target_budget) + 1e-9:
+            fee_1 = 0.0 if costfree else float(sum(fee_fn(one_lot_val, sigma, amount, False, date, fill_px, spread_mode).values()))
+            if one_lot_val + fee_1 <= float(cash) + 1e-7:
+                return int(min_lot), one_lot_val, None
+    return 0, 0.0, "small_lot"
 
 
 def is_bse_sym(symbol: str) -> bool:
@@ -358,13 +483,17 @@ class ExecV2Config:
     exclude_bottom_amt_decile: bool = False
     entry_only_exclusions: bool = False      # True: keep `ranks` intact (no rv is None force-sell)
     overlay_cooldown_days: int = 0           # Cooldown trading days after an overlay exit (5 for HISTX P1)
+    fee_mode: str = "canonical"              # "canonical" (decision_v3 2bp+5RMB min) | "user" (0.85bp no-min + transfer)
     use_vwap5_fill: bool = False             # True for mandatory VWAP5 (09:31-09:35) lens
+    star_one_share_increment: bool = False   # True: STAR 688/689 min 200 shares + 1-share increments above 200
+    max_one_lot_target_mult: float | None = None  # e.g. 1.5: skip if 1 min lot > 1.5x target ticket; allow 1 lot <= 1.5x
     record_trades: bool = False
     record_positions: bool = False           # True: record closed-position log (for P1 trade-level test)
     record_attribution: bool = False
 
 
 EXEC_V2_DEFAULT: ExecV2Config = ExecV2Config()
+EXEC_V2_USER_FEE: ExecV2Config = replace(EXEC_V2_DEFAULT, fee_mode="user")
 EXEC_V2_VWAP5: ExecV2Config = replace(EXEC_V2_DEFAULT, use_vwap5_fill=True)
 EXEC_V2_NEARLIMIT50: ExecV2Config = replace(EXEC_V2_DEFAULT, near_limit_fill_prob=0.50)
 EXEC_V1_LEGACY: ExecV2Config = ExecV2Config(
@@ -529,6 +658,7 @@ def run_exec_v2_ledger(
         blocked_sell=0,
         unaffordable_fee_orders=0,
         small_lot_buy_orders=0,
+        lot_oversize_skips=0,
         buffer_retentions=0,
         min_fee_orders=0,
         total_orders=0,
@@ -847,7 +977,8 @@ def run_exec_v2_ledger(
             value = float(pos["qty"]) * fill_px * factor
             mark_open_val = float(pos["qty"]) * op * factor
             sigma, amount = get_cost_inputs(symbol, pos)
-            cost = dict.fromkeys(COMPONENTS, 0.0) if policy.costfree else compute_fees(value, sigma, amount, True, date, fill_px, policy.spread_mode)
+            _fee_fn = compute_user_fees if cfg.fee_mode == "user" else compute_fees
+            cost = dict.fromkeys(COMPONENTS, 0.0) if policy.costfree else _fee_fn(value, sigma, amount, True, date, fill_px, policy.spread_mode)
             fee = sum(cost.values())
             if fee > value + sleeve["cash"]:
                 stats["unaffordable_fee_orders"] += 1
@@ -906,15 +1037,41 @@ def run_exec_v2_ledger(
             fill_px = exec_raw_px(symbol)
             sigma, amount = get_cost_inputs(symbol, None)
             avail = min(float(ticket_budget), float(sleeve["cash"]))
-            value = compute_buy_value(avail, sigma, amount, policy.costfree, fill_px, policy.spread_mode)
-            if policy.lots:
-                raw_qty, value = _lot_round_buy(value, fill_px, str(symbols[symbol]))
+            _buy_val_fn = compute_user_buy_value if cfg.fee_mode == "user" else compute_buy_value
+            _fee_fn = compute_user_fees if cfg.fee_mode == "user" else compute_fees
+            if policy.lots and (cfg.star_one_share_increment or cfg.max_one_lot_target_mult is not None):
+                raw_qty, value, skip_reason = lot_round_buy_exec_v2(
+                    avail,
+                    float(ticket_budget),
+                    fill_px,
+                    str(symbols[symbol]),
+                    sigma,
+                    amount,
+                    policy.costfree,
+                    policy.spread_mode,
+                    _buy_val_fn,
+                    _fee_fn,
+                    date,
+                    float(sleeve["cash"]),
+                    star_one_share_increment=cfg.star_one_share_increment,
+                    max_one_lot_target_mult=cfg.max_one_lot_target_mult,
+                )
                 if raw_qty == 0:
-                    stats["small_lot_buy_orders"] += 1
+                    if skip_reason == "lot_oversize":
+                        stats["lot_oversize_skips"] += 1
+                    else:
+                        stats["small_lot_buy_orders"] += 1
                     return False
+            else:
+                value = _buy_val_fn(avail, sigma, amount, policy.costfree, fill_px, policy.spread_mode)
+                if policy.lots:
+                    raw_qty, value = _lot_round_buy(value, fill_px, str(symbols[symbol]))
+                    if raw_qty == 0:
+                        stats["small_lot_buy_orders"] += 1
+                        return False
             if value <= 0.0:
                 return False
-            cost = dict.fromkeys(COMPONENTS, 0.0) if policy.costfree else compute_fees(value, sigma, amount, False, date, fill_px, policy.spread_mode)
+            cost = dict.fromkeys(COMPONENTS, 0.0) if policy.costfree else _fee_fn(value, sigma, amount, False, date, fill_px, policy.spread_mode)
             fee = sum(cost.values())
             if value + fee > sleeve["cash"] + 1e-7:
                 stats["unaffordable_fee_orders"] += 1
@@ -984,7 +1141,8 @@ def run_exec_v2_ledger(
             fill_px = exec_raw_px(symbol)
             value = float(pos["qty"]) * fill_px * float(a["factor"][i, symbol])
             sigma, amount = get_cost_inputs(symbol, pos)
-            fee = sum(compute_fees(value, sigma, amount, True, date, fill_px, policy.spread_mode).values()) if not policy.costfree else 0.0
+            _fee_fn = compute_user_fees if cfg.fee_mode == "user" else compute_fees
+            fee = sum(_fee_fn(value, sigma, amount, True, date, fill_px, policy.spread_mode).values()) if not policy.costfree else 0.0
             return value - fee
 
         pre_open_pos: dict[int, tuple[float, float]] = {}
@@ -1061,7 +1219,7 @@ def run_exec_v2_ledger(
                             stats["entry_excluded_skips"] += 1
                             continue
                         sg_s = int(prior_sg.get(sym, -1))
-                        execute_buy(sym, min(target_per_name, float(sleeve["cash"])), sg_s)
+                        execute_buy(sym, target_per_name, sg_s)
                 else:
                     held_counts = [0, 0, 0]
                     for sym, pos in sleeve["pos"].items():
@@ -1085,7 +1243,7 @@ def run_exec_v2_ledger(
                         g_idx = int(g_cand)
                         if held_counts[g_idx] >= cfg.tercile_caps[g_idx]:
                             continue
-                        ok_buy = execute_buy(sym, min(target_per_name, float(sleeve["cash"])), g_idx)
+                        ok_buy = execute_buy(sym, target_per_name, g_idx)
                         if ok_buy:
                             held_counts[g_idx] += 1
 

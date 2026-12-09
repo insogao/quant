@@ -6,12 +6,12 @@
 # after HARD_H hours or 30 min with no GPU process (after the 1st hour); jobs stopped by
 # their max-hours guard are re-run from ckpt on the same VM (up to 4 tries), so a closed laptop never burns CUs. Jobs resume from ckpt.
 set -euo pipefail
-acct="$1"; sess="$2"; jobs="${3:-j4 j5 j6 j1 j2 j3}"; HARD_H="${HARD_H:-23}"
+acct="$1"; sess="$2"; jobs="${3:-j4 j5 j6 j1 j2 j3}"; HARD_H="${HARD_H:-25}"   # effectively off; Colab itself ends VMs at 24h
 X="bash $(dirname "$0")/colabx.sh $acct"
 B=/content/drive/MyDrive/quant_colab/nnopt_seedvar_b1
 q=$(cat <<Q | base64 -w0
 mkdir -p /content/logs
-printf "%s\n" $jobs | xargs -P 4 -I{} sh -c 'sleep \$(( \$(echo {} | tr -dc 0-9) % 4 * 20 )); n=0; while [ ! -f $B/results/{}/DONE ] && [ \$n -lt 4 ]; do n=\$((n+1)); python -u $B/code/run_job.py --job {} --drive-batch-dir $B --local-dir /content/local --output-dir $B/results/{} --vram-fraction 0.22 --max-hours \${MAXH:-22} >> /content/logs/{}.log 2>&1; done; echo "{} exit=\$? \$(date +%H:%M)" >> /content/logs/queue.txt'
+printf "%s\n" $jobs | xargs -P 4 -I{} sh -c 'sleep \$(( \$(echo {} | tr -dc 0-9) % 4 * 20 )); n=0; while [ ! -f $B/results/{}/DONE ] && [ \$n -lt 4 ]; do n=\$((n+1)); python -u $B/code/run_job.py --job {} --drive-batch-dir $B --local-dir /content/local --output-dir $B/results/{} --vram-fraction 0.22 --max-hours 0 >> /content/logs/{}.log 2>&1; done; echo "{} exit=\$? \$(date +%H:%M)" >> /content/logs/queue.txt'
 echo ALL_EXITED >> /content/logs/queue.txt
 Q
 )

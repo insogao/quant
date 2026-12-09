@@ -1,0 +1,609 @@
+{
+  "meta": {
+    "generated_at": "2026-12-08T22:13:32",
+    "elapsed_sec": 129.8,
+    "rss_gib": 3.27,
+    "hard_date_cap": "2024-12-31",
+    "zero_labels_read": true
+  },
+  "g1_inputs": {
+    "publication_lag_table": [
+      {
+        "input": "Stock daily OHLCV + hfq adj_factor",
+        "source": "panel_2011_2021 + panel_trunc_2024-12-31",
+        "known_at": "T close (15:00)",
+        "enforced_lag": "0d (T)",
+        "notes": "Backward PIT hfq_factor only; zero qfq; log returns & rolling/CS ranks only."
+      },
+      {
+        "input": "Stock 5-min intraday bars (47 bars -> 4 session patches)",
+        "source": "data_quark/minute/2011..2020 + 2021..2024.parquet",
+        "known_at": "T 14:55 (before close)",
+        "enforced_lag": "0d (T, cut <= 14:55)",
+        "notes": "09:35..11:30 (24) + 13:05..14:55 (23) = 47 bars; excludes 09:30 & 15:00 auctions; denominators over 47 bars only; CB days 2016-01-04/07 masked."
+      },
+      {
+        "input": "Broad market breadth / dispersion / limits / suspension / EW & AW ret",
+        "source": "market_daily_2011_2024.parquet (scopes ALL & EX_BSE) + t-known context",
+        "known_at": "T close (15:00)",
+        "enforced_lag": "0d (T)",
+        "notes": "Computed strictly from t-known tradable/listed context (never label-filtered); EX_BSE scope used for ex-BSE re-runs."
+      },
+      {
+        "input": "PIT SW-L1 industry EW returns (variable active tokens)",
+        "source": "sw_industry_pit.parquet (start_date <= t) + daily returns",
+        "known_at": "T close (15:00)",
+        "enforced_lag": "0d (T, start_date <= t)",
+        "notes": "Inherits NOISE Step 0: 23 codes (<2014-02-21), 28 codes (2014-02-21..2021-07-29), 31 codes (>=2021-07-30). Active set present at t with learned industry-code embedding (no fixed 31, zero SW2021 backfill)."
+      },
+      {
+        "input": "ETF daily OHLCV & adj_factor",
+        "source": "research_reframe/data/etf/research/daily.parquet + load_instruments(as_of=t)",
+        "known_at": "T close (15:00)",
+        "enforced_lag": "0d (T, PIT listed <= t)",
+        "notes": "PIT listing/delisting filter per date t via load_instruments(as_of=t); backward PIT adj_factor only."
+      },
+      {
+        "input": "ETF shares / creation-redemption flow",
+        "source": "research_reframe/data/etf/research/shares.parquet",
+        "known_at": "T+1 pre-open (CSDC evening clearing)",
+        "enforced_lag": "1d (T-1 shares used at day T)",
+        "notes": "Mandatory T+1 publication lag: at day T close, only shares dated <= T-1 are visible (`d_shares = log(shares[t-1]/shares[t-2])`). Coverage begins 2012-01-04 (masked in 2011)."
+      },
+      {
+        "input": "Equity float shares / PIT market cap",
+        "source": "ABSENT in local equity stores (audited across all 6 stores)",
+        "known_at": "N/A (not used)",
+        "enforced_lag": "N/A — omitted; replaced by amount-weighted proxy",
+        "notes": "Zero PIT float-share table exists locally (and backfilled float shares would leak). Cap/turnover weighting uses strictly causal `size_proxy = amt20` and `aw_ret` from t-known daily turnover."
+      }
+    ],
+    "etf_instruments_total_le_2024": 1147,
+    "etf_by_year": {
+      "2011": {
+        "daily_rows": 6348,
+        "daily_codes": 37,
+        "shares_rows": 0,
+        "shares_codes": 0,
+        "shares_to_daily_code_pct": 0.0,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2012": {
+        "daily_rows": 9858,
+        "daily_codes": 46,
+        "shares_rows": 6199,
+        "shares_codes": 29,
+        "shares_to_daily_code_pct": 63.0,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2013": {
+        "daily_rows": 15053,
+        "daily_codes": 79,
+        "shares_rows": 9417,
+        "shares_codes": 47,
+        "shares_to_daily_code_pct": 59.5,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2014": {
+        "daily_rows": 20100,
+        "daily_codes": 88,
+        "shares_rows": 13250,
+        "shares_codes": 61,
+        "shares_to_daily_code_pct": 69.3,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2015": {
+        "daily_rows": 25719,
+        "daily_codes": 128,
+        "shares_rows": 16755,
+        "shares_codes": 74,
+        "shares_to_daily_code_pct": 57.8,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2016": {
+        "daily_rows": 30924,
+        "daily_codes": 142,
+        "shares_rows": 18751,
+        "shares_codes": 131,
+        "shares_to_daily_code_pct": 92.3,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2017": {
+        "daily_rows": 35193,
+        "daily_codes": 161,
+        "shares_rows": 32856,
+        "shares_codes": 143,
+        "shares_to_daily_code_pct": 88.8,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2018": {
+        "daily_rows": 39746,
+        "daily_codes": 189,
+        "shares_rows": 37138,
+        "shares_codes": 171,
+        "shares_to_daily_code_pct": 90.5,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2019": {
+        "daily_rows": 49915,
+        "daily_codes": 262,
+        "shares_rows": 47323,
+        "shares_codes": 246,
+        "shares_to_daily_code_pct": 93.9,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2020": {
+        "daily_rows": 77627,
+        "daily_codes": 373,
+        "shares_rows": 74452,
+        "shares_codes": 355,
+        "shares_to_daily_code_pct": 95.2,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2021": {
+        "daily_rows": 120186,
+        "daily_codes": 649,
+        "shares_rows": 116262,
+        "shares_codes": 626,
+        "shares_to_daily_code_pct": 96.5,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2022": {
+        "daily_rows": 168336,
+        "daily_codes": 772,
+        "shares_rows": 164667,
+        "shares_codes": 755,
+        "shares_to_daily_code_pct": 97.8,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2023": {
+        "daily_rows": 194612,
+        "daily_codes": 910,
+        "shares_rows": 190692,
+        "shares_codes": 892,
+        "shares_to_daily_code_pct": 98.0,
+        "adj_factor_valid_pct": 100.0
+      },
+      "2024": {
+        "daily_rows": 231151,
+        "daily_codes": 1053,
+        "shares_rows": 226874,
+        "shares_codes": 1030,
+        "shares_to_daily_code_pct": 97.8,
+        "adj_factor_valid_pct": 100.0
+      }
+    },
+    "float_share_checks": {
+      "panel_2011_2021": {
+        "exists": true,
+        "float_or_mcap_cols": [
+          "down_share",
+          "open_volume_share",
+          "close_volume_share"
+        ]
+      },
+      "panel_2020_2024": {
+        "exists": true,
+        "float_or_mcap_cols": []
+      },
+      "daily_ext_2011_2019": {
+        "exists": true,
+        "float_or_mcap_cols": [
+          "is_circuit_breaker"
+        ]
+      },
+      "market_daily_2011_2024": {
+        "exists": true,
+        "float_or_mcap_cols": [
+          "suspension_share",
+          "is_circuit_breaker"
+        ]
+      },
+      "stock_adjustment_factors": {
+        "exists": true,
+        "float_or_mcap_cols": []
+      },
+      "cb_quant_db_stock_daily": {
+        "exists": true,
+        "float_or_mcap_cols": [
+          "share_ratio"
+        ]
+      }
+    },
+    "market_daily_scopes": [
+      {
+        "scope": "market",
+        "rows": 3401,
+        "min_d": "2011-01-04",
+        "max_d": "2024-12-31",
+        "n_sw_l1": 1
+      },
+      {
+        "scope": "sw_l1",
+        "rows": 93938,
+        "min_d": "2011-01-04",
+        "max_d": "2024-12-31",
+        "n_sw_l1": 38
+      }
+    ],
+    "sw_l1_unique_codes_le_2024": 38,
+    "sw_l1_codes_sample": [
+      "110000",
+      "210000",
+      "220000",
+      "230000",
+      "240000",
+      "250000",
+      "260000",
+      "270000",
+      "280000",
+      "310000"
+    ]
+  },
+  "daily_panel": {
+    "b_share_rows_purged": 0,
+    "pre_2021_11_15_bse_rows_purged": 0,
+    "invalid_factor_rows": 0,
+    "sw_l1_eras": {
+      "SW2003_pre_2014-02-21": {
+        "n_days": 756,
+        "min_codes": 23,
+        "median_codes": 23.0,
+        "max_codes": 23
+      },
+      "SW2014_2014-02-21_to_2021-07-29": {
+        "n_days": 1815,
+        "min_codes": 28,
+        "median_codes": 28.0,
+        "max_codes": 28
+      },
+      "SW2021_post_2021-07-30": {
+        "n_days": 830,
+        "min_codes": 31,
+        "median_codes": 31.0,
+        "max_codes": 31
+      }
+    },
+    "by_year": {
+      "2011": {
+        "total_rows": 536004,
+        "context_t_rows": 511455,
+        "n_days": 244,
+        "mean_names_per_day": 2096.1,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 100.0,
+        "short_hist_lt250_pct": 100.0,
+        "short_hist_lt60_pct": 26.21
+      },
+      "2012": {
+        "total_rows": 586085,
+        "context_t_rows": 565675,
+        "n_days": 243,
+        "mean_names_per_day": 2327.9,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 100.0,
+        "short_hist_lt250_pct": 14.84,
+        "short_hist_lt60_pct": 1.96
+      },
+      "2013": {
+        "total_rows": 587192,
+        "context_t_rows": 564168,
+        "n_days": 238,
+        "mean_names_per_day": 2370.5,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 100.0,
+        "short_hist_lt250_pct": 3.41,
+        "short_hist_lt60_pct": 0.15
+      },
+      "2014": {
+        "total_rows": 619691,
+        "context_t_rows": 569948,
+        "n_days": 245,
+        "mean_names_per_day": 2326.3,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 99.93,
+        "short_hist_lt250_pct": 2.83,
+        "short_hist_lt60_pct": 1.1
+      },
+      "2015": {
+        "total_rows": 596967,
+        "context_t_rows": 569698,
+        "n_days": 244,
+        "mean_names_per_day": 2334.8,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 99.98,
+        "short_hist_lt250_pct": 8.35,
+        "short_hist_lt60_pct": 2.28
+      },
+      "2016": {
+        "total_rows": 697435,
+        "context_t_rows": 641546,
+        "n_days": 244,
+        "mean_names_per_day": 2629.3,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 99.97,
+        "short_hist_lt250_pct": 6.69,
+        "short_hist_lt60_pct": 1.81
+      },
+      "2017": {
+        "total_rows": 798588,
+        "context_t_rows": 743239,
+        "n_days": 244,
+        "mean_names_per_day": 3046.1,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 100.0,
+        "short_hist_lt250_pct": 12.9,
+        "short_hist_lt60_pct": 3.61
+      },
+      "2018": {
+        "total_rows": 856312,
+        "context_t_rows": 816988,
+        "n_days": 243,
+        "mean_names_per_day": 3362.1,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 99.99,
+        "short_hist_lt250_pct": 8.06,
+        "short_hist_lt60_pct": 0.97
+      },
+      "2019": {
+        "total_rows": 888308,
+        "context_t_rows": 884867,
+        "n_days": 244,
+        "mean_names_per_day": 3626.5,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 100.0,
+        "short_hist_lt250_pct": 3.67,
+        "short_hist_lt60_pct": 1.17
+      },
+      "2020": {
+        "total_rows": 948749,
+        "context_t_rows": 945962,
+        "n_days": 243,
+        "mean_names_per_day": 3892.8,
+        "bse_context_rows": 0,
+        "sw_l1_cov_pct": 99.98,
+        "short_hist_lt250_pct": 7.39,
+        "short_hist_lt60_pct": 2.35
+      },
+      "2021": {
+        "total_rows": 1063367,
+        "context_t_rows": 1061535,
+        "n_days": 243,
+        "mean_names_per_day": 4368.5,
+        "bse_context_rows": 2673,
+        "sw_l1_cov_pct": 99.98,
+        "short_hist_lt250_pct": 11.35,
+        "short_hist_lt60_pct": 2.95
+      },
+      "2022": {
+        "total_rows": 1174615,
+        "context_t_rows": 1171995,
+        "n_days": 242,
+        "mean_names_per_day": 4843.0,
+        "bse_context_rows": 25733,
+        "sw_l1_cov_pct": 99.88,
+        "short_hist_lt250_pct": 10.73,
+        "short_hist_lt60_pct": 2.34
+      },
+      "2023": {
+        "total_rows": 1260206,
+        "context_t_rows": 1258471,
+        "n_days": 242,
+        "mean_names_per_day": 5200.3,
+        "bse_context_rows": 49004,
+        "sw_l1_cov_pct": 99.97,
+        "short_hist_lt250_pct": 7.99,
+        "short_hist_lt60_pct": 1.62
+      },
+      "2024": {
+        "total_rows": 1295448,
+        "context_t_rows": 1293649,
+        "n_days": 242,
+        "mean_names_per_day": 5345.7,
+        "bse_context_rows": 60447,
+        "sw_l1_cov_pct": 99.99,
+        "short_hist_lt250_pct": 3.73,
+        "short_hist_lt60_pct": 0.48
+      }
+    }
+  },
+  "minute_47bar": {
+    "grid_spec": {
+      "total_5m_bars": 47,
+      "morning_bars": "09:35..11:30 (24 bars, 1-min 09:31..11:30; excludes 09:30 open auction)",
+      "afternoon_bars": "13:05..14:55 (23 bars, 1-min 13:01..14:55; excludes 15:00 close auction)",
+      "session_patches": [
+        {
+          "patch_idx": 0,
+          "name": "open",
+          "min_mod": 571,
+          "max_mod": 615,
+          "n_5m_bars": 9
+        },
+        {
+          "patch_idx": 1,
+          "name": "mid_morning",
+          "min_mod": 616,
+          "max_mod": 690,
+          "n_5m_bars": 15
+        },
+        {
+          "patch_idx": 2,
+          "name": "afternoon",
+          "min_mod": 781,
+          "max_mod": 855,
+          "n_5m_bars": 15
+        },
+        {
+          "patch_idx": 3,
+          "name": "close",
+          "min_mod": 856,
+          "max_mod": 895,
+          "n_5m_bars": 8
+        }
+      ],
+      "cross_day_adjustment": "Multiply raw minute OHLC by daily PIT backward hfq_factor(t); zero qfq.",
+      "denominators": "Session volume share & VWAP deviation divide strictly by 09:35..14:55 totals (zero 15:00 leak)."
+    },
+    "per_year": {
+      "2011": {
+        "stock_days": 536492,
+        "active_vol_stock_days": 511935,
+        "cov_vs_context_pct": 100.09,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 5.33,
+        "flatfill_bar5_pct": 5.31,
+        "min_date": "2011-01-04",
+        "max_date": "2011-12-30"
+      },
+      "2012": {
+        "stock_days": 586571,
+        "active_vol_stock_days": 566151,
+        "cov_vs_context_pct": 100.08,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 4.72,
+        "flatfill_bar5_pct": 4.7,
+        "min_date": "2012-01-04",
+        "max_date": "2012-12-31"
+      },
+      "2013": {
+        "stock_days": 587668,
+        "active_vol_stock_days": 564642,
+        "cov_vs_context_pct": 100.08,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 4.32,
+        "flatfill_bar5_pct": 4.31,
+        "min_date": "2013-01-04",
+        "max_date": "2013-12-31"
+      },
+      "2014": {
+        "stock_days": 620181,
+        "active_vol_stock_days": 570438,
+        "cov_vs_context_pct": 100.09,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 8.3,
+        "flatfill_bar5_pct": 8.3,
+        "min_date": "2014-01-02",
+        "max_date": "2014-12-31"
+      },
+      "2015": {
+        "stock_days": 597376,
+        "active_vol_stock_days": 570065,
+        "cov_vs_context_pct": 100.06,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 5.2,
+        "flatfill_bar5_pct": 5.2,
+        "min_date": "2015-01-05",
+        "max_date": "2015-12-31"
+      },
+      "2016": {
+        "stock_days": 697923,
+        "active_vol_stock_days": 641960,
+        "cov_vs_context_pct": 100.06,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 8.9,
+        "flatfill_bar5_pct": 8.9,
+        "min_date": "2016-01-04",
+        "max_date": "2016-12-30"
+      },
+      "2017": {
+        "stock_days": 799076,
+        "active_vol_stock_days": 743693,
+        "cov_vs_context_pct": 100.06,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 7.32,
+        "flatfill_bar5_pct": 7.32,
+        "min_date": "2017-01-03",
+        "max_date": "2017-12-29"
+      },
+      "2018": {
+        "stock_days": 856795,
+        "active_vol_stock_days": 817340,
+        "cov_vs_context_pct": 100.04,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 4.99,
+        "flatfill_bar5_pct": 4.99,
+        "min_date": "2018-01-02",
+        "max_date": "2018-12-28"
+      },
+      "2019": {
+        "stock_days": 888784,
+        "active_vol_stock_days": 885332,
+        "cov_vs_context_pct": 100.05,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 0.64,
+        "flatfill_bar5_pct": 0.64,
+        "min_date": "2019-01-02",
+        "max_date": "2019-12-31"
+      },
+      "2020": {
+        "stock_days": 952286,
+        "active_vol_stock_days": 949498,
+        "cov_vs_context_pct": 100.37,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 0.61,
+        "flatfill_bar5_pct": 0.6,
+        "min_date": "2020-01-02",
+        "max_date": "2020-12-31"
+      },
+      "2021": {
+        "stock_days": 1074333,
+        "active_vol_stock_days": 1072500,
+        "cov_vs_context_pct": 101.03,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 0.66,
+        "flatfill_bar5_pct": 0.64,
+        "min_date": "2021-01-04",
+        "max_date": "2021-12-31"
+      },
+      "2022": {
+        "stock_days": 1174643,
+        "active_vol_stock_days": 1171972,
+        "cov_vs_context_pct": 100.0,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 1.15,
+        "flatfill_bar5_pct": 1.1,
+        "min_date": "2022-01-04",
+        "max_date": "2022-12-30"
+      },
+      "2023": {
+        "stock_days": 1272834,
+        "active_vol_stock_days": 1271092,
+        "cov_vs_context_pct": 101.0,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 1.88,
+        "flatfill_bar5_pct": 1.81,
+        "min_date": "2023-01-03",
+        "max_date": "2023-12-29"
+      },
+      "2024": {
+        "stock_days": 1313408,
+        "active_vol_stock_days": 1311609,
+        "cov_vs_context_pct": 101.39,
+        "exact_47bar_pct": 100.0,
+        "zerovol_bar5_pct": 1.08,
+        "flatfill_bar5_pct": 1.03,
+        "min_date": "2024-01-02",
+        "max_date": "2024-12-31"
+      }
+    },
+    "circuit_breaker_days": {
+      "2016-01-04": {
+        "stock_days": 2723,
+        "mean_zerovol_bars5_of_47": 19.97,
+        "mean_flatfill_bars5_of_47": 19.92,
+        "afternoon_pos_vol_1m_rows": 54581,
+        "afternoon_total_1m_rows": 313145,
+        "policy": "MASK_FULL_DAY_G3 (replace with learned G3 mask token)"
+      },
+      "2016-01-07": {
+        "stock_days": 2730,
+        "mean_zerovol_bars5_of_47": 43.26,
+        "mean_flatfill_bars5_of_47": 43.13,
+        "afternoon_pos_vol_1m_rows": 0,
+        "afternoon_total_1m_rows": 313950,
+        "policy": "MASK_FULL_DAY_G3 (replace with learned G3 mask token)"
+      }
+    }
+  }
+}

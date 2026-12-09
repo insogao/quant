@@ -1,0 +1,13 @@
+{
+ "variant": "A1_vwap5",
+ "n_days": 2188,
+ "annual_turnover": 17.638,
+ "total_fee": 3635183.55,
+ "n_trades": 14267,
+ "n_stale": 84,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 4.281901055946946e-09,
+ "span": "discovery",
+ "sec": 3.34
+}

@@ -1,0 +1,11 @@
+{
+  "file": "research_reframe/nullmarket/adapt_worlds_v2.py",
+  "sha256": "68e8fd8f392c04d00d46348dc80a1fdbd40b540cded299ee4d7f929177a19ce1",
+  "v1_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+  "frozen_at": "2026-12-09T03:31:02",
+  "change": "W7 only: homoskedastic (constant sigma, beta=1, uniform 10% limit)",
+  "gate_v2_base_seed": 20281208,
+  "tuning_base_seed": 20261208,
+  "spent_gate_base_seed_v02": 20271208,
+  "note": "Declared for any v0.3 grading; not run. Diagnostics use tuning block only."
+}

@@ -1,0 +1,20 @@
+{
+ "variant": "S06_addon_dip",
+ "n_days": 726,
+ "annual_turnover": 15.789,
+ "total_fee": 102318.36,
+ "n_trades": 6279,
+ "n_stale": 2,
+ "n_topups": 1842,
+ "n_topup_losers": 902,
+ "max_identity": 3.476543497527018e-10,
+ "topup_loser_diag": {
+  "n_events": 902,
+  "mean_fwd5_pct": 1.191,
+  "mean_fwd20_pct": 2.329,
+  "win_rate_5d": 0.5105,
+  "win_rate_20d": 0.5515
+ },
+ "span": "replication",
+ "sec": 1.6
+}

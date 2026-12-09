@@ -1,0 +1,13 @@
+{
+ "variant": "S03_cap2",
+ "n_days": 726,
+ "annual_turnover": 7.842,
+ "total_fee": 56724.09,
+ "n_trades": 2287,
+ "n_stale": 2,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 3.440447926550405e-10,
+ "span": "replication",
+ "sec": 1.57
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "name": "abl_film",
+  "arch": {
+   "head": "film"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "cfff37661fcd65d9"
+ },
+ {
+  "name": "abl_gather_off",
+  "arch": {
+   "gather": "off"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "ff39ed53bd81bb66"
+ },
+ {
+  "name": "abl_fb_off",
+  "arch": {
+   "filterbank": "off"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W1",
+   "W2",
+   "W4"
+  ],
+  "stock_only": true,
+  "config_hash": "7630dc874c9d22f9"
+ },
+ {
+  "name": "abl_fb_hardrank",
+  "arch": {
+   "filterbank": "hardrank"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W1",
+   "W2",
+   "W4"
+  ],
+  "stock_only": true,
+  "config_hash": "0bf0173e9ef0842d"
+ },
+ {
+  "name": "abl_comp_v02",
+  "arch": {
+   "compressor": "v02"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "166cd1f86f589a7c"
+ },
+ {
+  "name": "abl_skip_off",
+  "arch": {
+   "ctx_skip": "off"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "d7ea229686e52b82"
+ },
+ {
+  "name": "v02_baseline",
+  "arch": {
+   "head": "film",
+   "gather": "off",
+   "filterbank": "off",
+   "compressor": "v02",
+   "ctx_skip": "off"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W1",
+   "W2",
+   "W4",
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "3fe3f61fd1d92733"
+ },
+ {
+  "name": "frozen_w9",
+  "arch": {},
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W9"
+  ],
+  "stock_only": false,
+  "config_hash": "fc1e436c21069e88"
+ }
+]

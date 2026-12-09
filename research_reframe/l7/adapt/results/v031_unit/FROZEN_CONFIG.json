@@ -1,0 +1,23 @@
+{
+  "from": "v031",
+  "name": "v031_A",
+  "arch": {
+    "loss": "mse"
+  },
+  "hp": {
+    "weight_decay": 0.0001
+  },
+  "config_hash": "7d439c65c6276c59",
+  "selection_order": [
+    [
+      "v031_A",
+      3,
+      0.7775
+    ],
+    [
+      "v031_B",
+      2,
+      0.271
+    ]
+  ]
+}

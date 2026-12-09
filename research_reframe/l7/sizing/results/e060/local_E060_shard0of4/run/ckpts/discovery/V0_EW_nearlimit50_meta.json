@@ -1,0 +1,13 @@
+{
+ "variant": "V0_EW_nearlimit50",
+ "n_days": 2188,
+ "annual_turnover": 11.96,
+ "total_fee": 1835977.52,
+ "n_trades": 11577,
+ "n_stale": 97,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 3.637978807091713e-09,
+ "span": "discovery",
+ "sec": 1.6
+}

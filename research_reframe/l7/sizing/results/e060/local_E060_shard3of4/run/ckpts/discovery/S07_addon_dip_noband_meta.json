@@ -1,0 +1,20 @@
+{
+ "variant": "S07_addon_dip_noband",
+ "n_days": 2188,
+ "annual_turnover": 30.496,
+ "total_fee": 6297201.33,
+ "n_trades": 31187,
+ "n_stale": 87,
+ "n_topups": 7792,
+ "n_topup_losers": 4325,
+ "max_identity": 7.83620635047555e-09,
+ "topup_loser_diag": {
+  "n_events": 4325,
+  "mean_fwd5_pct": 1.104,
+  "mean_fwd20_pct": 2.694,
+  "win_rate_5d": 0.5602,
+  "win_rate_20d": 0.552
+ },
+ "span": "discovery",
+ "sec": 3.91
+}

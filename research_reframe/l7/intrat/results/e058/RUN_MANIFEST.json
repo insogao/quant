@@ -1,0 +1,49 @@
+{
+ "job_id": "E058",
+ "idea": "I069",
+ "platform": "kaggle_v4_ckpts + local_pc_resume",
+ "rc": 0,
+ "pytest_rc": 0,
+ "pytest_local_n_passed": 10,
+ "pytest_offbox_n_passed": 9,
+ "pytest_local_only": [
+  "research_reframe/l7/intrat/test_intrat.py::test_bar_convention_one_stock_day_per_era_and_circuit_breakers"
+ ],
+ "prereg_sha256": "a18867848aa0dd21061a2e78589767917573bd2ad7a6401eb828400fc2effcc6",
+ "inputs_sha256": {
+  "research_reframe/l7/intrat/cache/intrat_2011_2021.parquet": "e821915bf47553f90065a5957c87a32d3b377be0693d116c222acbe3333ff118",
+  "research_reframe/l7/intrat/cache/intrat_2022_2024.parquet": "5e548652d578621ff3eb8a650ff5d8ba2ebc58f2890fc32eb90cfc6cb6d0ead0",
+  "research_reframe/l7/intrat/cache/cache_audit.json": "463b8c0213809cc43309b8dcf1aea718fe19e158a4c84c538b65933ef1bd382f",
+  "research_reframe/data/hist_oos/panel_2011_2021.parquet": "11c5611c428f4e0a702b87e2177718c47ef4524d124a1145182799583b236c9f",
+  "research_reframe/data/hist_oos/preds/L1_expanding_M_hist.parquet": "811c914bc894191ddfcf5a252fbc2d1eb619249cb2e560b7ad5b08c4f79c1f41",
+  "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.parquet": "41d82359a5bfd6490308cfba457363ba79531f03fb1de54d8c1903f46e8e78ce",
+  "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.meta.json": "42129805661d5dba38d4d447d0f82d8720ea1eac4792dac41cefb59bc7f43cde",
+  "research_reframe/l7/nnopt/results/preds/L1_expanding_M.parquet": "45c65df8d583ef5c43842fe11affec009f8304463b43f4b1a7817424f556557b"
+ },
+ "code_sha256": {
+  "research_reframe/l7/intrat/rules.py": "78ac0cd647e5e88f2111b9041fa125dd8c2fd2cf667cb1ddea54a2070e4c0fbe",
+  "research_reframe/l7/intrat/study_intrat.py": "8ce0afd9ee7a72f32cfc36ee34f4f0a8352f0a3f71ab19eb8ac5ee9eb3a2d556",
+  "research_reframe/l7/intrat/test_intrat.py": "b0ff7727dd0f7c3274f7633e78a35742fb6a8449bee1f05e046b3e276f317ef1"
+ },
+ "bug_fix_note": "post-prereg bug fix (TypeError), no outputs computed before the fix",
+ "v4_reused_ckpts_sha256": {
+  "discovery_base100_exits.parquet": "8076815e06cac616de54df0875584ad1e5a4806da7d0c4a5742350669e016ef1",
+  "discovery_base100_held.parquet": "286b8cc1ba4961295cf6668b0cc4cc3fa8eab972cbe338a965caf222f4b17759",
+  "discovery_base100_nav.parquet": "d4f96a27bbee4d2c5ac88b119206552e7f9812a3c31222fe26a56941ada8b599",
+  "discovery_base80_exits.parquet": "29267ba43d7929ff12adb2b35291e49a18662ba693c29f042b358c4b7b7a0e02",
+  "discovery_base80_held.parquet": "2b7872f92c47a36fe395266b546c16a173e647d6e5d4c1bfd32c602ccf43ddcb",
+  "discovery_base80_nav.parquet": "39171555c43eedc268dc40bae30d22162c91679c67762a7060383425b8effa62",
+  "model_m_0945_discovery.meta.json": "435f6c865d1a1b084c22a3502c789d68515c9acebf983dd44a4294c242405406",
+  "model_m_0945_discovery.parquet": "d3eb2701996693198453ec3e9ecc8ece6c8087bdb35c25cc0c8ae5642c289115",
+  "model_m_1000_discovery.meta.json": "c9326a1b5d52b4157a46429b14398839532089e2e05b1bbd0a6568418666fd4d",
+  "model_m_1000_discovery.parquet": "db7dc0908e28eec1211f8334ecc4cf4ffb633afebdce8854994406e444ae4d8d",
+  "model_m_1030_discovery.meta.json": "aa55bc23b37375936f4f4bd29cc76d3901474817f71ae23297567d8f7f03c8d0",
+  "model_m_1030_discovery.parquet": "c21f2bd9f0ff5affdc8b0ccf8d9109648e4d2934c06f6a7c104a790bcc612253",
+  "placebo_blocks/placebo_M_primary.json": "57866c5b837bc80eece9e803f1ac2a379ce71848bb82d6cde97efc578f94c335",
+  "placebo_blocks/placebo_M_ret30_diag.json": "22098c6b7db9acf135013ee8488933f61575bfdcfba70091d16fb317fb4fadbd",
+  "placebo_blocks/placebo_R_fade.json": "cfdd94b3f338332b63407ddab63562932ab7390fc489b90dea99f6bb319f1866"
+ },
+ "wall_s_kaggle_v4_ckpts": 14180,
+ "wall_s_local_resume": 707.4,
+ "finished_utc": "2026-12-08T11:11:08Z"
+}

@@ -1,0 +1,13 @@
+{
+ "variant": "InvVar_canonical",
+ "n_days": 726,
+ "annual_turnover": 4.398,
+ "total_fee": 35083.2,
+ "n_trades": 1729,
+ "n_stale": 2,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 4.0592951222606644e-10,
+ "span": "replication",
+ "sec": 1.1
+}

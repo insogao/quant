@@ -1,0 +1,13 @@
+{
+ "variant": "A1_exbse",
+ "n_days": 726,
+ "annual_turnover": 7.019,
+ "total_fee": 48017.12,
+ "n_trades": 2142,
+ "n_stale": 2,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 2.921751729445532e-10,
+ "span": "replication",
+ "sec": 1.64
+}

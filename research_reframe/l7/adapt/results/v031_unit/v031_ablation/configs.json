@@ -1,0 +1,154 @@
+[
+ {
+  "name": "abl_film",
+  "arch": {
+   "loss": "mse",
+   "head": "film"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "09258468a93d4f5a"
+ },
+ {
+  "name": "abl_gather_off",
+  "arch": {
+   "loss": "mse",
+   "gather": "off"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "5f7489e38a263f65"
+ },
+ {
+  "name": "abl_fb_off",
+  "arch": {
+   "loss": "mse",
+   "filterbank": "off"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W1",
+   "W2",
+   "W4"
+  ],
+  "stock_only": true,
+  "config_hash": "b41144ac9bebeaa2"
+ },
+ {
+  "name": "abl_fb_hardrank",
+  "arch": {
+   "loss": "mse",
+   "filterbank": "hardrank"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W1",
+   "W2",
+   "W4"
+  ],
+  "stock_only": true,
+  "config_hash": "fd9a947691b23193"
+ },
+ {
+  "name": "abl_comp_v02",
+  "arch": {
+   "loss": "mse",
+   "compressor": "v02"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "e2a6fed8f61ea911"
+ },
+ {
+  "name": "abl_skip_off",
+  "arch": {
+   "loss": "mse",
+   "ctx_skip": "off"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "8c4998910c515f56"
+ },
+ {
+  "name": "v02_baseline",
+  "arch": {
+   "loss": "mse",
+   "head": "film",
+   "gather": "off",
+   "filterbank": "off",
+   "compressor": "v02",
+   "ctx_skip": "off"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W1",
+   "W2",
+   "W4",
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "d10d8257392f4353"
+ },
+ {
+  "name": "abl_listnet_stock",
+  "arch": {
+   "loss": "listnet"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W1",
+   "W2",
+   "W4"
+  ],
+  "stock_only": true,
+  "config_hash": "ab4a2628a5f18b79"
+ },
+ {
+  "name": "abl_listnet",
+  "arch": {
+   "loss": "listnet"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "worlds": [
+   "W3",
+   "W8"
+  ],
+  "stock_only": false,
+  "config_hash": "fc1e436c21069e88"
+ }
+]

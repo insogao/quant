@@ -1,0 +1,30 @@
+{
+  "mode": "profile_base_only_NO_RETURNS_VIEWED",
+  "span": "2013-2021",
+  "pred_min_date": "2013-01-04",
+  "pred_max_date": "2021-12-31",
+  "resolved_score_start": "2013-04-01",
+  "panel_dates_loaded": 2269,
+  "panel_symbols": 4749,
+  "ledger_days": 2188,
+  "load_sec": 21.91,
+  "ledger_sec": 2.35,
+  "total_sec": 24.26,
+  "rss_start_gib": 0.168,
+  "rss_after_load_gib": 2.577,
+  "rss_peak_gib": 2.759,
+  "max_nav_identity_err": 3.774403012357652e-09,
+  "stale_positions_count": 96,
+  "trades_count": 11722,
+  "sub2_stock_days_by_year": {
+    "2013": 1991,
+    "2014": 2445,
+    "2015": 27,
+    "2016": 144,
+    "2017": 757,
+    "2018": 5241,
+    "2019": 11054,
+    "2020": 18453,
+    "2021": 13870
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "variant": "V0_EW_canonical",
+ "n_days": 2188,
+ "annual_turnover": 12.043,
+ "total_fee": 2382919.3,
+ "n_trades": 11664,
+ "n_stale": 98,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 2.6411726139485836e-09,
+ "span": "discovery",
+ "sec": 1.58
+}

@@ -82,3 +82,14 @@ tools/mirror/stage/
 tools/kaggle/*/
 # >1MB result dumps
 research_reframe/l7/rearview/results/stageB_meta.json
+
+# Slim review: per-fit / per-fold result shards, run status files, machine snapshots
+**/results/**/W*_p*_s*.json
+**/results/**/fold_*.json
+**/results/**/fold_*_meta.json
+**/results/**/*.out
+**/results/**/*.status
+**/results/**/DONE
+**/results/**/telemetry.json
+tools/memsnap/snaps/
+tools/mirror/stage_*/

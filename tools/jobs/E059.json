@@ -1,0 +1,75 @@
+{
+ "job_id": "E059",
+ "idea": "I071",
+ "name": "NOISE decomposition features (Block D, 18 features) on 2013-2021 discovery + 2022-2024 replication",
+ "prereg_path": "research_reframe/l7/noise/PREREG_NOISE.md",
+ "prereg_sha256": "746adc7902b8d2dcf7bf919620b5a73114481b99700ea8a847cc708321d42470",
+ "inputs": {
+  "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": "d5082801b63459aab647655505e91974eb2e30d8d3acf91acdc815aa19f53241",
+  "research_reframe/data/hist_oos/cache/x_raw_2011_2021.npy": "1e15912755293013c9f03c8d61421d68fd8b61a5ee597b617766b71f0b333c53",
+  "research_reframe/data/hist_oos/preds/L1_expanding_M_hist.parquet": "811c914bc894191ddfcf5a252fbc2d1eb619249cb2e560b7ad5b08c4f79c1f41",
+  "research_reframe/l7/nnopt/cache/meta_2020_2024.parquet": "f43a9243809de09f9467d27a1faa32fc1223db0e68cecd08d8076aa1a2e0f1ed",
+  "research_reframe/l7/nnopt/cache/x_raw_2020_2024.npy": "796735ffb157a6557b08b2798df471eda1ca610eef463cfea0c39efac3973937",
+  "research_reframe/l7/noise/cache/x_block_d_2011_2024.npy": "c3396ffb82868b863ce35d83864b962a72b30e475c62deefbe9a3b72a33b1ec6",
+  "research_reframe/l7/noise/cache/mkt_state_2011_2024.parquet": "1af2b93f23b9fbf58d608971ca792eb921430adf09f31dbbca7e5fbc0270a679"
+ },
+ "inputs_note": "meta_2011_2021 + x_raw_2011_2021 are already in quant-hist-x (insoga/hist-oos-k3-data) and L1_expanding_M_hist is in quant-preds (insoga/quant-preds). Before Kaggle push, upload the 4 remaining files (~3.08 GB total: x_block_d_2011_2024.npy, mkt_state_2011_2024.parquet, meta_2020_2024.parquet, x_raw_2020_2024.npy) via tools/kaggle/make_dataset.py. Local --collect also reads panel_2011_2021 + panel_trunc_2024-12-31 for secondary Module B translation.",
+ "code_paths": [
+  "research_reframe/common/",
+  "research_reframe/decision_v2.py",
+  "research_reframe/decision_v3.py",
+  "research_reframe/dataset.py",
+  "research_reframe/l7/noise/",
+  "research_reframe/l7/histx/",
+  "research_reframe/p0/"
+ ],
+ "gate_tests": {
+  "paths": [
+   "research_reframe/l7/noise/test_noise.py"
+  ],
+  "expect_passed": 8,
+  "local_only": [],
+  "local_note": "8/8 passed locally 2026-12-08 (including Base Fold 0 bit-parity vs L1_expanding_M_hist.parquet and user fee arithmetic); common/test_exec_v2.py also 8/8 passed locally."
+ },
+ "command": "python -u -m research_reframe.l7.noise.study_noise --output-dir {OUT_DIR} --n-jobs 4",
+ "shards": [
+  "--arms base",
+  "--arms test",
+  "--arms seed_null",
+  "--arms shuffle",
+  "--arms context"
+ ],
+ "env": {
+  "NOISE_THREADS": 4,
+  "POLARS_MAX_THREADS": 4,
+  "OMP_NUM_THREADS": 4,
+  "OPENBLAS_NUM_THREADS": 1,
+  "MKL_NUM_THREADS": 1,
+  "NUMEXPR_MAX_THREADS": 4,
+  "P0_RSS_LIMIT_GIB": 24
+ },
+ "outputs": {
+  "keep": [
+   "*"
+  ],
+  "drop": [],
+  "local_dir": "research_reframe/l7/noise/results/e059"
+ },
+ "resources": {
+  "ram_gib_peak": 8.5,
+  "ram_gib_per_worker": 8.5,
+  "ram_gib_local_peak": 8.5,
+  "ram_note": "Single-process LightGBM (n_jobs=4); x_raw (89) and x_block_d (18) are numpy memmapped so peak private RSS stays <= 8.5 GiB even on the largest replication folds (48 folds max). Max 1 concurrent local shard under 12 GiB cap.",
+  "runtime_min_expected": 35,
+  "platform": "kaggle_cpu",
+  "workers": 1
+ },
+ "kaggle_kernel": "quant-e059",
+ "code_sha256": {
+  "research_reframe/l7/noise/build_block_d.py": "17b00463b6ba458b14236de3190a328222bd0c95ccc098581fdb5242817275e9",
+  "research_reframe/l7/noise/study_noise.py": "284093f9b0d21d25f44c1ff68cff9683e337af702284ccf66c48627e12bb7484",
+  "research_reframe/l7/noise/test_noise.py": "16a1078509bdc5f5a09b450563160447868b4d033cbf557c83b775051362a781"
+ },
+ "collect": "python -u -m research_reframe.l7.noise.study_noise --output-dir {LOCAL_DIR} --boot-draws 5000 --aggregate-only",
+ "sharding_note": "5 core arm shards (base, test, seed_null, shuffle, context); base/test/seed_null run 36 discovery + 12 replication folds (48), shuffle/context run 36 discovery folds. Optional secondary sub-block ablations can be launched as an extra shard with --arms ablations before --aggregate-only."
+}

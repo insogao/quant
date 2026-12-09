@@ -8,6 +8,7 @@ import pandas as pd
 import polars as pl
 import pytest
 
+from research_reframe.common.config import PANEL_PATH
 from research_reframe.common.data import is_bse_expr, load_truncated_panel, trim_panel_to_work_window
 from research_reframe.common.exec_v2 import (
     BSE_LAUNCH_DATE,
@@ -103,6 +104,13 @@ def test_single_bar_buy_sell_block_helpers_and_stale_cashflow() -> None:
     assert is_near_limit_exec_v2("600000.XSHG", "2023-06-01", 10.50, 10.00, up=True) is False
 
 
+_SKIP_NO_SOURCE_PANEL = pytest.mark.skipif(
+    not PANEL_PATH.exists(),
+    reason="source panel (contains ≥2025 data) is local-only by data policy",
+)
+
+
+@_SKIP_NO_SOURCE_PANEL
 def test_truncated_panel_drops_pre_launch_neeq_bse_rows() -> None:
     df = load_truncated_panel(use_cache=True, columns=["symbol", "date", "is_bse"])
     assert df["date"].max() <= dt.date(2024, 12, 31)
@@ -110,6 +118,7 @@ def test_truncated_panel_drops_pre_launch_neeq_bse_rows() -> None:
     assert n_pre_bse == 0, f"Found {n_pre_bse} pre-2021-11-15 BSE rows in load_truncated_panel!"
 
 
+@_SKIP_NO_SOURCE_PANEL
 def test_exec_v2_ledger_legacy_parity_and_v2_presets() -> None:
     s0, s1 = dt.date(2022, 1, 4), dt.date(2022, 3, 31)
     cols = [

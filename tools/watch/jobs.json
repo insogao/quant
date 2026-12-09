@@ -1,0 +1,17 @@
+[
+ {
+  "name": "E062_stage0_M",
+  "enabled": false,
+  "acct": "a",
+  "session": "e062-m",
+  "drive": "gdA:quant_colab/e062_stage0_M",
+  "archive": "research_reframe/l7/adapt/results/stage0_M_colab",
+  "log_prefix": "vm_logs/",
+  "ckpt_suffix": ".npz",
+  "ckpt_target": 180,
+  "stale_min": 20,
+  "relaunch_cooldown_min": 45,
+  "max_relaunch": 4,
+  "resume_cmd": ["tools/colab/e062_resume_launch.sh", "a", "e062-m"]
+ }
+]

@@ -5,7 +5,7 @@
 # rclone-synced every 10 min to gdA:quant_colab/hist_oos_k3/results/h1_<sub>_l4 (resume: ckpt is pulled back first).
 # Watchdog in the kernel releases the VM when the job exits or after max_hours+1. Date cap 2021-12-31 is asserted by run_job.
 set -euo pipefail
-acct="$1"; sess="$2"; sub="$3"; MH="${4:-20}"
+acct="$1"; sess="$2"; sub="$3"; MH="${4:-0}"   # 0 = no wall-time guard (Colab: atomic ckpt + 10-min Drive sync make a kill harmless)
 X="bash $(dirname "$0")/colabx.sh $acct"
 bash "$(dirname "$0")/drive_attach.sh" "$acct" "$sess" - >/dev/null 2>&1
 H=/content/hist; D=gdA:quant_colab/hist_oos_k3; M=gdA:quant_colab/_mirror/tree/research_reframe/data/hist_oos/cache
@@ -39,8 +39,11 @@ def _watch(t0=time.time()):
     while True:
         time.sleep(120)
         idle = 0 if _busy() else idle + 120
-        if (os.path.exists('/content/logs/h1.status') or time.time() - t0 > ($MH + 1) * 3600
-                or (time.time() - t0 > 3600 and idle >= 1800)):   # >30 min with no GPU job after the 1st hour
+        stale = time.time() - os.path.getmtime('/content/logs/h1.log') if os.path.exists('/content/logs/h1.log') else 0
+        if (os.path.exists('/content/logs/h1.status')
+                or (time.time() - t0 > 3600 and idle >= 1800)   # >30 min with no GPU job after the 1st hour
+                or stale > 5400):                                # no log line for 90 min = hung; ckpt is already on Drive
+            subprocess.run('rclone copy /content/logs $OUT/vm_logs', shell=True, timeout=600)
             time.sleep(60); runtime.unassign(); return
 threading.Thread(target=_watch, daemon=True).start(); print("watchdog armed")
 EOF

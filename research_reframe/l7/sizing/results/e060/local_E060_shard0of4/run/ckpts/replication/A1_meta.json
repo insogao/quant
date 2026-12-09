@@ -1,0 +1,13 @@
+{
+ "variant": "A1",
+ "n_days": 726,
+ "annual_turnover": 7.815,
+ "total_fee": 56216.06,
+ "n_trades": 2278,
+ "n_stale": 2,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 3.402647053007968e-10,
+ "span": "replication",
+ "sec": 1.45
+}

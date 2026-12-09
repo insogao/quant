@@ -133,3 +133,106 @@ def test_blinded_mde80_invariant_to_mean_shift() -> None:
     m2 = estimate_blinded_mde80(shifted)
     assert m1["mde80_pp_yr"] == m2["mde80_pp_yr"]
     assert m1["mde80_ir"] == m2["mde80_ir"]
+
+
+def test_placebo_block_sharding_bit_identical_and_aggregate_only(tmp_path: Path) -> None:
+    """Verify HISTX `--placebo-block i/N` + `--aggregate-only` is bit-identical to an unsharded run."""
+    import json
+    from research_reframe.l7.histx.study_histx import (
+        PLACEBO_FAMILIES,
+        SEED_HISTX,
+        _run_placebo_family_checkpointed,
+        aggregate_histx_from_checkpoints,
+        merge_placebo_family_ckpts,
+        parse_placebo_block,
+        placebo_block_draw_indices,
+    )
+
+    def _synth_worker(args: tuple[str, list[int]]) -> list[tuple[int, float, float, np.ndarray]]:
+        _name, seeds = args
+        out = []
+        for sd in seeds:
+            r = np.random.default_rng(sd)
+            diff = r.normal(0.0, 0.001, size=120).astype(np.float32)
+            d_pp = float(np.mean(diff) * 242.0 * 100.0)
+            mdd = float(-abs(r.normal(0.15, 0.02)))
+            out.append((sd, d_pp, mdd, diff))
+        return out
+
+    n_draws = 12
+    seed_base = SEED_HISTX + 10000
+
+    # 1. Unsharded run (0..11)
+    unsh_dir = tmp_path / "unsharded"
+    res_unsh = _run_placebo_family_checkpointed(
+        unsh_dir / "placebo_ckpts" / "placebo_P1a.json",
+        n_draws, seed_base, _synth_worker, ("P1a",), workers=1,
+    )
+
+    # 2. Sharded run across 3 blocks (0/3, 1/3, 2/3) under Kaggle-style subdirs
+    sh_dir = tmp_path / "sharded"
+    for spec in ("0/3", "1/3", "2/3"):
+        bi, nb = parse_placebo_block(spec)
+        idxs = placebo_block_draw_indices(n_draws, bi, nb)
+        ckpt_p = sh_dir / "_kaggle" / f"quant-e056-s{bi}" / "out" / "placebo_ckpts" / f"placebo_P1a_b{bi}of{nb}.json"
+        _run_placebo_family_checkpointed(
+            ckpt_p, n_draws, seed_base, _synth_worker, ("P1a",), workers=1,
+            draw_indices=idxs, block_meta=(bi, nb),
+        )
+
+    res_merged = merge_placebo_family_ckpts(sh_dir, "P1a", n_draws, seed_base)
+    assert np.array_equal(res_unsh["delta_logg_draws"], res_merged["delta_logg_draws"])
+    assert len(res_unsh["sample_diffs"]) == len(res_merged["sample_diffs"]) == n_draws
+    for v1, v2 in zip(res_unsh["sample_diffs"], res_merged["sample_diffs"]):
+        assert np.array_equal(v1, v2)
+    assert estimate_blinded_mde80(res_unsh["sample_diffs"]) == estimate_blinded_mde80(res_merged["sample_diffs"])
+
+    # 3. Full `--aggregate-only` over all 6 families + synthetic stage1/3a/3b checkpoints
+    for nm, _kind, s_off in PLACEBO_FAMILIES:
+        if nm == "P1a":
+            continue
+        for spec in ("0/3", "1/3", "2/3"):
+            bi, nb = parse_placebo_block(spec)
+            idxs = placebo_block_draw_indices(n_draws, bi, nb)
+            ckpt_p = sh_dir / "_kaggle" / f"quant-e056-s{bi}" / "out" / "placebo_ckpts" / f"placebo_{nm}_b{bi}of{nb}.json"
+            _run_placebo_family_checkpointed(
+                ckpt_p, n_draws, SEED_HISTX + s_off, _synth_worker, (nm,), workers=1,
+                draw_indices=idxs, block_meta=(bi, nb),
+            )
+
+    prim_stub = {
+        "summary": {"annual_turnover": 5.0, "total_fee": 1000.0, "mdd_pct": -15.0},
+        "delta_mdd_pp": -0.5,
+        "daily_full": {"delta_logg_pp": 1.2, "hac_t": 2.1, "p_joint": 0.02},
+        "daily_ex2015": {"delta_logg_pp": 1.1, "hac_t": 1.8, "p_joint": 0.04},
+        "size_vol_alpha": {"alpha_pp_yr": 1.0, "alpha_hac_t": 1.7, "beta_microcap_minus_univ": 0.0, "beta_vol_low_minus_high": 0.0},
+        "lens_vwap5_delta_pp": 0.8,
+        "lens_nl50_delta_pp": 0.7,
+        "trade_level_coprimary": {"p_1sided": 0.03},
+    }
+    rep_stub = {
+        "full": {"delta_logg_pp": 0.5, "hac_t": 0.8},
+        "ex_bse": {"delta_logg_pp": 0.5, "hac_t": 0.8},
+        "ex_2024_09_11": {"delta_logg_pp": 0.4, "hac_t": 0.7},
+        "vwap5_delta_pp": 0.3,
+        "nl50_delta_pp": 0.2,
+        "pass_rule5_no_reversal": True,
+    }
+    p_shard = sh_dir / "_kaggle" / "quant-e056-s9" / "out"
+    p_shard.mkdir(parents=True, exist_ok=True)
+    (p_shard / "stage1_discovery_primaries.json").write_text(
+        json.dumps({"score_start": "2013-04-01", "base": {"mdd_pct": -15.5}, "benchmarks": {}, "primaries": {p: prim_stub for p in ("P1a", "P1b", "P2", "P3")}}),
+        encoding="utf-8",
+    )
+    (p_shard / "stage3a_secondary.json").write_text(json.dumps({"secondary_surface_rw": []}), encoding="utf-8")
+    (p_shard / "stage3b_replication.json").write_text(
+        json.dumps({"replication_2022_2024": {p: rep_stub for p in ("P1a", "P1b", "P2", "P3")}}),
+        encoding="utf-8",
+    )
+    fake_paths = {"prereg_histx": tmp_path / "nonexistent_prereg.md"}
+    summ = aggregate_histx_from_checkpoints(fake_paths, sh_dir, n_placebo=n_draws, b_boot=100)
+    assert (sh_dir / "stage3_histx_summary.json").exists()
+    assert (sh_dir / "REPORT_HISTX.md").exists()
+    assert summ["placebos"]["P1a"]["n_draws"] == n_draws
+    assert summ["mde80"]["P1a"] == estimate_blinded_mde80(res_unsh["sample_diffs"], alpha_holm_first=0.05 / 4.0, lag=10)
+

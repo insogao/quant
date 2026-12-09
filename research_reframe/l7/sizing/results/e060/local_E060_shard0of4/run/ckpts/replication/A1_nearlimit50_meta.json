@@ -1,0 +1,13 @@
+{
+ "variant": "A1_nearlimit50",
+ "n_days": 726,
+ "annual_turnover": 7.777,
+ "total_fee": 55886.54,
+ "n_trades": 2278,
+ "n_stale": 2,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 3.460627340245992e-10,
+ "span": "replication",
+ "sec": 1.35
+}

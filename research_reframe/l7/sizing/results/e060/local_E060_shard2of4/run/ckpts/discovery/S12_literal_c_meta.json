@@ -1,0 +1,13 @@
+{
+ "variant": "S12_literal_c",
+ "n_days": 2188,
+ "annual_turnover": 14.562,
+ "total_fee": 3228865.06,
+ "n_trades": 12321,
+ "n_stale": 90,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 4.200046532787383e-09,
+ "span": "discovery",
+ "sec": 3.41
+}

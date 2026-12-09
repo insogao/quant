@@ -1,0 +1,239 @@
+{
+ "c1_wd1e-4": {
+  "name": "c1_wd1e-4",
+  "U1": {
+   "W1": {
+    "n": 5,
+    "ratio": 0.4278,
+    "lgbm89": 0.7153,
+    "rocket_ridge": 0.8091
+   },
+   "W2": {
+    "n": 5,
+    "ratio": 0.5341,
+    "lgbm89": 0.8583,
+    "rocket_ridge": 0.8531
+   },
+   "W4": {
+    "n": 5,
+    "ratio": 0.5352,
+    "lgbm89": 0.7934,
+    "rocket_ridge": 0.7999
+   },
+   "pass": false
+  },
+  "U2": {
+   "lean_corr0": 0.0303,
+   "lean_acc_6_10": 0.5333,
+   "postsw20": 0.2512,
+   "bayes_sum": 1.4609,
+   "ratio": 0.0656,
+   "lgbm_plus_ratio": 0.4472,
+   "lgbm_plus": {
+    "lean_corr0": 0.6386,
+    "lean_acc_6_10": 0.8,
+    "postsw20": 1.3093,
+    "bayes_sum": 1.4609
+   },
+   "n": 5,
+   "pass": false,
+   "postsw20_ge_bayes_over_1p5": false
+  },
+  "U2oracle_truth": {
+   "ratio": 0.4542,
+   "n": 5
+  },
+  "U2oracle_bayes": {
+   "ratio": 0.2714,
+   "n": 5
+  },
+  "U3": {
+   "U3A": {
+    "n": 5,
+    "ratio": 0.1541,
+    "lgbm89": 0.2731,
+    "leader_r2_c_t": NaN,
+    "leader_r2_c_tilde": -0.227,
+    "slots": {
+     "static_partition_r2": NaN,
+     "assignment_turnover_l1": NaN,
+     "active_slot_perplexity": NaN,
+     "slot_entropy_stocks": NaN,
+     "tau": NaN
+    }
+   },
+   "U3B": {
+    "n": 5,
+    "ratio": 0.0458,
+    "lgbm89": 0.2731,
+    "leader_r2_c_t": 0.0245,
+    "leader_r2_c_tilde": 0.0245,
+    "slots": {
+     "static_partition_r2": 0.5516,
+     "assignment_turnover_l1": 0.0617,
+     "active_slot_perplexity": 7.6141,
+     "slot_entropy_stocks": 0.9934,
+     "tau": 0.4286
+    }
+   },
+   "U3C": {
+    "n": 5,
+    "ratio": 0.1641,
+    "lgbm89": 0.2731,
+    "leader_r2_c_t": -0.094,
+    "leader_r2_c_tilde": -0.2817,
+    "slots": {
+     "static_partition_r2": 0.5475,
+     "assignment_turnover_l1": 0.0507,
+     "active_slot_perplexity": 7.5266,
+     "slot_entropy_stocks": 0.9977,
+     "tau": 0.4293
+    }
+   },
+   "pass_C": false,
+   "pass_B": false,
+   "pass_A": false,
+   "pass": false,
+   "predeclared_drop_compressor": false
+  },
+  "U4": {
+   "W0": {
+    "n": 5,
+    "n_pass": 4,
+    "median_ic": 0.0104,
+    "pass": true
+   },
+   "W7v2": {
+    "n": 5,
+    "n_pass": 5,
+    "median_ic": 0.0038,
+    "pass": true
+   },
+   "pass": true
+  },
+  "n_checks_passed": 1,
+  "median_ratio_U1_U3": 0.4278
+ },
+ "c1_wd1e-3": {
+  "name": "c1_wd1e-3",
+  "U1": {
+   "W1": {
+    "n": 5,
+    "ratio": 0.4259,
+    "lgbm89": 0.7153,
+    "rocket_ridge": 0.8113
+   },
+   "W2": {
+    "n": 5,
+    "ratio": 0.5341,
+    "lgbm89": 0.8583,
+    "rocket_ridge": 0.8498
+   },
+   "W4": {
+    "n": 5,
+    "ratio": 0.5352,
+    "lgbm89": 0.7934,
+    "rocket_ridge": 0.8008
+   },
+   "pass": false
+  },
+  "U2": {
+   "lean_corr0": 0.0307,
+   "lean_acc_6_10": 0.5333,
+   "postsw20": 0.2503,
+   "bayes_sum": 1.4609,
+   "ratio": 0.0716,
+   "lgbm_plus_ratio": 0.4472,
+   "lgbm_plus": {
+    "lean_corr0": 0.6386,
+    "lean_acc_6_10": 0.8,
+    "postsw20": 1.3093,
+    "bayes_sum": 1.4609
+   },
+   "n": 5,
+   "pass": false,
+   "postsw20_ge_bayes_over_1p5": false
+  },
+  "U3": {
+   "U3A": {
+    "n": 5,
+    "ratio": 0.158,
+    "lgbm89": 0.2731,
+    "leader_r2_c_t": NaN,
+    "leader_r2_c_tilde": -0.2265,
+    "slots": {
+     "static_partition_r2": NaN,
+     "assignment_turnover_l1": NaN,
+     "active_slot_perplexity": NaN,
+     "slot_entropy_stocks": NaN,
+     "tau": NaN
+    }
+   },
+   "U3B": {
+    "n": 5,
+    "ratio": 0.0458,
+    "lgbm89": 0.2731,
+    "leader_r2_c_t": 0.0239,
+    "leader_r2_c_tilde": 0.0239,
+    "slots": {
+     "static_partition_r2": 0.5437,
+     "assignment_turnover_l1": 0.0614,
+     "active_slot_perplexity": 7.6002,
+     "slot_entropy_stocks": 0.9935,
+     "tau": 0.4284
+    }
+   },
+   "U3C": {
+    "n": 5,
+    "ratio": 0.1624,
+    "lgbm89": 0.2731,
+    "leader_r2_c_t": -0.0865,
+    "leader_r2_c_tilde": -0.2785,
+    "slots": {
+     "static_partition_r2": 0.5552,
+     "assignment_turnover_l1": 0.0496,
+     "active_slot_perplexity": 7.6003,
+     "slot_entropy_stocks": 0.9978,
+     "tau": 0.4292
+    }
+   },
+   "pass_C": false,
+   "pass_B": false,
+   "pass_A": false,
+   "pass": false,
+   "predeclared_drop_compressor": false
+  },
+  "U4": {
+   "W0": {
+    "n": 5,
+    "n_pass": 4,
+    "median_ic": 0.0103,
+    "pass": true
+   },
+   "W7v2": {
+    "n": 5,
+    "n_pass": 4,
+    "median_ic": 0.0059,
+    "pass": true
+   },
+   "pass": true
+  },
+  "n_checks_passed": 1,
+  "median_ratio_U1_U3": 0.4259
+ },
+ "_selection": {
+  "rule": "n_checks_passed desc, then median IC/oracle over U1-U3 desc",
+  "order": [
+   [
+    "c1_wd1e-4",
+    1,
+    0.4278
+   ],
+   [
+    "c1_wd1e-3",
+    1,
+    0.4259
+   ]
+  ]
+ }
+}

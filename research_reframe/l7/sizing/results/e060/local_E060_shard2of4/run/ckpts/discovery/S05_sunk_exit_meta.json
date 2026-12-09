@@ -1,0 +1,13 @@
+{
+ "variant": "S05_sunk_exit",
+ "n_days": 2188,
+ "annual_turnover": 5.915,
+ "total_fee": 288926.3,
+ "n_trades": 5433,
+ "n_stale": 91,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 9.331415640190244e-10,
+ "span": "discovery",
+ "sec": 4.62
+}

@@ -1,0 +1,13 @@
+{
+ "variant": "S04_cap5",
+ "n_days": 2188,
+ "annual_turnover": 17.755,
+ "total_fee": 3962831.58,
+ "n_trades": 14289,
+ "n_stale": 85,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 5.678884917870164e-09,
+ "span": "discovery",
+ "sec": 3.46
+}

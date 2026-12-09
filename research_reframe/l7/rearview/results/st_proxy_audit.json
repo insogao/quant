@@ -1,0 +1,14 @@
+{
+  "note": "No dated official ST name-prefix table exists on disk (IND1-A P1-19). Comparing REARVIEW v0.2 strict causal proxy (>=3 +-5% limit hits in 60d & max|ret|_60d<=5.5%) vs data_loader.py 1-hit/20d st_proxy on 2020-2024 Main board.",
+  "main_2020_2024_n": 3758779,
+  "tp": 128595,
+  "fp": 2191,
+  "fn": 260716,
+  "tn": 3367277,
+  "precision_vs_loader_st_proxy": 0.9832,
+  "recall_vs_loader_st_proxy": 0.3303,
+  "f1_vs_loader_st_proxy": 0.4945,
+  "st_rate_2011_2019_main_v2": 0.02307,
+  "st_rate_2020_2024_main_v2": 0.03479,
+  "st_rate_2020_2024_main_loader": 0.10357
+}

@@ -1,0 +1,66 @@
+{
+ "job_id": "E057",
+ "idea": "I068",
+ "name": "STALE model-staleness curve (descriptive)",
+ "prereg_path": "research_reframe/l7/stale/PREREG_STALE.md",
+ "prereg_sha256": "bc09a70d5eafda75530e31ffe594eaca1c04f0432dfe308d7afedf754830be03",
+ "inputs": {
+  "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": "",
+  "research_reframe/data/hist_oos/cache/x_raw_2011_2021.npy": "",
+  "research_reframe/data/hist_oos/preds/L1_expanding_M_hist.parquet": "",
+  "research_reframe/data/hist_oos/preds/L1_folds.json": ""
+ },
+ "code_paths": [
+  "research_reframe/common/paths.py",
+  "research_reframe/common/config.py",
+  "research_reframe/common/walkforward.py",
+  "research_reframe/l7/stale/"
+ ],
+ "gate_tests": {
+  "paths": [
+   "research_reframe/l7/stale/test_stale.py"
+  ],
+  "expect_passed": 8,
+  "local_only": []
+ },
+ "command": "python -u -m research_reframe.l7.stale.study_stale --output-dir {OUT_DIR} --n-jobs 4 --boot-draws 2000",
+ "env": {
+  "STALE_THREADS": 4,
+  "POLARS_MAX_THREADS": 4,
+  "OMP_NUM_THREADS": 4,
+  "OPENBLAS_NUM_THREADS": 1,
+  "MKL_NUM_THREADS": 1
+ },
+ "shards": [
+  "--arms expanding",
+  "--arms roll24m",
+  "--arms rank_gauss"
+ ],
+ "collect": "python -u -m research_reframe.l7.stale.study_stale --output-dir {LOCAL_DIR} --boot-draws 2000 --aggregate-only",
+ "collect_note": "--aggregate-only merges ckpts/<arm>/ across {LOCAL_DIR} and {LOCAL_DIR}/_kaggle/**/ without fitting or reading x_raw.",
+ "outputs": {
+  "keep": [
+   "stale_summary.json",
+   "REPORT_STALE.md",
+   "ckpts/*"
+  ],
+  "drop": [
+   "_cache/*"
+  ],
+  "local_dir": "research_reframe/l7/stale/results/e057"
+ },
+ "resources": {
+  "ram_gib_peak": 2.5,
+  "ram_gib_per_worker": 2.5,
+  "ram_gib_local_peak": 2.5,
+  "ram_note": "Single-process LightGBM with mmap_mode='r' x_raw (~2.5 GiB private RSS per arm shard; all 3 arms concurrently = 7.5 GiB <= 12 GiB).",
+  "runtime_min_expected": null,
+  "platform": "kaggle_cpu",
+  "workers": 1
+ },
+ "kaggle_kernel": "quant-e057",
+ "code_sha256": {
+  "research_reframe/l7/stale/study_stale.py": "411bbb7e3becf401b5598fe4bd7142593169186aeb0a3d99b4620664573d5bb3",
+  "research_reframe/l7/stale/test_stale.py": "ce54913b3106e13dfa35a72d5980a2c98fb7c4e35187b7ae0f1e63946a864dfb"
+ }
+}

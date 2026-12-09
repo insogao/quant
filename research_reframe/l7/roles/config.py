@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 from pathlib import Path
+from research_reframe.common.paths import quant_root as _quant_root
 
 # Hard date boundaries
 HARD_CUTOFF_DATE: dt.date = dt.date(2025, 1, 1)
@@ -22,7 +23,7 @@ STUDY_END_DATE: dt.date = dt.date(2024, 12, 31)
 SW2021_TRANSITION_DATE: dt.date = dt.date(2021, 7, 30)
 
 # Paths
-QUANT_ROOT: Path = Path(r"D:\quant")
+QUANT_ROOT: Path = _quant_root()  # QUANT_DATA_ROOT env var, default D:\quant (common/paths.py)
 REFRAME_ROOT: Path = QUANT_ROOT / "research_reframe"
 DATA_DIR: Path = REFRAME_ROOT / "data"
 ROLES_DIR: Path = REFRAME_ROOT / "l7" / "roles"

@@ -1,0 +1,73 @@
+{
+ "job_id": "E058",
+ "idea": "I069",
+ "name": "INTRAT intraday T on held positions",
+ "prereg_path": "research_reframe/l7/intrat/PREREG_INTRAT.md",
+ "prereg_sha256": "a18867848aa0dd21061a2e78589767917573bd2ad7a6401eb828400fc2effcc6",
+ "inputs": {
+  "research_reframe/l7/intrat/cache/intrat_2011_2021.parquet": "",
+  "research_reframe/l7/intrat/cache/intrat_2022_2024.parquet": "",
+  "research_reframe/l7/intrat/cache/cache_audit.json": "",
+  "research_reframe/data/hist_oos/panel_2011_2021.parquet": "",
+  "research_reframe/data/hist_oos/preds/L1_expanding_M_hist.parquet": "",
+  "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.parquet": "",
+  "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.meta.json": "",
+  "research_reframe/l7/nnopt/results/preds/L1_expanding_M.parquet": ""
+ },
+ "code_paths": [
+  "research_reframe/common/",
+  "research_reframe/decision_v2.py",
+  "research_reframe/decision_v3.py",
+  "research_reframe/dataset.py",
+  "research_reframe/l7/intrat/",
+  "research_reframe/l7/histx/",
+  "research_reframe/p0/"
+ ],
+ "gate_tests": {
+  "paths": [
+   "research_reframe/l7/intrat/test_intrat.py"
+  ],
+  "expect_passed": 9,
+  "local_only": [
+   "research_reframe/l7/intrat/test_intrat.py::test_bar_convention_one_stock_day_per_era_and_circuit_breakers"
+  ],
+  "local_note": "reads local raw minute parquets (never shipped; mirror excludes */raw/*); self-skips off-box; 10/10 passed locally 2026-12-08T18:58+08:00"
+ },
+ "command": "python -u -m research_reframe.l7.intrat.study_intrat --output-dir {OUT_DIR} --n-jobs 4 --boot-draws 5000 --rw-boot-draws 2000 --placebo-draws 500",
+ "env": {
+  "INTRAT_THREADS": 1,
+  "POLARS_MAX_THREADS": 1,
+  "OMP_NUM_THREADS": 1,
+  "OPENBLAS_NUM_THREADS": 1,
+  "MKL_NUM_THREADS": 1,
+  "NUMEXPR_MAX_THREADS": 4,
+  "P0_RSS_LIMIT_GIB": 24
+ },
+ "outputs": {
+  "keep": [
+   "*"
+  ],
+  "drop": [
+   "_cache/*"
+  ],
+  "local_dir": "research_reframe/l7/intrat/results/e058"
+ },
+ "resources": {
+  "ram_gib_peak": 8.0,
+  "ram_gib_per_worker": 8.0,
+  "ram_gib_local_peak": 8.0,
+  "ram_note": "Single-process; loads 3.58 GB intrat_2011_2021.parquet into Polars (~8 GiB peak before GC to ~2.5 GiB). Max 1 concurrent local shard under 12 GiB cap.",
+  "runtime_min_expected": null,
+  "platform": "kaggle_cpu",
+  "workers": 4
+ },
+ "kaggle_kernel": "quant-e058",
+ "code_sha256": {
+  "research_reframe/l7/intrat/rules.py": "78ac0cd647e5e88f2111b9041fa125dd8c2fd2cf667cb1ddea54a2070e4c0fbe",
+  "research_reframe/l7/intrat/study_intrat.py": "8ce0afd9ee7a72f32cfc36ee34f4f0a8352f0a3f71ab19eb8ac5ee9eb3a2d556",
+  "research_reframe/l7/intrat/test_intrat.py": "b0ff7727dd0f7c3274f7633e78a35742fb6a8449bee1f05e046b3e276f317ef1"
+ },
+ "bug_fix_note": "post-prereg bug fix (TypeError), no outputs computed before the fix",
+ "collect": "python -u -m research_reframe.l7.intrat.study_intrat --output-dir {LOCAL_DIR} --boot-draws 5000 --placebo-draws 500 --aggregate-only",
+ "sharding_note": "Supports --primaries-only, --placebo-block i/N (0-based), and --aggregate-only. Per-draw-index SeedSequence verified bit-identical to unsharded."
+}

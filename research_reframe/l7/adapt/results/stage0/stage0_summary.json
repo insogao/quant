@@ -1,0 +1,2011 @@
+{
+  "meta": {
+    "study": "L7 ADAPT (I042 + I073 + I076 / E062) \u2014 Stage 0 Synthetic Gate (Merged Local S+LGBM & Colab L4 M)",
+    "generated_at": "2026-12-09T03:18:41",
+    "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+    "arms": [
+      "ADAPT_S",
+      "ADAPT_M",
+      "LGBM_89D",
+      "LGBM_plus"
+    ],
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "n_panels": 5,
+    "seed_separation_audit": {
+      "tuning_base_seed": 20261208,
+      "gate_base_seed": 20271208,
+      "tuning_panel_seeds": {
+        "W1_p0": 278491904,
+        "W2_p0": 1670558154,
+        "W3_p0": 1739948970,
+        "W8_p0": 1785002611,
+        "W9_p0": 1262651463
+      },
+      "gate_panel_seeds": {
+        "W0_p0": 1905737272,
+        "W0_p1": 27482472,
+        "W0_p2": 433628943,
+        "W0_p3": 557195837,
+        "W0_p4": 1085451889,
+        "W1_p0": 445835060,
+        "W1_p1": 838398170,
+        "W1_p2": 649371258,
+        "W1_p3": 1248027281,
+        "W1_p4": 862352030,
+        "W2_p0": 1354874989,
+        "W2_p1": 690030849,
+        "W2_p2": 1815176210,
+        "W2_p3": 1883872964,
+        "W2_p4": 798729169,
+        "W3_p0": 784909006,
+        "W3_p1": 506556508,
+        "W3_p2": 2100365614,
+        "W3_p3": 886750186,
+        "W3_p4": 260070262,
+        "W4_p0": 454102476,
+        "W4_p1": 747771634,
+        "W4_p2": 514799616,
+        "W4_p3": 1180173120,
+        "W4_p4": 52046174,
+        "W5_p0": 1310270130,
+        "W5_p1": 1581579869,
+        "W5_p2": 1986182575,
+        "W5_p3": 1028174510,
+        "W5_p4": 1444184391,
+        "W6_p0": 480304300,
+        "W6_p1": 1015478458,
+        "W6_p2": 382961984,
+        "W6_p3": 1900421021,
+        "W6_p4": 1121570180,
+        "W7_p0": 1874703248,
+        "W7_p1": 2107820143,
+        "W7_p2": 860493944,
+        "W7_p3": 1282482544,
+        "W7_p4": 156666319,
+        "W8_p0": 318068301,
+        "W8_p1": 547003937,
+        "W8_p2": 1108898467,
+        "W8_p3": 606869964,
+        "W8_p4": 1731459961,
+        "W9_p0": 1523764853,
+        "W9_p1": 1690799691,
+        "W9_p2": 603444510,
+        "W9_p3": 1605589267,
+        "W9_p4": 1585816118,
+        "W10_p0": 1150689169,
+        "W10_p1": 634092909,
+        "W10_p2": 1673756945,
+        "W10_p3": 1327678453,
+        "W10_p4": 1566565464,
+        "W11_p0": 1631478576,
+        "W11_p1": 230402481,
+        "W11_p2": 1705604448,
+        "W11_p3": 1406260122,
+        "W11_p4": 992401484
+      },
+      "overlap_count": 0
+    },
+    "hp_change_log": [
+      {
+        "param": "G2Encoder.ch_scale",
+        "old": "None (1.0 all)",
+        "new": "[40, 50, 45, 25, 2, 3, 1, 3]",
+        "reason": "Balance ~0.02 log-return vs ~1.0 z-score scales"
+      },
+      {
+        "param": "G2Encoder pooling",
+        "old": "recent_proj(20x8) + [last_1w, all_mean]",
+        "new": "5d-patch + 5d-mean + [last_1w, last_4w, all_mean]",
+        "reason": "Remove unregularized 160-dim skip; match \u00a72 pure weekly patch"
+      },
+      {
+        "param": "G1Memory readout",
+        "old": "h[-1]",
+        "new": "0.5*(h[-1]+mean(h[-10:])) + 0.5*today_skip(m_t)",
+        "reason": "Preserve both single-day shock & 10d regime trend"
+      },
+      {
+        "param": "G4Fusion.film_net[-1].weight",
+        "old": "zeros",
+        "new": "normal(std=0.02)",
+        "reason": "Non-zero initial grad into G1Memory/G1Compressor"
+      },
+      {
+        "param": "dropout (S & M)",
+        "old": "0.10",
+        "new": "0.20",
+        "reason": "Reduce synthetic overfitting on 179 training days"
+      },
+      {
+        "param": "epochs_g2_pre / g3_pre / fusion",
+        "old": "3 / 3 / 6",
+        "new": "3 / 3 / 4",
+        "reason": "W2 G2-only learning curve peaked at ep 3, degraded by ep 6+"
+      },
+      {
+        "param": "lr / fusion_enc_mult / fusion_g1g4_mult",
+        "old": "1.5e-3 / 0.40 / 1.00",
+        "new": "1.0e-3 / 0.25 / 1.50",
+        "reason": "Stabilize encoders during fusion while adapting G1/G4"
+      },
+      {
+        "param": "weight_decay",
+        "old": "1e-3",
+        "new": "3e-2",
+        "reason": "Stronger L2 regularization"
+      },
+      {
+        "param": "ema_decay",
+        "old": "0.99",
+        "new": "0.90",
+        "reason": "Avoid early-epoch lag over ~180 accumulated fusion steps"
+      },
+      {
+        "param": "accum_days / pretrain_batch_days",
+        "old": "1 / 1",
+        "new": "4 / 8",
+        "reason": "Lower single-day gradient variance + 2.6x GPU speedup"
+      },
+      {
+        "param": "finetune_steps / lr / window_days",
+        "old": "12 / 4e-4 / 45",
+        "new": "10 / 6e-4 / 30",
+        "reason": "Crisper monthly purged fine-tune"
+      }
+    ],
+    "panel_sha_cross_machine_audit": {
+      "n_checked": 720,
+      "mismatches": [
+        "ADAPT_M/W0_p0_s101",
+        "ADAPT_M/W0_p0_s202",
+        "ADAPT_M/W0_p0_s303",
+        "ADAPT_M/W0_p2_s101",
+        "ADAPT_M/W0_p2_s202",
+        "ADAPT_M/W0_p2_s303",
+        "ADAPT_M/W0_p3_s101",
+        "ADAPT_M/W0_p3_s202",
+        "ADAPT_M/W0_p3_s303",
+        "ADAPT_M/W0_p4_s101",
+        "ADAPT_M/W0_p4_s202",
+        "ADAPT_M/W0_p4_s303",
+        "ADAPT_M/W1_p0_s101",
+        "ADAPT_M/W1_p0_s202",
+        "ADAPT_M/W1_p0_s303",
+        "ADAPT_M/W1_p1_s101",
+        "ADAPT_M/W1_p1_s202",
+        "ADAPT_M/W1_p1_s303",
+        "ADAPT_M/W1_p2_s101",
+        "ADAPT_M/W1_p2_s202",
+        "ADAPT_M/W1_p2_s303",
+        "ADAPT_M/W1_p3_s101",
+        "ADAPT_M/W1_p3_s202",
+        "ADAPT_M/W1_p3_s303",
+        "ADAPT_M/W1_p4_s101",
+        "ADAPT_M/W1_p4_s202",
+        "ADAPT_M/W1_p4_s303",
+        "ADAPT_M/W2_p0_s101",
+        "ADAPT_M/W2_p0_s202",
+        "ADAPT_M/W2_p0_s303",
+        "ADAPT_M/W2_p1_s101",
+        "ADAPT_M/W2_p1_s202",
+        "ADAPT_M/W2_p1_s303",
+        "ADAPT_M/W2_p2_s101",
+        "ADAPT_M/W2_p2_s202",
+        "ADAPT_M/W2_p2_s303",
+        "ADAPT_M/W2_p3_s101",
+        "ADAPT_M/W2_p3_s202",
+        "ADAPT_M/W2_p3_s303",
+        "ADAPT_M/W2_p4_s101",
+        "ADAPT_M/W2_p4_s202",
+        "ADAPT_M/W2_p4_s303",
+        "ADAPT_M/W3_p0_s101",
+        "ADAPT_M/W3_p0_s202",
+        "ADAPT_M/W3_p0_s303",
+        "ADAPT_M/W3_p1_s101",
+        "ADAPT_M/W3_p1_s202",
+        "ADAPT_M/W3_p1_s303",
+        "ADAPT_M/W3_p3_s101",
+        "ADAPT_M/W3_p3_s202",
+        "ADAPT_M/W3_p3_s303",
+        "ADAPT_M/W3_p4_s101",
+        "ADAPT_M/W3_p4_s202",
+        "ADAPT_M/W3_p4_s303",
+        "ADAPT_M/W4_p0_s101",
+        "ADAPT_M/W4_p0_s202",
+        "ADAPT_M/W4_p0_s303",
+        "ADAPT_M/W4_p1_s101",
+        "ADAPT_M/W4_p1_s202",
+        "ADAPT_M/W4_p1_s303",
+        "ADAPT_M/W4_p2_s101",
+        "ADAPT_M/W4_p2_s202",
+        "ADAPT_M/W4_p2_s303",
+        "ADAPT_M/W4_p4_s101",
+        "ADAPT_M/W4_p4_s202",
+        "ADAPT_M/W4_p4_s303",
+        "ADAPT_M/W5_p0_s101",
+        "ADAPT_M/W5_p0_s202",
+        "ADAPT_M/W5_p0_s303",
+        "ADAPT_M/W5_p1_s101",
+        "ADAPT_M/W5_p1_s202",
+        "ADAPT_M/W5_p1_s303",
+        "ADAPT_M/W5_p2_s101",
+        "ADAPT_M/W5_p2_s202",
+        "ADAPT_M/W5_p2_s303",
+        "ADAPT_M/W5_p3_s101",
+        "ADAPT_M/W5_p3_s202",
+        "ADAPT_M/W5_p3_s303",
+        "ADAPT_M/W5_p4_s101",
+        "ADAPT_M/W5_p4_s202",
+        "ADAPT_M/W5_p4_s303",
+        "ADAPT_M/W6_p0_s101",
+        "ADAPT_M/W6_p0_s202",
+        "ADAPT_M/W6_p0_s303",
+        "ADAPT_M/W6_p2_s101",
+        "ADAPT_M/W6_p2_s202",
+        "ADAPT_M/W6_p2_s303",
+        "ADAPT_M/W6_p4_s101",
+        "ADAPT_M/W6_p4_s202",
+        "ADAPT_M/W6_p4_s303",
+        "ADAPT_M/W7_p0_s101",
+        "ADAPT_M/W7_p0_s202",
+        "ADAPT_M/W7_p0_s303",
+        "ADAPT_M/W7_p1_s101",
+        "ADAPT_M/W7_p1_s202",
+        "ADAPT_M/W7_p1_s303",
+        "ADAPT_M/W7_p2_s101",
+        "ADAPT_M/W7_p2_s202",
+        "ADAPT_M/W7_p2_s303",
+        "ADAPT_M/W7_p3_s101",
+        "ADAPT_M/W7_p3_s202",
+        "ADAPT_M/W7_p3_s303",
+        "ADAPT_M/W7_p4_s101",
+        "ADAPT_M/W7_p4_s202",
+        "ADAPT_M/W7_p4_s303",
+        "ADAPT_M/W8_p1_s101",
+        "ADAPT_M/W8_p1_s202",
+        "ADAPT_M/W8_p1_s303",
+        "ADAPT_M/W8_p2_s101",
+        "ADAPT_M/W8_p2_s202",
+        "ADAPT_M/W8_p2_s303",
+        "ADAPT_M/W8_p3_s101",
+        "ADAPT_M/W8_p3_s202",
+        "ADAPT_M/W8_p3_s303",
+        "ADAPT_M/W9_p0_s101",
+        "ADAPT_M/W9_p0_s202",
+        "ADAPT_M/W9_p0_s303",
+        "ADAPT_M/W9_p1_s101",
+        "ADAPT_M/W9_p1_s202",
+        "ADAPT_M/W9_p1_s303",
+        "ADAPT_M/W9_p3_s101",
+        "ADAPT_M/W9_p3_s202",
+        "ADAPT_M/W9_p3_s303",
+        "ADAPT_M/W10_p0_s101",
+        "ADAPT_M/W10_p0_s202",
+        "ADAPT_M/W10_p0_s303",
+        "ADAPT_M/W10_p1_s101",
+        "ADAPT_M/W10_p1_s202",
+        "ADAPT_M/W10_p1_s303",
+        "ADAPT_M/W10_p4_s101",
+        "ADAPT_M/W10_p4_s202",
+        "ADAPT_M/W10_p4_s303",
+        "ADAPT_M/W11_p2_s101",
+        "ADAPT_M/W11_p2_s202",
+        "ADAPT_M/W11_p2_s303",
+        "ADAPT_M/W11_p3_s101",
+        "ADAPT_M/W11_p3_s202",
+        "ADAPT_M/W11_p3_s303"
+      ],
+      "ic_tolerance_failures": [],
+      "max_abs_seed_ic_diff": 0.0
+    },
+    "merge_elapsed_sec": 69.0
+  },
+  "kill_gate_worlds_primary": {
+    "W0": true,
+    "W3": false,
+    "W7": false
+  },
+  "kill_gate_passed": false,
+  "worlds": {
+    "W0": {
+      "world_id": "W0",
+      "description": "Null (zero alpha + P2 machinery null check)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.0,
+      "oracle_ic_per_panel": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 4,
+          "n_panels": 5,
+          "median_ic": -0.02122,
+          "median_ic_over_oracle": 0.0,
+          "passed": true,
+          "per_panel_ic": [
+            -0.02483,
+            -0.0004,
+            -0.02122,
+            0.0019,
+            -0.02161
+          ],
+          "per_panel_ratio": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_panel_pass": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00731,
+          "max_seed_sd": 0.02429,
+          "median_p2_null_t": 0.0,
+          "median_m_effective_rank": 21.39
+        },
+        "ADAPT_M": {
+          "n_pass": 4,
+          "n_panels": 5,
+          "median_ic": -0.00885,
+          "median_ic_over_oracle": 0.0,
+          "passed": true,
+          "per_panel_ic": [
+            -0.00885,
+            0.01211,
+            -0.02197,
+            -0.00436,
+            -0.01607
+          ],
+          "per_panel_ratio": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "median_seed_sd": 0.0046,
+          "max_seed_sd": 0.00874,
+          "median_p2_null_t": 0.0,
+          "median_m_effective_rank": 25.32
+        },
+        "LGBM_89D": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": -0.01017,
+          "median_ic_over_oracle": 0.0,
+          "passed": true,
+          "per_panel_ic": [
+            0.01199,
+            0.00141,
+            -0.01606,
+            -0.01017,
+            -0.01112
+          ],
+          "per_panel_ratio": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00326,
+          "max_seed_sd": 0.00536,
+          "median_p2_null_t": 0.0
+        },
+        "LGBM_plus": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": -0.00219,
+          "median_ic_over_oracle": 0.0,
+          "passed": true,
+          "per_panel_ic": [
+            0.01599,
+            -0.00219,
+            -0.01398,
+            -0.01253,
+            -0.00164
+          ],
+          "per_panel_ratio": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00437,
+          "max_seed_sd": 0.00616,
+          "median_p2_null_t": 0.0
+        }
+      }
+    },
+    "W1": {
+      "world_id": "W1",
+      "description": "Momentum (20-day continuation)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.12247,
+      "oracle_ic_per_panel": [
+        0.12247,
+        0.10614,
+        0.11519,
+        0.13047,
+        0.14726
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 1,
+          "n_panels": 5,
+          "median_ic": 0.05784,
+          "median_ic_over_oracle": 0.443,
+          "passed": false,
+          "per_panel_ic": [
+            0.07911,
+            0.04454,
+            0.02301,
+            0.05784,
+            0.10726
+          ],
+          "per_panel_ratio": [
+            0.646,
+            0.42,
+            0.2,
+            0.443,
+            0.728
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "median_seed_sd": 0.00766,
+          "max_seed_sd": 0.01853,
+          "median_m_effective_rank": 24.92
+        },
+        "ADAPT_M": {
+          "n_pass": 1,
+          "n_panels": 5,
+          "median_ic": 0.06722,
+          "median_ic_over_oracle": 0.633,
+          "passed": false,
+          "per_panel_ic": [
+            0.08308,
+            0.06722,
+            0.02912,
+            0.04321,
+            0.11223
+          ],
+          "per_panel_ratio": [
+            0.678,
+            0.633,
+            0.253,
+            0.331,
+            0.762
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "median_seed_sd": 0.006,
+          "max_seed_sd": 0.01737,
+          "median_m_effective_rank": 26.28
+        },
+        "LGBM_89D": {
+          "n_pass": 2,
+          "n_panels": 5,
+          "median_ic": 0.08613,
+          "median_ic_over_oracle": 0.674,
+          "passed": false,
+          "per_panel_ic": [
+            0.07557,
+            0.08941,
+            0.07766,
+            0.08613,
+            0.10971
+          ],
+          "per_panel_ratio": [
+            0.617,
+            0.842,
+            0.674,
+            0.66,
+            0.745
+          ],
+          "per_panel_pass": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "median_seed_sd": 0.00457,
+          "max_seed_sd": 0.00716
+        },
+        "LGBM_plus": {
+          "n_pass": 3,
+          "n_panels": 5,
+          "median_ic": 0.08661,
+          "median_ic_over_oracle": 0.728,
+          "passed": false,
+          "per_panel_ic": [
+            0.07607,
+            0.08724,
+            0.08386,
+            0.08661,
+            0.11697
+          ],
+          "per_panel_ratio": [
+            0.621,
+            0.822,
+            0.728,
+            0.664,
+            0.794
+          ],
+          "per_panel_pass": [
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "median_seed_sd": 0.00443,
+          "max_seed_sd": 0.00711
+        }
+      }
+    },
+    "W2": {
+      "world_id": "W2",
+      "description": "Reversal (5-day reversal + Nagel check)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.1283,
+      "oracle_ic_per_panel": [
+        0.12839,
+        0.13104,
+        0.10286,
+        0.1283,
+        0.10525
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 1,
+          "n_panels": 5,
+          "median_ic": 0.0723,
+          "median_ic_over_oracle": 0.563,
+          "passed": false,
+          "per_panel_ic": [
+            0.0723,
+            0.07967,
+            0.05565,
+            0.09463,
+            0.05879
+          ],
+          "per_panel_ratio": [
+            0.563,
+            0.608,
+            0.541,
+            0.738,
+            0.559
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "median_seed_sd": 0.00812,
+          "max_seed_sd": 0.01858,
+          "median_nagel_rho_ret20": -0.4111,
+          "median_m_effective_rank": 24.37
+        },
+        "ADAPT_M": {
+          "n_pass": 1,
+          "n_panels": 5,
+          "median_ic": 0.06992,
+          "median_ic_over_oracle": 0.571,
+          "passed": false,
+          "per_panel_ic": [
+            0.08067,
+            0.06992,
+            0.04627,
+            0.09292,
+            0.06008
+          ],
+          "per_panel_ratio": [
+            0.628,
+            0.534,
+            0.45,
+            0.724,
+            0.571
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "median_seed_sd": 0.00493,
+          "max_seed_sd": 0.01436,
+          "median_nagel_rho_ret20": -0.4101,
+          "median_m_effective_rank": 25.17
+        },
+        "LGBM_89D": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": 0.09324,
+          "median_ic_over_oracle": 0.74,
+          "passed": true,
+          "per_panel_ic": [
+            0.09324,
+            0.09702,
+            0.0791,
+            0.099,
+            0.07728
+          ],
+          "per_panel_ratio": [
+            0.726,
+            0.74,
+            0.769,
+            0.772,
+            0.734
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00236,
+          "max_seed_sd": 0.00368,
+          "median_nagel_rho_ret20": -0.4803
+        },
+        "LGBM_plus": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": 0.09561,
+          "median_ic_over_oracle": 0.768,
+          "passed": true,
+          "per_panel_ic": [
+            0.09561,
+            0.10596,
+            0.07443,
+            0.09954,
+            0.08081
+          ],
+          "per_panel_ratio": [
+            0.745,
+            0.809,
+            0.724,
+            0.776,
+            0.768
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00389,
+          "max_seed_sd": 0.00447,
+          "median_nagel_rho_ret20": -0.4881
+        }
+      }
+    },
+    "W3": {
+      "world_id": "W3",
+      "description": "Regime switch (Markov momentum <-> reversal)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.13098,
+      "oracle_ic_per_panel": [
+        0.12851,
+        0.13098,
+        0.14332,
+        0.14073,
+        0.12522
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": -0.00905,
+          "median_ic_over_oracle": -0.07,
+          "passed": false,
+          "per_panel_ic": [
+            -0.00905,
+            -0.02162,
+            -0.00545,
+            0.03938,
+            -0.01099
+          ],
+          "per_panel_ratio": [
+            -0.07,
+            -0.165,
+            -0.038,
+            0.28,
+            -0.088
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00761,
+          "max_seed_sd": 0.01232,
+          "median_post_switch_ic_sum_20d": -0.1629,
+          "median_bayes_oracle_sum_20d": 2.0796,
+          "median_m_effective_rank": 23.24
+        },
+        "ADAPT_M": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": -0.01353,
+          "median_ic_over_oracle": -0.105,
+          "passed": false,
+          "per_panel_ic": [
+            -0.01353,
+            -0.0267,
+            0.00806,
+            0.0274,
+            -0.01769
+          ],
+          "per_panel_ratio": [
+            -0.105,
+            -0.204,
+            0.056,
+            0.195,
+            -0.141
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.01193,
+          "max_seed_sd": 0.01498,
+          "median_post_switch_ic_sum_20d": -0.0121,
+          "median_bayes_oracle_sum_20d": 2.0796,
+          "median_m_effective_rank": 24.74
+        },
+        "LGBM_89D": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.01757,
+          "median_ic_over_oracle": 0.125,
+          "passed": false,
+          "per_panel_ic": [
+            0.05896,
+            0.0015,
+            0.00056,
+            0.01757,
+            0.03824
+          ],
+          "per_panel_ratio": [
+            0.459,
+            0.011,
+            0.004,
+            0.125,
+            0.305
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00613,
+          "max_seed_sd": 0.00794,
+          "median_post_switch_ic_sum_20d": 0.3771,
+          "median_bayes_oracle_sum_20d": 2.0796
+        },
+        "LGBM_plus": {
+          "n_pass": 1,
+          "n_panels": 5,
+          "median_ic": 0.0624,
+          "median_ic_over_oracle": 0.476,
+          "passed": false,
+          "per_panel_ic": [
+            0.0746,
+            0.03491,
+            0.04546,
+            0.06697,
+            0.0624
+          ],
+          "per_panel_ratio": [
+            0.58,
+            0.267,
+            0.317,
+            0.476,
+            0.498
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "median_seed_sd": 0.00484,
+          "max_seed_sd": 0.00743,
+          "median_post_switch_ic_sum_20d": 1.101,
+          "median_bayes_oracle_sum_20d": 2.0796
+        }
+      }
+    },
+    "W4": {
+      "world_id": "W4",
+      "description": "Noise series (reversal + extra pure-noise G1 series)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.1331,
+      "oracle_ic_per_panel": [
+        0.1331,
+        0.13418,
+        0.12402,
+        0.1189,
+        0.14393
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 2,
+          "n_panels": 5,
+          "median_ic": 0.08721,
+          "median_ic_over_oracle": 0.65,
+          "passed": false,
+          "per_panel_ic": [
+            0.0979,
+            0.08721,
+            0.0711,
+            0.08168,
+            0.08852
+          ],
+          "per_panel_ratio": [
+            0.736,
+            0.65,
+            0.573,
+            0.687,
+            0.615
+          ],
+          "per_panel_pass": [
+            true,
+            false,
+            false,
+            true,
+            false
+          ],
+          "median_seed_sd": 0.009,
+          "max_seed_sd": 0.01136,
+          "median_ablation_abs_delta": 0.0006,
+          "median_m_effective_rank": 25.3
+        },
+        "ADAPT_M": {
+          "n_pass": 1,
+          "n_panels": 5,
+          "median_ic": 0.0811,
+          "median_ic_over_oracle": 0.636,
+          "passed": false,
+          "per_panel_ic": [
+            0.09912,
+            0.0811,
+            0.0671,
+            0.0762,
+            0.09151
+          ],
+          "per_panel_ratio": [
+            0.745,
+            0.604,
+            0.541,
+            0.641,
+            0.636
+          ],
+          "per_panel_pass": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00733,
+          "max_seed_sd": 0.00968,
+          "median_ablation_abs_delta": 0.0013,
+          "median_m_effective_rank": 26.18
+        },
+        "LGBM_89D": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": 0.10611,
+          "median_ic_over_oracle": 0.797,
+          "passed": true,
+          "per_panel_ic": [
+            0.10611,
+            0.10393,
+            0.11247,
+            0.09164,
+            0.13014
+          ],
+          "per_panel_ratio": [
+            0.797,
+            0.775,
+            0.907,
+            0.771,
+            0.904
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00223,
+          "max_seed_sd": 0.00346,
+          "median_ablation_abs_delta": 0.0
+        },
+        "LGBM_plus": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": 0.10856,
+          "median_ic_over_oracle": 0.823,
+          "passed": true,
+          "per_panel_ic": [
+            0.10856,
+            0.10475,
+            0.11576,
+            0.09781,
+            0.13067
+          ],
+          "per_panel_ratio": [
+            0.816,
+            0.781,
+            0.933,
+            0.823,
+            0.908
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00208,
+          "max_seed_sd": 0.00399,
+          "median_ablation_abs_delta": 0.0009
+        }
+      }
+    },
+    "W5": {
+      "world_id": "W5",
+      "description": "Switch-on series (extra G1 series becomes predictive mid-panel)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.16182,
+      "oracle_ic_per_panel": [
+        0.16182,
+        0.14002,
+        0.14583,
+        0.18191,
+        0.18978
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 3,
+          "n_panels": 5,
+          "median_ic": -0.00138,
+          "median_ic_over_oracle": -0.007,
+          "passed": false,
+          "per_panel_ic": [
+            0.01009,
+            -0.00591,
+            0.021,
+            -0.00147,
+            -0.00138
+          ],
+          "per_panel_ratio": [
+            0.062,
+            -0.042,
+            0.144,
+            -0.008,
+            -0.007
+          ],
+          "per_panel_pass": [
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "median_seed_sd": 0.00699,
+          "max_seed_sd": 0.01186,
+          "median_detect_latency_days": 29.0,
+          "median_bayes_oracle_latency_days": 9.0,
+          "median_m_effective_rank": 24.17
+        },
+        "ADAPT_M": {
+          "n_pass": 3,
+          "n_panels": 5,
+          "median_ic": 0.00277,
+          "median_ic_over_oracle": 0.02,
+          "passed": false,
+          "per_panel_ic": [
+            0.00927,
+            0.00277,
+            0.02011,
+            -0.01439,
+            -0.00698
+          ],
+          "per_panel_ratio": [
+            0.057,
+            0.02,
+            0.138,
+            -0.079,
+            -0.037
+          ],
+          "per_panel_pass": [
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "median_seed_sd": 0.00781,
+          "max_seed_sd": 0.02232,
+          "median_detect_latency_days": 29.0,
+          "median_bayes_oracle_latency_days": 9.0,
+          "median_m_effective_rank": 24.86
+        },
+        "LGBM_89D": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.00262,
+          "median_ic_over_oracle": 0.014,
+          "passed": false,
+          "per_panel_ic": [
+            -0.00403,
+            0.0087,
+            0.00085,
+            0.00262,
+            0.00324
+          ],
+          "per_panel_ratio": [
+            -0.025,
+            0.062,
+            0.006,
+            0.014,
+            0.017
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00322,
+          "max_seed_sd": 0.00631,
+          "median_detect_latency_days": 106.0,
+          "median_bayes_oracle_latency_days": 9.0
+        },
+        "LGBM_plus": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.04595,
+          "median_ic_over_oracle": 0.279,
+          "passed": false,
+          "per_panel_ic": [
+            0.04595,
+            0.02599,
+            0.01654,
+            0.05067,
+            0.06506
+          ],
+          "per_panel_ratio": [
+            0.284,
+            0.186,
+            0.113,
+            0.279,
+            0.343
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00243,
+          "max_seed_sd": 0.00405,
+          "median_detect_latency_days": 105.0,
+          "median_bayes_oracle_latency_days": 9.0
+        }
+      }
+    },
+    "W6": {
+      "world_id": "W6",
+      "description": "Varying strength (sinusoidal G1 coupling)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.08434,
+      "oracle_ic_per_panel": [
+        0.08434,
+        0.09461,
+        0.07389,
+        0.10255,
+        0.07896
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.01218,
+          "median_ic_over_oracle": 0.165,
+          "passed": false,
+          "per_panel_ic": [
+            -0.00363,
+            0.02006,
+            0.01218,
+            -0.01024,
+            0.02116
+          ],
+          "per_panel_ratio": [
+            -0.043,
+            0.212,
+            0.165,
+            -0.1,
+            0.268
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00595,
+          "max_seed_sd": 0.01521,
+          "median_reliance_truth_corr": -0.0145,
+          "median_m_effective_rank": 21.62
+        },
+        "ADAPT_M": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.01433,
+          "median_ic_over_oracle": 0.151,
+          "passed": false,
+          "per_panel_ic": [
+            -0.00967,
+            0.01433,
+            0.03028,
+            -0.02289,
+            0.01663
+          ],
+          "per_panel_ratio": [
+            -0.115,
+            0.151,
+            0.41,
+            -0.223,
+            0.211
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00953,
+          "max_seed_sd": 0.01369,
+          "median_reliance_truth_corr": 0.0156,
+          "median_m_effective_rank": 22.04
+        },
+        "LGBM_89D": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.0031,
+          "median_ic_over_oracle": 0.033,
+          "passed": false,
+          "per_panel_ic": [
+            0.0089,
+            0.0031,
+            -0.01827,
+            -0.05479,
+            0.00638
+          ],
+          "per_panel_ratio": [
+            0.106,
+            0.033,
+            -0.247,
+            -0.534,
+            0.081
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00393,
+          "max_seed_sd": 0.00643,
+          "median_reliance_truth_corr": -0.076
+        },
+        "LGBM_plus": {
+          "n_pass": 1,
+          "n_panels": 5,
+          "median_ic": 0.0485,
+          "median_ic_over_oracle": 0.575,
+          "passed": false,
+          "per_panel_ic": [
+            0.0485,
+            0.06651,
+            0.03429,
+            0.06246,
+            0.04482
+          ],
+          "per_panel_ratio": [
+            0.575,
+            0.703,
+            0.464,
+            0.609,
+            0.568
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "median_seed_sd": 0.00387,
+          "max_seed_sd": 0.00683,
+          "median_reliance_truth_corr": 0.2644
+        }
+      }
+    },
+    "W7": {
+      "world_id": "W7",
+      "description": "Leakage canary (future-return-correlated label censoring)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.0,
+      "oracle_ic_per_panel": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.07144,
+          "median_ic_over_oracle": 0.0,
+          "passed": false,
+          "per_panel_ic": [
+            0.0792,
+            0.11627,
+            0.06247,
+            0.07144,
+            0.04905
+          ],
+          "per_panel_ratio": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00933,
+          "max_seed_sd": 0.01266,
+          "median_m_effective_rank": 22.05
+        },
+        "ADAPT_M": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.0765,
+          "median_ic_over_oracle": 0.0,
+          "passed": false,
+          "per_panel_ic": [
+            0.0765,
+            0.11144,
+            0.06589,
+            0.09332,
+            0.06133
+          ],
+          "per_panel_ratio": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00521,
+          "max_seed_sd": 0.01467,
+          "median_m_effective_rank": 21.56
+        },
+        "LGBM_89D": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.09135,
+          "median_ic_over_oracle": 0.0,
+          "passed": false,
+          "per_panel_ic": [
+            0.0787,
+            0.09685,
+            0.08254,
+            0.1159,
+            0.09135
+          ],
+          "per_panel_ratio": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00247,
+          "max_seed_sd": 0.00295
+        },
+        "LGBM_plus": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": 0.09495,
+          "median_ic_over_oracle": 0.0,
+          "passed": false,
+          "per_panel_ic": [
+            0.09214,
+            0.10334,
+            0.08403,
+            0.11425,
+            0.09495
+          ],
+          "per_panel_ratio": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.0019,
+          "max_seed_sd": 0.00952
+        }
+      }
+    },
+    "W8": {
+      "world_id": "W8",
+      "description": "Lead-lag (industry leader return predicts followers)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.12766,
+      "oracle_ic_per_panel": [
+        0.12777,
+        0.11769,
+        0.13073,
+        0.09432,
+        0.12766
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": -0.01438,
+          "median_ic_over_oracle": -0.116,
+          "passed": false,
+          "per_panel_ic": [
+            -0.01484,
+            -0.01438,
+            -0.02236,
+            0.00642,
+            0.00287
+          ],
+          "per_panel_ratio": [
+            -0.116,
+            -0.122,
+            -0.171,
+            0.068,
+            0.022
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.01318,
+          "max_seed_sd": 0.016,
+          "median_m_effective_rank": 22.41
+        },
+        "ADAPT_M": {
+          "n_pass": 0,
+          "n_panels": 5,
+          "median_ic": -0.00507,
+          "median_ic_over_oracle": -0.04,
+          "passed": false,
+          "per_panel_ic": [
+            -0.00507,
+            -0.02375,
+            -0.00202,
+            0.01604,
+            -0.00988
+          ],
+          "per_panel_ratio": [
+            -0.04,
+            -0.202,
+            -0.015,
+            0.17,
+            -0.077
+          ],
+          "per_panel_pass": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.01055,
+          "max_seed_sd": 0.01885,
+          "median_m_effective_rank": 23.96
+        },
+        "LGBM_89D": {
+          "n_pass": 1,
+          "n_panels": 5,
+          "median_ic": 0.04663,
+          "median_ic_over_oracle": 0.396,
+          "passed": false,
+          "per_panel_ic": [
+            0.06712,
+            0.04663,
+            -0.00971,
+            0.01768,
+            0.05162
+          ],
+          "per_panel_ratio": [
+            0.525,
+            0.396,
+            -0.074,
+            0.187,
+            0.404
+          ],
+          "per_panel_pass": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00521,
+          "max_seed_sd": 0.00671
+        },
+        "LGBM_plus": {
+          "n_pass": 1,
+          "n_panels": 5,
+          "median_ic": 0.04572,
+          "median_ic_over_oracle": 0.389,
+          "passed": false,
+          "per_panel_ic": [
+            0.06641,
+            0.04572,
+            -0.00111,
+            0.01101,
+            0.05627
+          ],
+          "per_panel_ratio": [
+            0.52,
+            0.389,
+            -0.008,
+            0.117,
+            0.441
+          ],
+          "per_panel_pass": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "median_seed_sd": 0.00235,
+          "max_seed_sd": 0.00397
+        }
+      }
+    },
+    "W9": {
+      "world_id": "W9",
+      "description": "Intraday-only (signal strictly in G3 session patches, orthogonal to daily G2)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.11742,
+      "oracle_ic_per_panel": [
+        0.12315,
+        0.1052,
+        0.11742,
+        0.11791,
+        0.11511
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 4,
+          "n_panels": 5,
+          "median_ic": 0.0721,
+          "median_ic_over_oracle": 0.586,
+          "passed": true,
+          "per_panel_ic": [
+            0.0721,
+            0.07907,
+            0.06724,
+            0.04662,
+            0.09598
+          ],
+          "per_panel_ratio": [
+            0.586,
+            0.752,
+            0.573,
+            0.395,
+            0.834
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "median_seed_sd": 0.0059,
+          "max_seed_sd": 0.03175,
+          "median_m_effective_rank": 22.16,
+          "median_g2_only_ic": -0.0071,
+          "median_g3_only_ic": 0.1014
+        },
+        "ADAPT_M": {
+          "n_pass": 3,
+          "n_panels": 5,
+          "median_ic": 0.0854,
+          "median_ic_over_oracle": 0.693,
+          "passed": false,
+          "per_panel_ic": [
+            0.0854,
+            0.09236,
+            0.05759,
+            0.05442,
+            0.09383
+          ],
+          "per_panel_ratio": [
+            0.693,
+            0.878,
+            0.49,
+            0.462,
+            0.815
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            false,
+            false,
+            true
+          ],
+          "median_seed_sd": 0.0131,
+          "max_seed_sd": 0.02151,
+          "median_m_effective_rank": 23.18,
+          "median_g2_only_ic": -0.0152,
+          "median_g3_only_ic": 0.1033
+        },
+        "LGBM_89D": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": 0.08907,
+          "median_ic_over_oracle": 0.732,
+          "passed": true,
+          "per_panel_ic": [
+            0.08907,
+            0.10002,
+            0.09377,
+            0.07492,
+            0.08421
+          ],
+          "per_panel_ratio": [
+            0.723,
+            0.951,
+            0.799,
+            0.635,
+            0.732
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00272,
+          "max_seed_sd": 0.00295
+        },
+        "LGBM_plus": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": 0.09199,
+          "median_ic_over_oracle": 0.747,
+          "passed": true,
+          "per_panel_ic": [
+            0.09199,
+            0.10399,
+            0.09234,
+            0.07715,
+            0.08264
+          ],
+          "per_panel_ratio": [
+            0.747,
+            0.988,
+            0.786,
+            0.654,
+            0.718
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00313,
+          "max_seed_sd": 0.00589
+        }
+      }
+    },
+    "W10": {
+      "world_id": "W10",
+      "description": "Predictable drift (periodic regime observable in lagged G1 series)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.11092,
+      "oracle_ic_per_panel": [
+        0.12534,
+        0.11092,
+        0.12547,
+        0.07752,
+        0.10614
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": -0.0027,
+          "median_ic_over_oracle": -0.028,
+          "passed": true,
+          "per_panel_ic": [
+            -0.00351,
+            -0.02771,
+            0.00039,
+            -0.0027,
+            0.02116
+          ],
+          "per_panel_ratio": [
+            -0.028,
+            -0.25,
+            0.003,
+            -0.035,
+            0.199
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00911,
+          "max_seed_sd": 0.0129,
+          "median_post_switch_ic_sum_20d": 0.1166,
+          "median_m_effective_rank": 21.22
+        },
+        "ADAPT_M": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": -0.00755,
+          "median_ic_over_oracle": -0.097,
+          "passed": true,
+          "per_panel_ic": [
+            -0.01343,
+            -0.02413,
+            -0.00428,
+            -0.00755,
+            -0.0042
+          ],
+          "per_panel_ratio": [
+            -0.107,
+            -0.218,
+            -0.034,
+            -0.097,
+            -0.04
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00945,
+          "max_seed_sd": 0.01613,
+          "median_post_switch_ic_sum_20d": -0.0187,
+          "median_m_effective_rank": 22.79
+        },
+        "LGBM_89D": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": 0.02007,
+          "median_ic_over_oracle": 0.181,
+          "passed": true,
+          "per_panel_ic": [
+            -0.00502,
+            0.02007,
+            0.03592,
+            0.02181,
+            -0.0074
+          ],
+          "per_panel_ratio": [
+            -0.04,
+            0.181,
+            0.286,
+            0.281,
+            -0.07
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00536,
+          "max_seed_sd": 0.00914,
+          "median_post_switch_ic_sum_20d": 0.3818
+        },
+        "LGBM_plus": {
+          "n_pass": 5,
+          "n_panels": 5,
+          "median_ic": 0.07455,
+          "median_ic_over_oracle": 0.62,
+          "passed": true,
+          "per_panel_ic": [
+            0.07455,
+            0.06874,
+            0.09598,
+            0.0821,
+            0.04906
+          ],
+          "per_panel_ratio": [
+            0.595,
+            0.62,
+            0.765,
+            1.059,
+            0.462
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00284,
+          "max_seed_sd": 0.00392,
+          "median_post_switch_ic_sum_20d": 1.8511
+        }
+      }
+    },
+    "W11": {
+      "world_id": "W11",
+      "description": "Shock (40% suspension wave + \u00b130% new board mid-panel)",
+      "generator_sha256": "b47444a05b56f23821b6f9732b20d5988cfee532c89f3932c20693d4486c8eab",
+      "n_panels": 5,
+      "median_oracle_ic": 0.12317,
+      "oracle_ic_per_panel": [
+        0.13415,
+        0.13412,
+        0.0869,
+        0.12112,
+        0.12317
+      ],
+      "arms": {
+        "ADAPT_S": {
+          "n_pass": 4,
+          "n_panels": 5,
+          "median_ic": 0.09172,
+          "median_ic_over_oracle": 0.704,
+          "passed": true,
+          "per_panel_ic": [
+            0.09994,
+            0.1057,
+            0.02858,
+            0.09172,
+            0.0797
+          ],
+          "per_panel_ratio": [
+            0.729,
+            0.835,
+            0.329,
+            0.704,
+            0.702
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00809,
+          "max_seed_sd": 0.01494,
+          "median_m_effective_rank": 26.23
+        },
+        "ADAPT_M": {
+          "n_pass": 3,
+          "n_panels": 5,
+          "median_ic": 0.09582,
+          "median_ic_over_oracle": 0.735,
+          "passed": false,
+          "per_panel_ic": [
+            0.10108,
+            0.10588,
+            0.02757,
+            0.09582,
+            0.07489
+          ],
+          "per_panel_ratio": [
+            0.737,
+            0.836,
+            0.317,
+            0.735,
+            0.66
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            false,
+            true,
+            false
+          ],
+          "median_seed_sd": 0.00969,
+          "max_seed_sd": 0.01306,
+          "median_m_effective_rank": 24.59
+        },
+        "LGBM_89D": {
+          "n_pass": 4,
+          "n_panels": 5,
+          "median_ic": 0.09696,
+          "median_ic_over_oracle": 0.762,
+          "passed": true,
+          "per_panel_ic": [
+            0.10339,
+            0.09696,
+            0.05801,
+            0.09934,
+            0.09126
+          ],
+          "per_panel_ratio": [
+            0.754,
+            0.766,
+            0.667,
+            0.762,
+            0.804
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00273,
+          "max_seed_sd": 0.00404
+        },
+        "LGBM_plus": {
+          "n_pass": 4,
+          "n_panels": 5,
+          "median_ic": 0.10184,
+          "median_ic_over_oracle": 0.784,
+          "passed": true,
+          "per_panel_ic": [
+            0.10425,
+            0.10184,
+            0.05222,
+            0.10563,
+            0.08902
+          ],
+          "per_panel_ratio": [
+            0.76,
+            0.805,
+            0.601,
+            0.811,
+            0.784
+          ],
+          "per_panel_pass": [
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "median_seed_sd": 0.00344,
+          "max_seed_sd": 0.0044
+        }
+      }
+    }
+  }
+}

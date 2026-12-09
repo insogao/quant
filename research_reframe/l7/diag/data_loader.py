@@ -22,6 +22,7 @@ import pandas as pd
 import polars as pl
 
 from ...data.ext_build.cleaning import (
+    BSE_LAUNCH_DATE,
     attach_sw_pit_unified,
     classify_board_expr,
     is_bse_expr,
@@ -67,8 +68,9 @@ def load_truncated_panel(
     start_date: dt.date = PANEL_START_DATE,
     max_date: dt.date = MAX_ALLOWED_DATE,
     include_precomputed_label_for_test: bool = False,
+    panel_path: Path | None = None,
 ) -> pl.DataFrame:
-    """Load `panel.parquet` strictly truncated to `[start_date, max_date]` with recomputed labels,
+    """Load `panel.parquet` (or `panel_path`, e.g. the 2011–2021 hist_oos panel) strictly truncated to `[start_date, max_date]` with recomputed labels,
     causal ST proxy, IPO age, board, and PIT SW-L1.
     """
     assert max_date <= MAX_ALLOWED_DATE, f"Requested max_date {max_date} > {MAX_ALLOWED_DATE}"
@@ -77,8 +79,12 @@ def load_truncated_panel(
         cols.extend(["hold_resid5", "label_end"])
 
     raw = (
-        pl.scan_parquet(PANEL_PATH)
-        .filter((pl.col("date") >= pl.lit(start_date)) & (pl.col("date") <= pl.lit(max_date)))
+        pl.scan_parquet(panel_path if panel_path is not None else PANEL_PATH)
+        .filter(
+            (pl.col("date") >= pl.lit(start_date))
+            & (pl.col("date") <= pl.lit(max_date))
+            & (~(is_bse_expr("symbol") & (pl.col("date") < pl.lit(BSE_LAUNCH_DATE))))
+        )
         .select(cols)
         .collect(engine="streaming")
     )

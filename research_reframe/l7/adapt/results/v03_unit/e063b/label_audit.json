@@ -1,0 +1,83 @@
+{
+ "W1": {
+  "max_abs_rebuild_diff": 1.7386277084696644e-08,
+  "n_days_checked": 364,
+  "n_rows_checked": 31301,
+  "train_last_day_rule": "t < t_split - purge(6) so label_end = t+6 < t_split",
+  "worked_example": {
+   "world": "W1",
+   "panel": 0,
+   "stock_index": 0,
+   "t_index": 415,
+   "t_date": "2019-08-06",
+   "feature_window": [
+    "2018-08-22",
+    "2019-08-06"
+   ],
+   "feature_last_bar": "close of t (g2_daily[t])",
+   "label_window": "open 2019-08-07 -> open 2019-08-14 (5 trading days, entry next open)",
+   "label_end_idx": 421,
+   "raw_open_to_open_logret": 0.088452,
+   "stored_y_demeaned": 0.083373,
+   "day_label_mean_removed": 0.00508,
+   "listnet_z": 1.689,
+   "n_label_stocks_day": 89,
+   "n_context_stocks_day": 94
+  },
+  "listnet": "target = softmax(clamp((y - mean)/std(ddof=1), -4, 4) / 1.0) over loss_mask; pred = log_softmax(mu / 1.0); no per-day scale on mu; mean over days in the accumulation window"
+ },
+ "W3": {
+  "max_abs_rebuild_diff": 2.2486109751973515e-08,
+  "n_days_checked": 364,
+  "n_rows_checked": 31519,
+  "train_last_day_rule": "t < t_split - purge(6) so label_end = t+6 < t_split",
+  "worked_example": {
+   "world": "W3",
+   "panel": 0,
+   "stock_index": 0,
+   "t_index": 415,
+   "t_date": "2019-08-06",
+   "feature_window": [
+    "2018-08-22",
+    "2019-08-06"
+   ],
+   "feature_last_bar": "close of t (g2_daily[t])",
+   "label_window": "open 2019-08-07 -> open 2019-08-14 (5 trading days, entry next open)",
+   "label_end_idx": 421,
+   "raw_open_to_open_logret": 0.070723,
+   "stored_y_demeaned": 0.109628,
+   "day_label_mean_removed": -0.038905,
+   "listnet_z": 2.0601,
+   "n_label_stocks_day": 90,
+   "n_context_stocks_day": 93
+  },
+  "listnet": "target = softmax(clamp((y - mean)/std(ddof=1), -4, 4) / 1.0) over loss_mask; pred = log_softmax(mu / 1.0); no per-day scale on mu; mean over days in the accumulation window"
+ },
+ "W8": {
+  "max_abs_rebuild_diff": 2.179011349134896e-08,
+  "n_days_checked": 364,
+  "n_rows_checked": 31554,
+  "train_last_day_rule": "t < t_split - purge(6) so label_end = t+6 < t_split",
+  "worked_example": {
+   "world": "W8",
+   "panel": 0,
+   "stock_index": 0,
+   "t_index": 415,
+   "t_date": "2019-08-06",
+   "feature_window": [
+    "2018-08-22",
+    "2019-08-06"
+   ],
+   "feature_last_bar": "close of t (g2_daily[t])",
+   "label_window": "open 2019-08-07 -> open 2019-08-14 (5 trading days, entry next open)",
+   "label_end_idx": 421,
+   "raw_open_to_open_logret": 0.018429,
+   "stored_y_demeaned": 0.019554,
+   "day_label_mean_removed": -0.001126,
+   "listnet_z": 0.384,
+   "n_label_stocks_day": 95,
+   "n_context_stocks_day": 96
+  },
+  "listnet": "target = softmax(clamp((y - mean)/std(ddof=1), -4, 4) / 1.0) over loss_mask; pred = log_softmax(mu / 1.0); no per-day scale on mu; mean over days in the accumulation window"
+ }
+}

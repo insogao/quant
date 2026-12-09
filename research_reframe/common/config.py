@@ -13,6 +13,7 @@ from pathlib import Path
 
 import polars as pl
 import psutil
+from research_reframe.common.paths import quant_root as _quant_root
 
 # ---------------------------------------------------------------------------
 # Hard data boundaries (never read >= 2025-01-01 or >= 2026-10-01)
@@ -59,7 +60,7 @@ MIN_FREE_RAM_GIB: float = 6.0
 # ---------------------------------------------------------------------------
 # Canonical repository paths
 # ---------------------------------------------------------------------------
-QUANT_ROOT: Path = Path(r"D:\quant")
+QUANT_ROOT: Path = _quant_root()  # QUANT_DATA_ROOT env var, default D:\quant (common/paths.py)
 REFRAME_ROOT: Path = QUANT_ROOT / "research_reframe"
 DATA_DIR: Path = REFRAME_ROOT / "data"
 CACHE_DIR: Path = DATA_DIR / "cache"

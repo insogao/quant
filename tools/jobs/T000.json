@@ -1,0 +1,51 @@
+{
+ "job_id": "T000",
+ "idea": "I068",
+ "name": "launcher self-test (gate + trivial command)",
+ "prereg_path": "research_reframe/l7/stale/PREREG_STALE.md",
+ "prereg_sha256": "bc09a70d5eafda75530e31ffe594eaca1c04f0432dfe308d7afedf754830be03",
+ "inputs": {
+  "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": "",
+  "research_reframe/data/hist_oos/cache/x_raw_2011_2021.npy": "",
+  "research_reframe/data/hist_oos/preds/L1_expanding_M_hist.parquet": "",
+  "research_reframe/data/hist_oos/preds/L1_folds.json": ""
+ },
+ "code_paths": [
+  "research_reframe/common/paths.py",
+  "research_reframe/common/config.py",
+  "research_reframe/common/walkforward.py",
+  "research_reframe/l7/stale/"
+ ],
+ "gate_tests": {
+  "paths": [
+   "research_reframe/l7/stale/test_stale.py"
+  ],
+  "expect_passed": 7,
+  "local_only": []
+ },
+ "command": "python -c \"import pathlib,sys; p=pathlib.Path(sys.argv[1]); p.mkdir(parents=True,exist_ok=True); (p/'ok.txt').write_text('ok')\" {OUT_DIR}",
+ "env": {
+  "STALE_THREADS": 4,
+  "POLARS_MAX_THREADS": 4,
+  "OMP_NUM_THREADS": 4,
+  "OPENBLAS_NUM_THREADS": 1,
+  "MKL_NUM_THREADS": 1
+ },
+ "shards": null,
+ "collect": null,
+ "collect_note": "study_stale has no aggregate-only mode; sharded runs need one (asked implementer). Current E057 runs unsharded.",
+ "outputs": {
+  "keep": [
+   "*"
+  ],
+  "drop": [],
+  "local_dir": "tools/kaggle/selftest"
+ },
+ "resources": {
+  "ram_gib_peak": null,
+  "runtime_min_expected": null,
+  "platform": "kaggle_cpu",
+  "workers": 1
+ },
+ "kaggle_kernel": "quant-t000"
+}

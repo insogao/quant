@@ -1,0 +1,13 @@
+{
+ "variant": "A1_canonical",
+ "n_days": 2188,
+ "annual_turnover": 17.756,
+ "total_fee": 4067489.08,
+ "n_trades": 14317,
+ "n_stale": 84,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 4.423782229423523e-09,
+ "span": "discovery",
+ "sec": 3.39
+}

@@ -1,0 +1,13 @@
+{
+ "variant": "S08_n2_only",
+ "n_days": 2188,
+ "annual_turnover": 11.697,
+ "total_fee": 3348698.3,
+ "n_trades": 11012,
+ "n_stale": 88,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 6.792106432840228e-09,
+ "span": "discovery",
+ "sec": 8.78
+}

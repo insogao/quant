@@ -12,6 +12,7 @@ from typing import Any
 
 import polars as pl
 import psutil
+from research_reframe.common.paths import quant_root as _quant_root
 
 
 def tree_rss_gib() -> float:
@@ -48,7 +49,7 @@ V3_TRAIN_BETA_RANK: float = 0.19904352940112677
 MAX_RSS_GIB: float = 5.0
 
 # Paths
-QUANT_ROOT: Path = Path(r"D:\quant")
+QUANT_ROOT: Path = _quant_root()  # QUANT_DATA_ROOT env var, default D:\quant (common/paths.py)
 REFRAME_ROOT: Path = QUANT_ROOT / "research_reframe"
 DATA_DIR: Path = REFRAME_ROOT / "data"
 DIAG_DIR: Path = REFRAME_ROOT / "l7" / "diag"

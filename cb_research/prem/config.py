@@ -10,8 +10,9 @@ from pathlib import Path
 from typing import Any
 
 import psutil
+from research_reframe.common.paths import quant_root as _quant_root
 
-QUANT_ROOT = Path(r"D:\quant")
+QUANT_ROOT = _quant_root()  # QUANT_DATA_ROOT env var, default D:\quant (common/paths.py)
 CB_RESEARCH_ROOT = QUANT_ROOT / "cb_research"
 PREM_ROOT = CB_RESEARCH_ROOT / "prem"
 PREM_OUT = PREM_ROOT / "output"

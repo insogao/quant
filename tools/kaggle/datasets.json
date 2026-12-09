@@ -1,0 +1,238 @@
+{
+ "legacy-histx-e056-mirror": {
+  "built": "2026-12-08T11:38:45",
+  "dataset": "legacy-histx-e056-mirror",
+  "files": {
+   "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.meta.json": {
+    "file": "panel_trunc_2024-12-31_2f47f427f8ef.meta.json",
+    "sha256": "42129805661d5dba38d4d447d0f82d8720ea1eac4792dac41cefb59bc7f43cde",
+    "size": 498
+   },
+   "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.parquet": {
+    "file": "panel_trunc_2024-12-31_2f47f427f8ef.parquet",
+    "sha256": "41d82359a5bfd6490308cfba457363ba79531f03fb1de54d8c1903f46e8e78ce",
+    "size": 398793452
+   },
+   "research_reframe/data/hist_oos/panel_2011_2021.parquet": {
+    "file": "panel_2011_2021.parquet",
+    "sha256": "11c5611c428f4e0a702b87e2177718c47ef4524d124a1145182799583b236c9f",
+    "size": 1092888061
+   },
+   "research_reframe/data/hist_oos/preds/L1_expanding_M_hist.parquet": {
+    "file": "L1_expanding_M_hist.parquet",
+    "sha256": "811c914bc894191ddfcf5a252fbc2d1eb619249cb2e560b7ad5b08c4f79c1f41",
+    "size": 26051816
+   },
+   "research_reframe/l7/histx/cache/vwap_1455_2013_2024.parquet": {
+    "file": "vwap_1455_2013_2024.parquet",
+    "sha256": "94ab31ca712804132c18c60ba39022b776f98b54afdf1991a463908f710b5d1a",
+    "size": 68901396
+   },
+   "research_reframe/l7/ind1/results/m5_vwap_2020_2021.parquet": {
+    "file": "m5_vwap_2020_2021.parquet",
+    "sha256": "a882148297293ac7380429dcabf6c0bd3c8f7f17045ffcf0bb996f58222641ac",
+    "size": 24499250
+   },
+   "research_reframe/l7/ind1/results/open_auction_2022_2024.parquet": {
+    "file": "open_auction_2022_2024.parquet",
+    "sha256": "e423bb1319a0d10e962d6be8cd5aace972617b3809fcdbab4ec490e1b0e2276d",
+    "size": 76135770
+   },
+   "research_reframe/l7/nnopt/results/preds/L1_expanding_M.parquet": {
+    "file": "L1_expanding_M.parquet",
+    "sha256": "45c65df8d583ef5c43842fe11affec009f8304463b43f4b1a7817424f556557b",
+    "size": 14204444
+   },
+   "research_reframe/l7/rearview/results/i060b_flags_2013_2024.parquet": {
+    "file": "i060b_flags_2013_2024.parquet",
+    "sha256": "07fb650a502907f90c773969c646b01c29bf5db9f86c75947ce947b973bccdeb",
+    "size": 9641452
+   },
+   "research_reframe/l7/rearview/results/m5_vwap_2013_2019.parquet": {
+    "file": "m5_vwap_2013_2019.parquet",
+    "sha256": "ed71c58451197480fa5bd6d41911e79d8491dd0172692bb57493dc235fa5aaf2",
+    "size": 17860577
+   }
+  },
+  "kaggle_id": "insoga/histx-e056-mirror",
+  "note": "registered pre-existing dataset; files located by name and sha256-verified in the kernel"
+ },
+ "quant-hist-x": {
+  "built": "2026-12-08T11:39:07",
+  "dataset": "quant-hist-x",
+  "files": {
+   "research_reframe/data/hist_oos/cache/labels_2011_2021.parquet": {
+    "file": "labels_2011_2021.parquet",
+    "sha256": "96f8648928c6919d0b979bdc9d7d75c89b759a68a30082d7ba16f80dcf5efa69",
+    "size": 715771678
+   },
+   "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": {
+    "file": "meta_2011_2021.parquet",
+    "sha256": "d5082801b63459aab647655505e91974eb2e30d8d3acf91acdc815aa19f53241",
+    "size": 245882239
+   },
+   "research_reframe/data/hist_oos/cache/mkt_state_2011_2021.parquet": {
+    "file": "mkt_state_2011_2021.parquet",
+    "sha256": "57fbc610df46aef9dba11aa49c0672887a778f2ace3a7c7e05238e04c09c0372",
+    "size": 66064
+   },
+   "research_reframe/data/hist_oos/cache/x_raw_2011_2021.npy": {
+    "file": "x_raw_2011_2021.npy",
+    "sha256": "1e15912755293013c9f03c8d61421d68fd8b61a5ee597b617766b71f0b333c53",
+    "size": 2911616616
+   }
+  },
+  "kaggle_id": "insoga/hist-oos-k3-data",
+  "note": "registered pre-existing dataset; files located by name and sha256-verified in the kernel"
+ },
+ "quant-histx-cache": {
+  "built": "2026-12-08T11:42:43",
+  "dataset": "quant-histx-cache",
+  "files": {
+   "research_reframe/l7/histx/cache/vwap_1455_2013_2024.parquet": {
+    "file": "vwap_1455_2013_2024.parquet",
+    "sha256": "94ab31ca712804132c18c60ba39022b776f98b54afdf1991a463908f710b5d1a",
+    "size": 68901396
+   },
+   "research_reframe/l7/ind1/results/m5_vwap_2020_2021.parquet": {
+    "file": "m5_vwap_2020_2021.parquet",
+    "sha256": "a882148297293ac7380429dcabf6c0bd3c8f7f17045ffcf0bb996f58222641ac",
+    "size": 24499250
+   },
+   "research_reframe/l7/ind1/results/open_auction_2022_2024.parquet": {
+    "file": "open_auction_2022_2024.parquet",
+    "sha256": "e423bb1319a0d10e962d6be8cd5aace972617b3809fcdbab4ec490e1b0e2276d",
+    "size": 76135770
+   },
+   "research_reframe/l7/rearview/results/i060b_flags_2013_2024.parquet": {
+    "file": "i060b_flags_2013_2024.parquet",
+    "sha256": "07fb650a502907f90c773969c646b01c29bf5db9f86c75947ce947b973bccdeb",
+    "size": 9641452
+   },
+   "research_reframe/l7/rearview/results/m5_vwap_2013_2019.parquet": {
+    "file": "m5_vwap_2013_2019.parquet",
+    "sha256": "ed71c58451197480fa5bd6d41911e79d8491dd0172692bb57493dc235fa5aaf2",
+    "size": 17860577
+   }
+  },
+  "kaggle_id": "insoga/quant-histx-cache",
+  "uploaded": "2026-12-08T11:49:30"
+ },
+ "quant-intrat-cache": {
+  "built": "2026-12-08T11:38:50",
+  "dataset": "quant-intrat-cache",
+  "files": {
+   "research_reframe/l7/intrat/cache/cache_audit.json": {
+    "file": "cache_audit.json",
+    "sha256": "463b8c0213809cc43309b8dcf1aea718fe19e158a4c84c538b65933ef1bd382f",
+    "size": 5499
+   },
+   "research_reframe/l7/intrat/cache/intrat_2011_2021.parquet": {
+    "file": "intrat_2011_2021.parquet",
+    "sha256": "e821915bf47553f90065a5957c87a32d3b377be0693d116c222acbe3333ff118",
+    "size": 3755585663
+   },
+   "research_reframe/l7/intrat/cache/intrat_2022_2024.parquet": {
+    "file": "intrat_2022_2024.parquet",
+    "sha256": "5e548652d578621ff3eb8a650ff5d8ba2ebc58f2890fc32eb90cfc6cb6d0ead0",
+    "size": 1789125619
+   }
+  },
+  "kaggle_id": "insoga/quant-intrat-cache",
+  "uploaded": "2026-12-08"
+ },
+ "quant-noise-cache": {
+  "built": "2026-12-08T14:24:33",
+  "dataset": "quant-noise-cache",
+  "files": {
+   "research_reframe/l7/nnopt/cache/meta_2020_2024.parquet": {
+    "file": "meta_2020_2024.parquet",
+    "sha256": "f43a9243809de09f9467d27a1faa32fc1223db0e68cecd08d8076aa1a2e0f1ed",
+    "size": 175598986
+   },
+   "research_reframe/l7/nnopt/cache/x_raw_2020_2024.npy": {
+    "file": "x_raw_2020_2024.npy",
+    "sha256": "796735ffb157a6557b08b2798df471eda1ca610eef463cfea0c39efac3973937",
+    "size": 2049449052
+   },
+   "research_reframe/l7/noise/cache/mkt_state_2011_2024.parquet": {
+    "file": "mkt_state_2011_2024.parquet",
+    "sha256": "1af2b93f23b9fbf58d608971ca792eb921430adf09f31dbbca7e5fbc0270a679",
+    "size": 83458
+   },
+   "research_reframe/l7/noise/cache/x_block_d_2011_2024.npy": {
+    "file": "x_block_d_2011_2024.npy",
+    "sha256": "c3396ffb82868b863ce35d83864b962a72b30e475c62deefbe9a3b72a33b1ec6",
+    "size": 857445752
+   }
+  },
+  "kaggle_id": "insoga/quant-noise-cache",
+  "uploaded": "2026-12-08T14:40:10"
+ },
+ "quant-panels": {
+  "built": "2026-12-08T11:49:32",
+  "dataset": "quant-panels",
+  "files": {
+   "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.meta.json": {
+    "file": "panel_trunc_2024-12-31_2f47f427f8ef.meta.json",
+    "sha256": "42129805661d5dba38d4d447d0f82d8720ea1eac4792dac41cefb59bc7f43cde",
+    "size": 498
+   },
+   "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.parquet": {
+    "file": "panel_trunc_2024-12-31_2f47f427f8ef.parquet",
+    "sha256": "41d82359a5bfd6490308cfba457363ba79531f03fb1de54d8c1903f46e8e78ce",
+    "size": 398793452
+   },
+   "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": {
+    "file": "meta_2011_2021.parquet",
+    "sha256": "d5082801b63459aab647655505e91974eb2e30d8d3acf91acdc815aa19f53241",
+    "size": 245882239
+   },
+   "research_reframe/data/hist_oos/cache/mkt_state_2011_2021.parquet": {
+    "file": "mkt_state_2011_2021.parquet",
+    "sha256": "57fbc610df46aef9dba11aa49c0672887a778f2ace3a7c7e05238e04c09c0372",
+    "size": 66064
+   },
+   "research_reframe/data/hist_oos/panel_2011_2021.parquet": {
+    "file": "panel_2011_2021.parquet",
+    "sha256": "11c5611c428f4e0a702b87e2177718c47ef4524d124a1145182799583b236c9f",
+    "size": 1092888061
+   }
+  },
+  "kaggle_id": "insoga/quant-panels",
+  "uploaded": "2026-12-08T12:12:34"
+ },
+ "quant-preds": {
+  "built": "2026-12-08T11:39:12",
+  "dataset": "quant-preds",
+  "files": {
+   "research_reframe/data/hist_oos/preds/L1_expanding_M_hist.parquet": {
+    "file": "L1_expanding_M_hist.parquet",
+    "sha256": "811c914bc894191ddfcf5a252fbc2d1eb619249cb2e560b7ad5b08c4f79c1f41",
+    "size": 26051816
+   },
+   "research_reframe/data/hist_oos/preds/L1_folds.json": {
+    "file": "L1_folds.json",
+    "sha256": "3c4361836007351d3964eb6137d3710928aec99daa171616dd53d49793e3073f",
+    "size": 5090
+   },
+   "research_reframe/data/hist_oos/preds/N2_expanding_M_hist.parquet": {
+    "file": "N2_expanding_M_hist.parquet",
+    "sha256": "92fc40c5dcb998cf638c8c595889685283c487d9f6e9bbcfc17016b2ff411b97",
+    "size": 26802230
+   },
+   "research_reframe/data/hist_oos/preds/N2_folds_l4.json": {
+    "file": "N2_folds_l4.json",
+    "sha256": "16949f55bae810ed7fec6df0dedf9cfd7497f51297e598f67b9c3b6fb0f40cee",
+    "size": 483
+   },
+   "research_reframe/l7/nnopt/results/preds/L1_expanding_M.parquet": {
+    "file": "L1_expanding_M.parquet",
+    "sha256": "45c65df8d583ef5c43842fe11affec009f8304463b43f4b1a7817424f556557b",
+    "size": 14204444
+   }
+  },
+  "kaggle_id": "insoga/quant-preds",
+  "uploaded": "2026-12-08T11:42:42"
+ }
+}

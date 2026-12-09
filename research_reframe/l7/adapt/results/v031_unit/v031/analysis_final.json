@@ -1,0 +1,277 @@
+{
+ "v031_A": {
+  "name": "v031_A",
+  "U1": {
+   "W1": {
+    "n": 5,
+    "ratio": 0.7775,
+    "lgbm89": 0.7153,
+    "rocket_ridge": 0.8179
+   },
+   "W2": {
+    "n": 5,
+    "ratio": 0.872,
+    "lgbm89": 0.8583,
+    "rocket_ridge": 0.8505
+   },
+   "W4": {
+    "n": 5,
+    "ratio": 0.9128,
+    "lgbm89": 0.7934,
+    "rocket_ridge": 0.8043
+   },
+   "pass": true
+  },
+  "U2": {
+   "lean_corr0": 0.1748,
+   "lean_acc_6_10": 0.6667,
+   "postsw20": 1.069,
+   "bayes_sum": 1.4609,
+   "ratio": 0.2593,
+   "lgbm_plus_ratio": 0.4472,
+   "lgbm_plus": {
+    "lean_corr0": 0.6386,
+    "lean_acc_6_10": 0.8,
+    "postsw20": 1.3093,
+    "bayes_sum": 1.4609
+   },
+   "n": 5,
+   "l0_ridge_plain": 0.3499,
+   "l0_ridge_truth": 0.7642,
+   "l0_ridge_bayes": 0.5117,
+   "pass": false,
+   "postsw20_ge_bayes_over_1p5": true
+  },
+  "U2oracle_truth": {
+   "ratio": 0.768,
+   "n": 5
+  },
+  "U2oracle_bayes": {
+   "ratio": 0.5274,
+   "n": 5
+  },
+  "U3": {
+   "U3A": {
+    "n": 5,
+    "ratio": 0.2677,
+    "lgbm89": 0.2731,
+    "l0_ridge_gather": 0.6117,
+    "leader_r2_c_t": NaN,
+    "leader_r2_c_tilde": -0.2333,
+    "slots": {
+     "static_partition_r2": NaN,
+     "assignment_turnover_l1": NaN,
+     "active_slot_perplexity": NaN,
+     "slot_entropy_stocks": NaN,
+     "tau": NaN
+    }
+   },
+   "U3B": {
+    "n": 5,
+    "ratio": 0.1022,
+    "lgbm89": 0.2731,
+    "l0_ridge_gather": 0.6093,
+    "leader_r2_c_t": 0.0324,
+    "leader_r2_c_tilde": 0.0324,
+    "slots": {
+     "static_partition_r2": 0.7026,
+     "assignment_turnover_l1": 0.0608,
+     "active_slot_perplexity": 7.6894,
+     "slot_entropy_stocks": 0.9952,
+     "tau": 0.4323
+    }
+   },
+   "U3C": {
+    "n": 5,
+    "ratio": 0.3165,
+    "lgbm89": 0.2731,
+    "l0_ridge_gather": 0.6095,
+    "leader_r2_c_t": -0.1041,
+    "leader_r2_c_tilde": -0.2335,
+    "slots": {
+     "static_partition_r2": 0.6134,
+     "assignment_turnover_l1": 0.0595,
+     "active_slot_perplexity": 7.5933,
+     "slot_entropy_stocks": 0.9965,
+     "tau": 0.4332
+    }
+   },
+   "pass_C": true,
+   "pass_B": false,
+   "pass_A": false,
+   "pass": false,
+   "predeclared_drop_compressor": false
+  },
+  "U4": {
+   "W0": {
+    "n": 5,
+    "n_pass": 5,
+    "median_ic": 0.0011,
+    "l0_ridge_ic": 0.0068,
+    "pass": true
+   },
+   "W7v2": {
+    "n": 5,
+    "n_pass": 5,
+    "median_ic": 0.0027,
+    "l0_ridge_ic": 0.0009,
+    "pass": true
+   },
+   "pass": true
+  },
+  "U5": {
+   "n": 5,
+   "ratio": 0.8878,
+   "lgbm89": 0.7414,
+   "l0_ridge_g3": 0.7528,
+   "pass": true
+  },
+  "n_checks_passed": 3,
+  "median_ratio_U1_U3": 0.7775
+ },
+ "v031_B": {
+  "name": "v031_B",
+  "U1": {
+   "W1": {
+    "n": 5,
+    "ratio": 0.271,
+    "lgbm89": 0.7153,
+    "rocket_ridge": 0.7941
+   },
+   "W2": {
+    "n": 5,
+    "ratio": 0.6669,
+    "lgbm89": 0.8583,
+    "rocket_ridge": 0.8409
+   },
+   "W4": {
+    "n": 5,
+    "ratio": 0.6561,
+    "lgbm89": 0.7934,
+    "rocket_ridge": 0.785
+   },
+   "pass": false
+  },
+  "U2": {
+   "lean_corr0": 0.4058,
+   "lean_acc_6_10": 0.6,
+   "postsw20": -0.1362,
+   "bayes_sum": 1.4609,
+   "ratio": 0.0997,
+   "lgbm_plus_ratio": 0.4472,
+   "lgbm_plus": {
+    "lean_corr0": 0.6386,
+    "lean_acc_6_10": 0.8,
+    "postsw20": 1.3093,
+    "bayes_sum": 1.4609
+   },
+   "n": 5,
+   "l0_ridge_plain": 0.3463,
+   "l0_ridge_truth": 0.7612,
+   "l0_ridge_bayes": 0.5127,
+   "pass": false,
+   "postsw20_ge_bayes_over_1p5": false
+  },
+  "U2oracle_truth": {
+   "ratio": 0.4687,
+   "n": 5
+  },
+  "U2oracle_bayes": {
+   "ratio": 0.3505,
+   "n": 5
+  },
+  "U3": {
+   "U3A": {
+    "n": 5,
+    "ratio": 0.2506,
+    "lgbm89": 0.2731,
+    "l0_ridge_gather": 0.6303,
+    "leader_r2_c_t": NaN,
+    "leader_r2_c_tilde": -0.1562,
+    "slots": {
+     "static_partition_r2": NaN,
+     "assignment_turnover_l1": NaN,
+     "active_slot_perplexity": NaN,
+     "slot_entropy_stocks": NaN,
+     "tau": NaN
+    }
+   },
+   "U3B": {
+    "n": 5,
+    "ratio": -0.0256,
+    "lgbm89": 0.2731,
+    "l0_ridge_gather": 0.6357,
+    "leader_r2_c_t": -0.1307,
+    "leader_r2_c_tilde": -0.1307,
+    "slots": {
+     "static_partition_r2": 0.3986,
+     "assignment_turnover_l1": 0.2989,
+     "active_slot_perplexity": 4.7333,
+     "slot_entropy_stocks": 0.7028,
+     "tau": 0.3353
+    }
+   },
+   "U3C": {
+    "n": 5,
+    "ratio": 0.1172,
+    "lgbm89": 0.2731,
+    "l0_ridge_gather": 0.6195,
+    "leader_r2_c_t": -0.2354,
+    "leader_r2_c_tilde": -0.3536,
+    "slots": {
+     "static_partition_r2": 0.4092,
+     "assignment_turnover_l1": 0.3265,
+     "active_slot_perplexity": 4.9094,
+     "slot_entropy_stocks": 0.687,
+     "tau": 0.335
+    }
+   },
+   "pass_C": false,
+   "pass_B": false,
+   "pass_A": false,
+   "pass": false,
+   "predeclared_drop_compressor": false
+  },
+  "U4": {
+   "W0": {
+    "n": 5,
+    "n_pass": 5,
+    "median_ic": 0.0092,
+    "l0_ridge_ic": 0.0037,
+    "pass": true
+   },
+   "W7v2": {
+    "n": 5,
+    "n_pass": 4,
+    "median_ic": 0.0067,
+    "l0_ridge_ic": 0.0032,
+    "pass": true
+   },
+   "pass": true
+  },
+  "U5": {
+   "n": 5,
+   "ratio": 0.6762,
+   "lgbm89": 0.7414,
+   "l0_ridge_g3": 0.7331,
+   "pass": true
+  },
+  "n_checks_passed": 2,
+  "median_ratio_U1_U3": 0.271
+ },
+ "_selection": {
+  "rule": "n_checks_passed desc, then median IC/oracle over U1-U3 desc",
+  "order": [
+   [
+    "v031_A",
+    3,
+    0.7775
+   ],
+   [
+    "v031_B",
+    2,
+    0.271
+   ]
+  ]
+ }
+}

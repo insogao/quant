@@ -1,0 +1,13 @@
+{
+ "variant": "S01_k20",
+ "n_days": 2188,
+ "annual_turnover": 24.734,
+ "total_fee": 5281770.53,
+ "n_trades": 17513,
+ "n_stale": 82,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 6.177288014441729e-09,
+ "span": "discovery",
+ "sec": 3.88
+}

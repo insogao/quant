@@ -1,0 +1,13 @@
+{
+ "variant": "S14_cap300k",
+ "n_days": 2188,
+ "annual_turnover": 16.451,
+ "total_fee": 704965.5,
+ "n_trades": 13489,
+ "n_stale": 90,
+ "n_topups": 0,
+ "n_topup_losers": 0,
+ "max_identity": 9.66110746958293e-10,
+ "span": "discovery",
+ "sec": 3.47
+}

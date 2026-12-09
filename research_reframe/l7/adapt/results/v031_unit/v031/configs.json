@@ -1,0 +1,105 @@
+[
+ {
+  "name": "v031_A",
+  "arch": {
+   "loss": "mse"
+  },
+  "hp": {
+   "weight_decay": 0.0001
+  },
+  "config_hash": "7d439c65c6276c59",
+  "arch_full": {
+   "rung": "S",
+   "head": "bilinear",
+   "gather": "on",
+   "filterbank": "on",
+   "compressor": "slotcomp",
+   "ctx_skip": "on",
+   "rank_r": 8,
+   "n_exp_filters": 24,
+   "n_short_filters": 8,
+   "short_taps": 10,
+   "fb_mlp_dropout": 0.1,
+   "skip_dim": 32,
+   "gather_dim": 16,
+   "tau_init": 0.5,
+   "film_c_dropout": 0.2,
+   "use_g3": true,
+   "stock_only": false,
+   "ctx_override_dim": 0,
+   "h_skip": "off",
+   "g2_patch": "on",
+   "loss": "mse"
+  },
+  "hp_full": {
+   "epochs_g2_pre": 3,
+   "epochs_g3_pre": 3,
+   "epochs_fusion": 6,
+   "lr": 0.001,
+   "fusion_encoder_lr_mult": 0.25,
+   "weight_decay": 0.0001,
+   "ema_decay": 0.9,
+   "accum_days": 4,
+   "pretrain_batch_days": 8,
+   "finetune_steps": 10,
+   "finetune_lr": 0.0006,
+   "finetune_window_days": 30,
+   "monthly_step_days": 20,
+   "purge_days": 6,
+   "grad_clip": 1.0
+  }
+ },
+ {
+  "name": "v031_B",
+  "arch": {
+   "h_skip": "on",
+   "loss": "mse"
+  },
+  "hp": {
+   "weight_decay": 0.0001,
+   "epochs_fusion": 30,
+   "ema_decay": 0.0
+  },
+  "config_hash": "8397408db98aaffa",
+  "arch_full": {
+   "rung": "S",
+   "head": "bilinear",
+   "gather": "on",
+   "filterbank": "on",
+   "compressor": "slotcomp",
+   "ctx_skip": "on",
+   "rank_r": 8,
+   "n_exp_filters": 24,
+   "n_short_filters": 8,
+   "short_taps": 10,
+   "fb_mlp_dropout": 0.1,
+   "skip_dim": 32,
+   "gather_dim": 16,
+   "tau_init": 0.5,
+   "film_c_dropout": 0.2,
+   "use_g3": true,
+   "stock_only": false,
+   "ctx_override_dim": 0,
+   "h_skip": "on",
+   "g2_patch": "on",
+   "loss": "mse"
+  },
+  "hp_full": {
+   "epochs_g2_pre": 3,
+   "epochs_g3_pre": 3,
+   "epochs_fusion": 30,
+   "lr": 0.001,
+   "fusion_encoder_lr_mult": 0.25,
+   "weight_decay": 0.0001,
+   "ema_decay": 0.0,
+   "accum_days": 4,
+   "pretrain_batch_days": 8,
+   "finetune_steps": 10,
+   "finetune_lr": 0.0006,
+   "finetune_window_days": 30,
+   "monthly_step_days": 20,
+   "purge_days": 6,
+   "grad_clip": 1.0
+  }
+ }
+]

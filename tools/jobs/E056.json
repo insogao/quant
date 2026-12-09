@@ -1,0 +1,74 @@
+{
+ "job_id": "E056",
+ "idea": "I061+I057",
+ "name": "HISTX exit overlay + universe filters on 2013-2021 OOS",
+ "prereg_path": "research_reframe/l7/histx/PREREG_HISTX.md",
+ "prereg_sha256": "318d8ef80c115849ec6b114d4c9b196566760993cb56b38ec8ec2e3ab0a0e2fc",
+ "inputs": {
+  "research_reframe/data/hist_oos/panel_2011_2021.parquet": "",
+  "research_reframe/data/hist_oos/preds/L1_expanding_M_hist.parquet": "",
+  "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.parquet": "",
+  "research_reframe/data/cache/panel_trunc_2024-12-31_2f47f427f8ef.meta.json": "",
+  "research_reframe/l7/nnopt/results/preds/L1_expanding_M.parquet": "",
+  "research_reframe/l7/rearview/results/m5_vwap_2013_2019.parquet": "",
+  "research_reframe/l7/ind1/results/m5_vwap_2020_2021.parquet": "",
+  "research_reframe/l7/ind1/results/open_auction_2022_2024.parquet": "",
+  "research_reframe/l7/rearview/results/i060b_flags_2013_2024.parquet": "",
+  "research_reframe/l7/histx/cache/vwap_1455_2013_2024.parquet": ""
+ },
+ "inputs_note": "index_daily 2018-08 partition was ALSO read in the original E056 launch (mirror-filtered to <2025 rows); study filters <= 2024 itself. Add a quant-index dataset if rerun.",
+ "code_paths": [
+  "research_reframe/common/",
+  "research_reframe/decision_v2.py",
+  "research_reframe/decision_v3.py",
+  "research_reframe/dataset.py",
+  "research_reframe/l7/histx/",
+  "research_reframe/l7/rearview/stats_utils.py"
+ ],
+ "gate_tests": {
+  "paths": [
+   "research_reframe/l7/histx/test_histx.py",
+   "research_reframe/common/test_exec_v2.py"
+  ],
+  "expect_passed": 13,
+  "local_only": [
+   "research_reframe/common/test_exec_v2.py::test_truncated_panel_drops_pre_launch_neeq_bse_rows",
+   "research_reframe/common/test_exec_v2.py::test_exec_v2_ledger_legacy_parity_and_v2_presets"
+  ],
+  "local_note": "need unfiltered source panel.parquet (>=2025 rows; never leaves the box); 15/15 passed locally 2026-12-08"
+ },
+ "command": "python -u research_reframe/l7/histx/study_histx.py --output-dir {OUT_DIR} --n-placebo 500 --b-boot 5000 --workers 4",
+ "env": {
+  "HISTX_THREADS": 1,
+  "POLARS_MAX_THREADS": 1,
+  "OMP_NUM_THREADS": 1,
+  "OPENBLAS_NUM_THREADS": 1,
+  "MKL_NUM_THREADS": 1,
+  "NUMEXPR_MAX_THREADS": 1,
+  "HISTX_WORKERS": 4
+ },
+ "outputs": {
+  "keep": [
+   "*"
+  ],
+  "drop": [],
+  "local_dir": "research_reframe/l7/histx/results/e056"
+ },
+ "resources": {
+  "ram_gib_peak": 5.5,
+  "ram_gib_per_worker": 3.5,
+  "ram_gib_local_peak": 3.5,
+  "ram_note": "Observed ~3.5 GiB private RSS per Windows process (os.name!='posix' runs single-process per shard; max 3 concurrent local shards = 10.5 GiB <= 12 GiB). On Linux Kaggle, fork COW shares read-only panel.",
+  "runtime_min_expected": 45,
+  "platform": "kaggle_cpu",
+  "workers": 4
+ },
+ "kaggle_kernel": "quant-e056",
+ "status_note": "currently running as legacy kernel insoga/histx-e056 (pre-template); not relaunched",
+ "code_sha256": {
+  "research_reframe/l7/histx/study_histx.py": "c2c0ab0e2255c443e6017f817ed0d5220e1574a3deaf0ffdb2c288b331ffa81e",
+  "research_reframe/l7/histx/test_histx.py": "2b642301bba11f0d1aee71aed39e160930f8417522d9bbaa7e631a4639d274d3"
+ },
+ "collect": "python -u research_reframe/l7/histx/study_histx.py --output-dir {LOCAL_DIR} --n-placebo 500 --b-boot 5000 --aggregate-only",
+ "sharding_note": "Supports --primaries-only, --placebo-block i/N (0-based), and --aggregate-only. Per-draw-index seeding verified bit-identical to unsharded."
+}

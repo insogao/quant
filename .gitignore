@@ -100,3 +100,15 @@ tools/mirror/stage_*/
 research_reframe/holdout/sealed_*.tsv
 research_reframe/l7/v1_converge/results/**/*profile*.json
 research_reframe/l7/v1_converge/results/**/t4_probe*.json
+# DAYTOKEN = "day token" feature research, not credentials (re-include despite *token* rule)
+!research_reframe/l7/daytoken/
+!research_reframe/l7/daytoken/**
+research_reframe/l7/daytoken/cache/
+research_reframe/l7/daytoken/**/out/
+!research_reframe/l7_design/*DAYTOKEN*
+!research_reframe/l7_design/reviews/*DAYTOKEN*
+research_reframe/l7/daytoken/**/*.parquet
+research_reframe/l7/daytoken/**/*.log
+research_reframe/l7/daytoken/*.log
+research_reframe/l7/daytoken/**/work/
+research_reframe/l7/daytoken/**/__pycache__/

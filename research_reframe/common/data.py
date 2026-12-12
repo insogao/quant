@@ -34,7 +34,7 @@ from ..l7.diag.data_loader import (
     build_diag_market_data,
     load_csi1000_index,
     load_daily_ew_sg0,
-    load_explicit_predictions,
+    load_explicit_predictions as _raw_load_explicit_predictions,
     load_minute_vwap_for_keys,
     load_truncated_panel as _compute_truncated_panel,
     trim_panel_to_work_window,
@@ -48,7 +48,26 @@ from .config import (
     PANEL_START_DATE,
     SW_PIT_PATH,
     assert_max_date_le_2024,
+    forbid_shadow_path,
 )
+
+
+def load_explicit_predictions(
+    max_date: dt.date = MAX_ALLOWED_DATE,
+    *,
+    path: Path | str | None = None,
+) -> pl.DataFrame:
+    """Research prediction loader with shadow-store refusal guard (V1-CONVERGE §6)."""
+    if path is not None:
+        forbid_shadow_path(path)
+        raise ValueError(
+            "load_explicit_predictions() loads only frozen EXPLICIT_PRED_FILES; "
+            f"custom path={path!r} is not supported."
+        )
+    if isinstance(max_date, (str, Path)):
+        forbid_shadow_path(max_date)
+        raise TypeError(f"max_date must be datetime.date, got {type(max_date).__name__}: {max_date!r}")
+    return _raw_load_explicit_predictions(max_date=max_date)
 
 DAILY_EXT_PATH: Path = DATA_DIR / "daily_ext_2011_2019.parquet"
 MARKET_DAILY_PATH: Path = DATA_DIR / "market_daily_2011_2024.parquet"
@@ -74,7 +93,7 @@ __all__ = [
     "load_minute_vwap_for_keys",
 ]
 
-CACHE_SCHEMA_VERSION = "common_trunc_panel_v2_no_prebse"
+CACHE_SCHEMA_VERSION = "common_trunc_panel_v3_n005_master_cutoff"  # v3: per-symbol pre-BSE cutoff (N005)
 OPEN_SG0_SCHEMA_VERSION = "common_open_sg0_ew_v1"
 
 

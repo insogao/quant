@@ -7,7 +7,7 @@ from research_reframe.decision_v2 import Policy, prepare_market, segment_summary
 from research_reframe.benchmark import hac
 from research_reframe.ranking_v2 import daily_ic
 
-watchdog()
+# watchdog() moved under __main__ (L8 2026-12-11): importers (decision_v3.load_tick_engine) must not inherit a 3.9 GiB process killer.
 TICK = 0.01
 BUCKETS = [(0, 3, '<3'), (3, 5, '3-5'), (5, 10, '5-10'), (10, 20, '10-20'), (20, 1e12, '>=20')]
 
@@ -141,4 +141,5 @@ def main():
 
 
 if __name__ == '__main__':
+    watchdog()
     main()

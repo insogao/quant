@@ -1,0 +1,23 @@
+{
+ "stage": "B",
+ "n_tasks": 2720,
+ "sources": [
+  "L1_orig",
+  "L_V1"
+ ],
+ "code_sha16": {
+  "runner.py": "87e02f37e0e6ab2d",
+  "pack.py": "c440426f30a283e4",
+  "exec_v2.py": "15d1b72a14aa2c5e"
+ },
+ "anchor": {
+  "log_growth_pct": 38.35,
+  "mdd_pct": -43.982,
+  "calmar": 1.063,
+  "sharpe": 1.61,
+  "annual_turnover": 7.34
+ },
+ "worker_uss_gib_max": 0.449,
+ "sec_sum": 7794.0599999999995,
+ "leftover_worker_pids": []
+}

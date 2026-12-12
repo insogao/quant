@@ -1,0 +1,72 @@
+{
+  "trunk_params": {
+    "A1_param": 49920,
+    "A1_depth": 52480,
+    "A1_GRU": 49744,
+    "A2": 51008,
+    "A1_bhat": 50496
+  },
+  "generator_sha256": "761bfd4353cc6bd4e10014d962379a498911ff268db2257e72f646e30e8013ec",
+  "arms": {
+    "A1_param": {
+      "arm": "A1_param",
+      "seed": 101,
+      "train_sec": 11.686,
+      "last_loss": 0.990046,
+      "peak_vram_alloc_gib": 0.3518,
+      "peak_vram_reserved_gib": 0.5371,
+      "trunk_params": 49920,
+      "mean_gpu_util_pct": 72.24,
+      "rss_gib": 1.447,
+      "vram_pass_le_5gb": true
+    },
+    "A1_depth": {
+      "arm": "A1_depth",
+      "seed": 101,
+      "train_sec": 69.185,
+      "last_loss": 0.934714,
+      "peak_vram_alloc_gib": 1.7025,
+      "peak_vram_reserved_gib": 1.748,
+      "trunk_params": 52480,
+      "mean_gpu_util_pct": 90.89,
+      "rss_gib": 1.468,
+      "vram_pass_le_5gb": true
+    },
+    "A1_GRU": {
+      "arm": "A1_GRU",
+      "seed": 101,
+      "train_sec": 30.557,
+      "last_loss": 0.973503,
+      "peak_vram_alloc_gib": 1.9236,
+      "peak_vram_reserved_gib": 2.9082,
+      "trunk_params": 49744,
+      "mean_gpu_util_pct": 72.17,
+      "rss_gib": 1.506,
+      "vram_pass_le_5gb": true
+    },
+    "A2": {
+      "arm": "A2",
+      "seed": 101,
+      "train_sec": 84.818,
+      "last_loss": 0.937115,
+      "peak_vram_alloc_gib": 2.2299,
+      "peak_vram_reserved_gib": 2.4004,
+      "trunk_params": 51008,
+      "mean_gpu_util_pct": 88.48,
+      "rss_gib": 1.508,
+      "vram_pass_le_5gb": true
+    },
+    "A1_bhat": {
+      "arm": "A1_bhat",
+      "seed": 101,
+      "train_sec": 11.373,
+      "last_loss": 0.983292,
+      "peak_vram_alloc_gib": 0.3611,
+      "peak_vram_reserved_gib": 0.5176,
+      "trunk_params": 50496,
+      "mean_gpu_util_pct": 77.25,
+      "rss_gib": 1.509,
+      "vram_pass_le_5gb": true
+    }
+  }
+}

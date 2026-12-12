@@ -112,26 +112,29 @@ def test_reproduce_known_v0_v4_cagrs_hac_and_report_formatters() -> None:
     prepared = ledger.prepare_market(panel.select(mkt_cols))
     pred = data.load_explicit_predictions()
 
-    # 1. Reproduce V0 Net (242-day annualisation: +23.89% full, -7.29% ex-2024-09..11) and legacy Gross
+    # 1. Reproduce V0 Net and legacy Gross. Anchors updated 2026-12-12 after N005 (truncated panel cache v3: BSE rows need
+    #    date >= securities_master pre_bse_cutoff_date): Full +24.10%, ex-2024-09..11 -7.11% (242-day annualisation).
+    #    Pre-N005 values (panel v2, kept for reference): Full +23.90% [(1+0.250018)^(242/252)-1], ex -7.29% [(1-0.075833)^(242/252)-1].
     d_v0_net, _, _ = ledger.run_preset("V0", pred, prepared=prepared, costfree=False)
     d_v0_grs, _, _ = ledger.run_preset("V0", pred, prepared=prepared, costfree=True)
     rows_v0 = {r["lens"]: r for r in report.summarize_three_lens_returns(d_v0_net, variant="V0")}
-    assert abs(rows_v0["Full"]["annual_return"] - ((1.0 + 0.250018) ** (242.0 / 252.0) - 1.0)) < 1e-4
-    assert abs(rows_v0["ex-2024-09..11"]["annual_return"] - ((1.0 - 0.075833) ** (242.0 / 252.0) - 1.0)) < 1e-4
+    assert abs(rows_v0["Full"]["annual_return"] - 0.240983) < 1e-4  # N005 / panel v3 (was 0.238997 on panel v2)
+    assert abs(rows_v0["ex-2024-09..11"]["annual_return"] - (-0.071060)) < 1e-4  # N005 / panel v3 (was -0.072936)
     assert np.isfinite(rows_v0["Full"]["cagr_cal"])
     # Per-year rows MUST be actual compounded return prod(1+r)-1, not annualised
     for yr in ("2022", "2023", "2024"):
         assert rows_v0[yr]["is_calendar_year"] is True
         assert abs(rows_v0[yr]["annual_return"] - rows_v0[yr]["cumulative"]) < 1e-12
-    assert abs(stats.compounding_bridge(d_v0_grs["return_"].to_numpy())["cagr"] - 0.437548) < 1e-4
+    assert abs(stats.compounding_bridge(d_v0_grs["return_"].to_numpy())["cagr"] - 0.438945) < 1e-4  # N005 / panel v3 (was 0.437548)
 
     # 2. Reproduce V4 Net (242-day annualisation) and V4 ex-BSE
     d_v4_net, _, _ = ledger.run_preset("V4", pred, prepared=prepared, costfree=False)
     d_v4_exbse, _, _ = ledger.run_preset("V4", pred, prepared=prepared, costfree=False, ex_bse=True)
     rows_v4_list = report.summarize_three_lens_returns(d_v4_net, d_v4_exbse, variant="V4")
     rows_v4 = {r["lens"]: r for r in rows_v4_list}
-    assert abs(rows_v4["Full"]["annual_return"] - ((1.0 + 0.276982) ** (242.0 / 252.0) - 1.0)) < 1e-4
-    assert abs(rows_v4["ex-2024-09..11"]["annual_return"] - ((1.0 - 0.014470) ** (242.0 / 252.0) - 1.0)) < 1e-4
+    # N005 / panel v3 (2026-12-12). Pre-N005: Full (1+0.276982)^(242/252)-1 = 0.264652, ex-EP (1-0.014470)^(242/252)-1 = -0.013900
+    assert abs(rows_v4["Full"]["annual_return"] - 0.263234) < 1e-4
+    assert abs(rows_v4["ex-2024-09..11"]["annual_return"] - (-0.015085)) < 1e-4
     assert abs(rows_v4["ex-BSE"]["annual_return"] - ((1.0 + 0.1061) ** (242.0 / 252.0) - 1.0)) < 5e-4
     assert np.isfinite(rows_v4["Full"]["cagr_cal"]) and np.isfinite(rows_v4["ex-BSE"]["cagr_cal"])
 

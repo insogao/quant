@@ -19,6 +19,29 @@ from .config import (
 from .resources import tree_rss_gib
 
 
+ATTEMPT_KINDS = ("look", "replay")
+
+
+def resolve_attempt_kind(kind: str | None = None) -> str:
+    """Resolve the ledger `kind` (explicit arg > env `QUANT_ATTEMPT_KIND` > "look")."""
+    import os
+
+    k = kind if kind is not None else (os.environ.get("QUANT_ATTEMPT_KIND") or "look")
+    if k not in ATTEMPT_KINDS:
+        raise ValueError(f"attempt kind must be one of {ATTEMPT_KINDS}, got {k!r}")
+    return k
+
+
+def append_attempt_record(record: dict[str, Any], *, kind: str | None = None, path: Path = ATTEMPTS_LOG_PATH) -> dict[str, Any]:
+    """Honest append of a study's own JSON record (no dedup). Adds `kind` unless the record already has one."""
+    rec = dict(record)
+    rec["kind"] = resolve_attempt_kind(kind if kind is not None else rec.get("kind"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, default=str, allow_nan=True, ensure_ascii=False) + "\n")
+    return rec
+
+
 def log_attempt(
     trial_family: str,
     row: dict[str, Any],
@@ -30,10 +53,18 @@ def log_attempt(
     holdout_access: bool = False,
     max_date_read: dt.date | str = MAX_ALLOWED_DATE,
     path: Path = ATTEMPTS_LOG_PATH,
+    kind: str | None = None,
 ) -> dict[str, Any]:
-    """Append a structured audit record to `research_log/attempts.jsonl`."""
+    """Append a structured audit record to `research_log/attempts.jsonl` (always appends, never dedups).
+
+    `kind` (ledger convention, architect 2026-12-11):
+      - "look":   any run whose definition/parameter/data differs from a previously logged run -> counts as a look;
+      - "replay": engineering re-run with identical code + data, purpose = verification only -> NOT a look.
+    Default: env `QUANT_ATTEMPT_KIND` if set, else "look".
+    """
     max_d_str = max_date_read.isoformat() if isinstance(max_date_read, dt.date) else str(max_date_read)
     record: dict[str, Any] = {
+        "kind": resolve_attempt_kind(kind),
         "trial_family": trial_family,
         "scope": trial_family,
         "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(),

@@ -1,0 +1,29 @@
+{
+  "base_t185_s5": {
+    "elapsed_sec": 60.49,
+    "peak_vram_alloc_gib": 0.574,
+    "peak_vram_reserved_gib": 0.9,
+    "rss_gib": 1.84,
+    "config_hash": "7d439c65c6276c59",
+    "mean_gpu_util_pct": 28.88,
+    "vram_pass_le_5gb": true
+  },
+  "heavy_t1200_s5": {
+    "elapsed_sec": 365.47,
+    "peak_vram_alloc_gib": 1.367,
+    "peak_vram_reserved_gib": 1.873,
+    "rss_gib": 1.88,
+    "config_hash": "7d439c65c6276c59",
+    "mean_gpu_util_pct": 31.53,
+    "vram_pass_le_5gb": true
+  },
+  "skip_t185_s60": {
+    "elapsed_sec": 73.62,
+    "peak_vram_alloc_gib": 0.579,
+    "peak_vram_reserved_gib": 0.883,
+    "rss_gib": 1.88,
+    "config_hash": "7d439c65c6276c59",
+    "mean_gpu_util_pct": 29.18,
+    "vram_pass_le_5gb": true
+  }
+}

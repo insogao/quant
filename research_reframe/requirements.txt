@@ -7,3 +7,6 @@ scikit-learn==1.9.1
 lightgbm==4.7.0
 pytest==9.2.0
 tabulate==0.10.0
+statsmodels==0.15.0
+diptest==0.12.0
+matplotlib==3.11.2

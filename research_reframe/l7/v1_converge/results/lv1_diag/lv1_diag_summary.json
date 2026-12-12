@@ -1,0 +1,2072 @@
+{
+  "st_10pct_date": "2026-07-06",
+  "tail_stats": {
+    "n_elig_finite": 11518698,
+    "min": -0.697,
+    "p01": -0.1326,
+    "p99": 0.2031,
+    "p999": 0.5419,
+    "max": 3.2666,
+    "std": 0.06132,
+    "n_gt_0p5": 14151,
+    "n_gt_1p0": 234,
+    "y_rank5_min": -0.5,
+    "y_rank5_max": 0.5,
+    "y_rank5_std": 0.28876
+  },
+  "row_parity": {
+    "n_dates": 726,
+    "orig_eq_lv1_s28_days": 726,
+    "orig_eq_lv1_bag_days": 726,
+    "orig_eq_elig_days": 726,
+    "min_rows_day": 4667,
+    "max_rows_day": 5372,
+    "median_rows_day": 5206.5
+  },
+  "steps": {
+    "S0_L1_orig_2020_89f_M_yrank5": {
+      "ic_all": 0.1158,
+      "ic_2022": 0.12157,
+      "ic_2023": 0.11205,
+      "ic_2024": 0.11374,
+      "p0_log_g": 17.15,
+      "p0_mdd": -24.73,
+      "p0_2022": 9.79,
+      "p0_2023": 20.43,
+      "p0_2024": 21.23,
+      "phase5_mean_log_g": 18.45,
+      "phase5_sd_log_g": 3.55,
+      "phase5_mean_mdd": -22.79,
+      "top30_0603_st_hist": 14,
+      "top30_0603_stock_st": 14,
+      "top30_0603_delist": 5,
+      "top30_0603_chinext": 13,
+      "top30_0603_max_pred": 0.15933,
+      "top30_0603": [
+        {
+          "rank": 1,
+          "symbol": "300020.XSHE",
+          "pred": 0.15933,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 2,
+          "symbol": "300338.XSHE",
+          "pred": 0.15553,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 3,
+          "symbol": "300300.XSHE",
+          "pred": 0.14859,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 4,
+          "symbol": "300506.XSHE",
+          "pred": 0.12701,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 5,
+          "symbol": "300368.XSHE",
+          "pred": 0.11804,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 6,
+          "symbol": "002586.XSHE",
+          "pred": 0.11353,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 7,
+          "symbol": "300125.XSHE",
+          "pred": 0.11244,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 8,
+          "symbol": "002713.XSHE",
+          "pred": 0.11122,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 9,
+          "symbol": "002717.XSHE",
+          "pred": 0.10366,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 10,
+          "symbol": "300163.XSHE",
+          "pred": 0.10106,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 11,
+          "symbol": "300208.XSHE",
+          "pred": 0.10057,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-21"
+        },
+        {
+          "rank": 12,
+          "symbol": "300280.XSHE",
+          "pred": 0.09713,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2025-10-14"
+        },
+        {
+          "rank": 13,
+          "symbol": "603608.XSHG",
+          "pred": 0.09456,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 14,
+          "symbol": "300152.XSHE",
+          "pred": 0.08746,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 15,
+          "symbol": "000851.XSHE",
+          "pred": 0.08655,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-11-11"
+        },
+        {
+          "rank": 16,
+          "symbol": "300536.XSHE",
+          "pred": 0.08341,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 17,
+          "symbol": "688287.XSHG",
+          "pred": 0.08243,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2026-06-10"
+        },
+        {
+          "rank": 18,
+          "symbol": "600234.XSHG",
+          "pred": 0.08145,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 19,
+          "symbol": "603863.XSHG",
+          "pred": 0.07361,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 20,
+          "symbol": "601328.XSHG",
+          "pred": 0.07049,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 21,
+          "symbol": "300246.XSHE",
+          "pred": 0.06984,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 22,
+          "symbol": "000504.XSHE",
+          "pred": 0.06802,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 23,
+          "symbol": "600674.XSHG",
+          "pred": 0.06801,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 24,
+          "symbol": "600900.XSHG",
+          "pred": 0.0658,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 25,
+          "symbol": "601166.XSHG",
+          "pred": 0.06439,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 26,
+          "symbol": "601939.XSHG",
+          "pred": 0.06273,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 27,
+          "symbol": "601187.XSHG",
+          "pred": 0.06135,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 28,
+          "symbol": "600925.XSHG",
+          "pred": 0.06069,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 29,
+          "symbol": "600462.XSHG",
+          "pred": 0.06023,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-21"
+        },
+        {
+          "rank": 30,
+          "symbol": "300287.XSHE",
+          "pred": 0.05952,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        }
+      ]
+    },
+    "S1_E059base_2011_89f_Q_yrank5": {
+      "ic_all": 0.11526,
+      "ic_2022": 0.12077,
+      "ic_2023": 0.10527,
+      "ic_2024": 0.11985,
+      "p0_log_g": 11.27,
+      "p0_mdd": -27.86,
+      "p0_2022": 0.76,
+      "p0_2023": 15.25,
+      "p0_2024": 17.79,
+      "phase5_mean_log_g": 11.56,
+      "phase5_sd_log_g": 0.99,
+      "phase5_mean_mdd": -26.77,
+      "top30_0603_st_hist": 18,
+      "top30_0603_stock_st": 18,
+      "top30_0603_delist": 10,
+      "top30_0603_chinext": 15,
+      "top30_0603_max_pred": 0.14824,
+      "top30_0603": [
+        {
+          "rank": 1,
+          "symbol": "300368.XSHE",
+          "pred": 0.14824,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 2,
+          "symbol": "002717.XSHE",
+          "pred": 0.13981,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 3,
+          "symbol": "300300.XSHE",
+          "pred": 0.1386,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 4,
+          "symbol": "300020.XSHE",
+          "pred": 0.13746,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 5,
+          "symbol": "002713.XSHE",
+          "pred": 0.13602,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 6,
+          "symbol": "688287.XSHG",
+          "pred": 0.12197,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2026-06-10"
+        },
+        {
+          "rank": 7,
+          "symbol": "300506.XSHE",
+          "pred": 0.1199,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 8,
+          "symbol": "300125.XSHE",
+          "pred": 0.11836,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 9,
+          "symbol": "300338.XSHE",
+          "pred": 0.11332,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 10,
+          "symbol": "002586.XSHE",
+          "pred": 0.1107,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 11,
+          "symbol": "300536.XSHE",
+          "pred": 0.10674,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 12,
+          "symbol": "300280.XSHE",
+          "pred": 0.102,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2025-10-14"
+        },
+        {
+          "rank": 13,
+          "symbol": "603608.XSHG",
+          "pred": 0.0974,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 14,
+          "symbol": "300167.XSHE",
+          "pred": 0.09539,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 15,
+          "symbol": "000982.XSHE",
+          "pred": 0.08742,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2024-08-12"
+        },
+        {
+          "rank": 16,
+          "symbol": "300208.XSHE",
+          "pred": 0.08608,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-21"
+        },
+        {
+          "rank": 17,
+          "symbol": "300163.XSHE",
+          "pred": 0.08033,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 18,
+          "symbol": "000851.XSHE",
+          "pred": 0.07544,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-11-11"
+        },
+        {
+          "rank": 19,
+          "symbol": "300152.XSHE",
+          "pred": 0.07289,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 20,
+          "symbol": "300391.XSHE",
+          "pred": 0.0709,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2026-04-13"
+        },
+        {
+          "rank": 21,
+          "symbol": "600112.XSHG",
+          "pred": 0.06904,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2024-08-15"
+        },
+        {
+          "rank": 22,
+          "symbol": "600462.XSHG",
+          "pred": 0.06417,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-21"
+        },
+        {
+          "rank": 23,
+          "symbol": "601166.XSHG",
+          "pred": 0.06264,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 24,
+          "symbol": "000007.XSHE",
+          "pred": 0.06102,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 25,
+          "symbol": "300551.XSHE",
+          "pred": 0.06,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 26,
+          "symbol": "300117.XSHE",
+          "pred": 0.05964,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-04-30"
+        },
+        {
+          "rank": 27,
+          "symbol": "600887.XSHG",
+          "pred": 0.05739,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 28,
+          "symbol": "600926.XSHG",
+          "pred": 0.05711,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 29,
+          "symbol": "920239.XBSE",
+          "pred": 0.05694,
+          "board": "BSE",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 30,
+          "symbol": "000023.XSHE",
+          "pred": 0.0568,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2024-09-02"
+        }
+      ]
+    },
+    "S2_E059test_2011_107f_Q_yrank5": {
+      "ic_all": 0.11733,
+      "ic_2022": 0.12631,
+      "ic_2023": 0.10646,
+      "ic_2024": 0.11927,
+      "p0_log_g": 14.67,
+      "p0_mdd": -31.56,
+      "p0_2022": 17.98,
+      "p0_2023": 17.3,
+      "p0_2024": 8.73,
+      "phase5_mean_log_g": 16.02,
+      "phase5_sd_log_g": 1.71,
+      "phase5_mean_mdd": -32.28,
+      "top30_0603_st_hist": 7,
+      "top30_0603_stock_st": 7,
+      "top30_0603_delist": 2,
+      "top30_0603_chinext": 9,
+      "top30_0603_max_pred": 0.11849,
+      "top30_0603": [
+        {
+          "rank": 1,
+          "symbol": "688287.XSHG",
+          "pred": 0.11849,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2026-06-10"
+        },
+        {
+          "rank": 2,
+          "symbol": "002717.XSHE",
+          "pred": 0.10544,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 3,
+          "symbol": "300300.XSHE",
+          "pred": 0.0992,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 4,
+          "symbol": "300163.XSHE",
+          "pred": 0.09685,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 5,
+          "symbol": "300208.XSHE",
+          "pred": 0.08431,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-21"
+        },
+        {
+          "rank": 6,
+          "symbol": "300338.XSHE",
+          "pred": 0.08002,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 7,
+          "symbol": "688004.XSHG",
+          "pred": 0.06769,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 8,
+          "symbol": "688061.XSHG",
+          "pred": 0.06707,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 9,
+          "symbol": "300287.XSHE",
+          "pred": 0.0662,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 10,
+          "symbol": "688435.XSHG",
+          "pred": 0.06302,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 11,
+          "symbol": "002713.XSHE",
+          "pred": 0.06216,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 12,
+          "symbol": "688328.XSHG",
+          "pred": 0.06211,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 13,
+          "symbol": "688448.XSHG",
+          "pred": 0.06136,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 14,
+          "symbol": "688021.XSHG",
+          "pred": 0.05984,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 15,
+          "symbol": "688118.XSHG",
+          "pred": 0.05966,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 16,
+          "symbol": "002667.XSHE",
+          "pred": 0.05909,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 17,
+          "symbol": "300368.XSHE",
+          "pred": 0.05854,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 18,
+          "symbol": "688458.XSHG",
+          "pred": 0.05734,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 19,
+          "symbol": "601166.XSHG",
+          "pred": 0.05734,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 20,
+          "symbol": "603608.XSHG",
+          "pred": 0.05663,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 21,
+          "symbol": "601187.XSHG",
+          "pred": 0.05657,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 22,
+          "symbol": "688619.XSHG",
+          "pred": 0.05641,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 23,
+          "symbol": "603196.XSHG",
+          "pred": 0.05577,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 24,
+          "symbol": "601311.XSHG",
+          "pred": 0.0555,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 25,
+          "symbol": "002094.XSHE",
+          "pred": 0.05538,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 26,
+          "symbol": "688081.XSHG",
+          "pred": 0.05538,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 27,
+          "symbol": "603359.XSHG",
+          "pred": 0.05521,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 28,
+          "symbol": "300329.XSHE",
+          "pred": 0.05457,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 29,
+          "symbol": "300536.XSHE",
+          "pred": 0.05442,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 30,
+          "symbol": "300417.XSHE",
+          "pred": 0.05376,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        }
+      ]
+    },
+    "S3_2011_107f_f16_sub08_Q_yrank5": {
+      "ic_all": 0.11673,
+      "ic_2022": 0.12579,
+      "ic_2023": 0.10633,
+      "ic_2024": 0.11811,
+      "p0_log_g": 15.27,
+      "p0_mdd": -34.09,
+      "p0_2022": 19.9,
+      "p0_2023": 18.09,
+      "p0_2024": 7.82,
+      "phase5_mean_log_g": 16.28,
+      "phase5_sd_log_g": 3.82,
+      "phase5_mean_mdd": -32.36,
+      "top30_0603_st_hist": 6,
+      "top30_0603_stock_st": 6,
+      "top30_0603_delist": 3,
+      "top30_0603_chinext": 9,
+      "top30_0603_max_pred": 0.10424,
+      "top30_0603": [
+        {
+          "rank": 1,
+          "symbol": "300300.XSHE",
+          "pred": 0.10424,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 2,
+          "symbol": "688287.XSHG",
+          "pred": 0.09268,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2026-06-10"
+        },
+        {
+          "rank": 3,
+          "symbol": "002717.XSHE",
+          "pred": 0.08946,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 4,
+          "symbol": "688061.XSHG",
+          "pred": 0.07444,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 5,
+          "symbol": "300208.XSHE",
+          "pred": 0.07397,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-21"
+        },
+        {
+          "rank": 6,
+          "symbol": "603608.XSHG",
+          "pred": 0.07335,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 7,
+          "symbol": "688021.XSHG",
+          "pred": 0.06746,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 8,
+          "symbol": "300163.XSHE",
+          "pred": 0.06518,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 9,
+          "symbol": "688458.XSHG",
+          "pred": 0.0624,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 10,
+          "symbol": "688081.XSHG",
+          "pred": 0.06199,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 11,
+          "symbol": "688004.XSHG",
+          "pred": 0.06189,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 12,
+          "symbol": "688435.XSHG",
+          "pred": 0.06067,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 13,
+          "symbol": "002667.XSHE",
+          "pred": 0.06035,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 14,
+          "symbol": "688118.XSHG",
+          "pred": 0.05984,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 15,
+          "symbol": "688448.XSHG",
+          "pred": 0.05977,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 16,
+          "symbol": "300536.XSHE",
+          "pred": 0.05933,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 17,
+          "symbol": "601187.XSHG",
+          "pred": 0.05883,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 18,
+          "symbol": "688328.XSHG",
+          "pred": 0.05852,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 19,
+          "symbol": "300333.XSHE",
+          "pred": 0.0584,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 20,
+          "symbol": "601963.XSHG",
+          "pred": 0.05824,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 21,
+          "symbol": "300329.XSHE",
+          "pred": 0.05774,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 22,
+          "symbol": "300338.XSHE",
+          "pred": 0.05743,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 23,
+          "symbol": "688311.XSHG",
+          "pred": 0.05522,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 24,
+          "symbol": "601166.XSHG",
+          "pred": 0.05519,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 25,
+          "symbol": "000608.XSHE",
+          "pred": 0.05495,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 26,
+          "symbol": "300391.XSHE",
+          "pred": 0.05494,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2026-04-13"
+        },
+        {
+          "rank": 27,
+          "symbol": "603949.XSHG",
+          "pred": 0.05471,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 28,
+          "symbol": "601311.XSHG",
+          "pred": 0.0547,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 29,
+          "symbol": "300198.XSHE",
+          "pred": 0.05466,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 30,
+          "symbol": "600000.XSHG",
+          "pred": 0.05443,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        }
+      ]
+    },
+    "S3b_2011_107f_f16_sub08_Q_hold_resid5": {
+      "ic_all": 0.09156,
+      "ic_2022": 0.1027,
+      "ic_2023": 0.07861,
+      "ic_2024": 0.09341,
+      "p0_log_g": 0.31,
+      "p0_mdd": -39.14,
+      "p0_2022": -19.94,
+      "p0_2023": 7.74,
+      "p0_2024": 13.13,
+      "phase5_mean_log_g": -3.58,
+      "phase5_sd_log_g": 2.87,
+      "phase5_mean_mdd": -48.65,
+      "top30_0603_st_hist": 21,
+      "top30_0603_stock_st": 21,
+      "top30_0603_delist": 10,
+      "top30_0603_chinext": 14,
+      "top30_0603_max_pred": 0.07166,
+      "top30_0603": [
+        {
+          "rank": 1,
+          "symbol": "300300.XSHE",
+          "pred": 0.07166,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 2,
+          "symbol": "300125.XSHE",
+          "pred": 0.05398,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 3,
+          "symbol": "300368.XSHE",
+          "pred": 0.05196,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 4,
+          "symbol": "002717.XSHE",
+          "pred": 0.04935,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 5,
+          "symbol": "300208.XSHE",
+          "pred": 0.04758,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-21"
+        },
+        {
+          "rank": 6,
+          "symbol": "300262.XSHE",
+          "pred": 0.04649,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2024-08-19"
+        },
+        {
+          "rank": 7,
+          "symbol": "300338.XSHE",
+          "pred": 0.04572,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 8,
+          "symbol": "300117.XSHE",
+          "pred": 0.04426,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-04-30"
+        },
+        {
+          "rank": 9,
+          "symbol": "300020.XSHE",
+          "pred": 0.04322,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 10,
+          "symbol": "000982.XSHE",
+          "pred": 0.03442,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2024-08-12"
+        },
+        {
+          "rank": 11,
+          "symbol": "300163.XSHE",
+          "pred": 0.03429,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 12,
+          "symbol": "688287.XSHG",
+          "pred": 0.03125,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2026-06-10"
+        },
+        {
+          "rank": 13,
+          "symbol": "000070.XSHE",
+          "pred": 0.03118,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 14,
+          "symbol": "300506.XSHE",
+          "pred": 0.03096,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 15,
+          "symbol": "600234.XSHG",
+          "pred": 0.0305,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 16,
+          "symbol": "002713.XSHE",
+          "pred": 0.02993,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 17,
+          "symbol": "000793.XSHE",
+          "pred": 0.0266,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 18,
+          "symbol": "300167.XSHE",
+          "pred": 0.02652,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 19,
+          "symbol": "300096.XSHE",
+          "pred": 0.02605,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 20,
+          "symbol": "300536.XSHE",
+          "pred": 0.02598,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 21,
+          "symbol": "600306.XSHG",
+          "pred": 0.02416,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2024-06-26"
+        },
+        {
+          "rank": 22,
+          "symbol": "002586.XSHE",
+          "pred": 0.02375,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 23,
+          "symbol": "603608.XSHG",
+          "pred": 0.02366,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 24,
+          "symbol": "000622.XSHE",
+          "pred": 0.02347,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-16"
+        },
+        {
+          "rank": 25,
+          "symbol": "000023.XSHE",
+          "pred": 0.0211,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2024-09-02"
+        },
+        {
+          "rank": 26,
+          "symbol": "002485.XSHE",
+          "pred": 0.02069,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 27,
+          "symbol": "920046.XBSE",
+          "pred": 0.02062,
+          "board": "BSE",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 28,
+          "symbol": "601929.XSHG",
+          "pred": 0.02005,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 29,
+          "symbol": "300280.XSHE",
+          "pred": 0.01965,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2025-10-14"
+        },
+        {
+          "rank": 30,
+          "symbol": "000851.XSHE",
+          "pred": 0.01908,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-11-11"
+        }
+      ]
+    },
+    "S4_L_V1_s28_2011_107f_f16_sub08_M_hold_resid5": {
+      "ic_all": 0.09156,
+      "ic_2022": 0.10177,
+      "ic_2023": 0.07919,
+      "ic_2024": 0.09379,
+      "p0_log_g": -2.48,
+      "p0_mdd": -42.82,
+      "p0_2022": -17.91,
+      "p0_2023": 15.74,
+      "p0_2024": -5.27,
+      "phase5_mean_log_g": -3.46,
+      "phase5_sd_log_g": 5.7,
+      "phase5_mean_mdd": -49.44,
+      "top30_0603_st_hist": 23,
+      "top30_0603_stock_st": 23,
+      "top30_0603_delist": 11,
+      "top30_0603_chinext": 13,
+      "top30_0603_max_pred": 0.07132,
+      "top30_0603": [
+        {
+          "rank": 1,
+          "symbol": "300300.XSHE",
+          "pred": 0.07132,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 2,
+          "symbol": "300368.XSHE",
+          "pred": 0.05128,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 3,
+          "symbol": "300125.XSHE",
+          "pred": 0.05067,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 4,
+          "symbol": "300208.XSHE",
+          "pred": 0.04582,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-21"
+        },
+        {
+          "rank": 5,
+          "symbol": "300262.XSHE",
+          "pred": 0.04524,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2024-08-19"
+        },
+        {
+          "rank": 6,
+          "symbol": "300117.XSHE",
+          "pred": 0.04297,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-04-30"
+        },
+        {
+          "rank": 7,
+          "symbol": "300338.XSHE",
+          "pred": 0.04293,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 8,
+          "symbol": "300020.XSHE",
+          "pred": 0.04111,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 9,
+          "symbol": "002717.XSHE",
+          "pred": 0.03651,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 10,
+          "symbol": "002713.XSHE",
+          "pred": 0.03133,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 11,
+          "symbol": "688287.XSHG",
+          "pred": 0.03015,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2026-06-10"
+        },
+        {
+          "rank": 12,
+          "symbol": "000851.XSHE",
+          "pred": 0.02795,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-11-11"
+        },
+        {
+          "rank": 13,
+          "symbol": "000982.XSHE",
+          "pred": 0.02659,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2024-08-12"
+        },
+        {
+          "rank": 14,
+          "symbol": "000793.XSHE",
+          "pred": 0.02608,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 15,
+          "symbol": "002586.XSHE",
+          "pred": 0.02525,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 16,
+          "symbol": "300163.XSHE",
+          "pred": 0.02523,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 17,
+          "symbol": "000622.XSHE",
+          "pred": 0.02273,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-16"
+        },
+        {
+          "rank": 18,
+          "symbol": "000070.XSHE",
+          "pred": 0.02257,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 19,
+          "symbol": "002485.XSHE",
+          "pred": 0.02227,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 20,
+          "symbol": "300506.XSHE",
+          "pred": 0.02219,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 21,
+          "symbol": "600083.XSHG",
+          "pred": 0.01996,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-03-05"
+        },
+        {
+          "rank": 22,
+          "symbol": "600360.XSHG",
+          "pred": 0.01982,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 23,
+          "symbol": "300536.XSHE",
+          "pred": 0.01942,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 24,
+          "symbol": "300167.XSHE",
+          "pred": 0.01888,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 25,
+          "symbol": "002424.XSHE",
+          "pred": 0.01795,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 26,
+          "symbol": "600234.XSHG",
+          "pred": 0.01775,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 27,
+          "symbol": "600306.XSHG",
+          "pred": 0.01707,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2024-06-26"
+        },
+        {
+          "rank": 28,
+          "symbol": "603388.XSHG",
+          "pred": 0.01547,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-12-05"
+        },
+        {
+          "rank": 29,
+          "symbol": "002141.XSHE",
+          "pred": 0.01507,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 30,
+          "symbol": "300280.XSHE",
+          "pred": 0.01468,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2025-10-14"
+        }
+      ]
+    },
+    "S5_L_V1_5seed_M_hold_resid5": {
+      "ic_all": 0.09192,
+      "ic_2022": 0.10243,
+      "ic_2023": 0.07983,
+      "ic_2024": 0.09356,
+      "p0_log_g": -2.15,
+      "p0_mdd": -45.82,
+      "p0_2022": -21.11,
+      "p0_2023": 5.84,
+      "p0_2024": 8.82,
+      "phase5_mean_log_g": 0.56,
+      "phase5_sd_log_g": 5.05,
+      "phase5_mean_mdd": -46.53,
+      "top30_0603_st_hist": 22,
+      "top30_0603_stock_st": 22,
+      "top30_0603_delist": 11,
+      "top30_0603_chinext": 14,
+      "top30_0603_max_pred": 1.0,
+      "top30_0603": [
+        {
+          "rank": 1,
+          "symbol": "300300.XSHE",
+          "pred": 1.0,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 2,
+          "symbol": "300368.XSHE",
+          "pred": 0.99981,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 3,
+          "symbol": "300125.XSHE",
+          "pred": 0.99963,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 4,
+          "symbol": "300208.XSHE",
+          "pred": 0.99921,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-21"
+        },
+        {
+          "rank": 5,
+          "symbol": "300262.XSHE",
+          "pred": 0.99914,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2024-08-19"
+        },
+        {
+          "rank": 6,
+          "symbol": "002717.XSHE",
+          "pred": 0.99899,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 7,
+          "symbol": "300117.XSHE",
+          "pred": 0.99891,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-04-30"
+        },
+        {
+          "rank": 8,
+          "symbol": "300338.XSHE",
+          "pred": 0.9988,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 9,
+          "symbol": "300020.XSHE",
+          "pred": 0.99873,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 10,
+          "symbol": "002713.XSHE",
+          "pred": 0.99816,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 11,
+          "symbol": "300163.XSHE",
+          "pred": 0.99798,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 12,
+          "symbol": "000982.XSHE",
+          "pred": 0.99768,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2024-08-12"
+        },
+        {
+          "rank": 13,
+          "symbol": "000793.XSHE",
+          "pred": 0.99753,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 14,
+          "symbol": "002586.XSHE",
+          "pred": 0.99745,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 15,
+          "symbol": "688287.XSHG",
+          "pred": 0.9973,
+          "board": "STAR",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2026-06-10"
+        },
+        {
+          "rank": 16,
+          "symbol": "000070.XSHE",
+          "pred": 0.99715,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 17,
+          "symbol": "300506.XSHE",
+          "pred": 0.997,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 18,
+          "symbol": "000622.XSHE",
+          "pred": 0.99625,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-07-16"
+        },
+        {
+          "rank": 19,
+          "symbol": "000851.XSHE",
+          "pred": 0.99622,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-11-11"
+        },
+        {
+          "rank": 20,
+          "symbol": "300536.XSHE",
+          "pred": 0.99618,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 21,
+          "symbol": "600234.XSHG",
+          "pred": 0.99599,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 22,
+          "symbol": "002485.XSHE",
+          "pred": 0.9958,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 23,
+          "symbol": "920693.XBSE",
+          "pred": 0.9958,
+          "board": "BSE",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": ""
+        },
+        {
+          "rank": 24,
+          "symbol": "300280.XSHE",
+          "pred": 0.99562,
+          "board": "ChiNext",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2025-10-14"
+        },
+        {
+          "rank": 25,
+          "symbol": "600083.XSHG",
+          "pred": 0.99547,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2025-03-05"
+        },
+        {
+          "rank": 26,
+          "symbol": "300096.XSHE",
+          "pred": 0.99528,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 27,
+          "symbol": "603608.XSHG",
+          "pred": 0.99506,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 28,
+          "symbol": "300167.XSHE",
+          "pred": 0.99472,
+          "board": "ChiNext",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": ""
+        },
+        {
+          "rank": 29,
+          "symbol": "600112.XSHG",
+          "pred": 0.99461,
+          "board": "Main",
+          "st_history": true,
+          "stock_st": "ST",
+          "delist_date": "2024-08-15"
+        },
+        {
+          "rank": 30,
+          "symbol": "600306.XSHG",
+          "pred": 0.99438,
+          "board": "Main",
+          "st_history": false,
+          "stock_st": "",
+          "delist_date": "2024-06-26"
+        }
+      ]
+    }
+  },
+  "e059_test_disc_5phase": {
+    "p0_log_g": 43.06,
+    "p0_mdd": -43.1,
+    "phase5_mean_log_g": 47.29,
+    "phase5_sd_log_g": 3.24,
+    "phase5_mean_mdd": -38.23
+  }
+}

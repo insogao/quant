@@ -1,0 +1,62 @@
+{
+ "job_id": "E065_t4_probe",
+ "shard": null,
+ "platform": "kaggle_cpu",
+ "cpus": 4,
+ "code_git": {
+  "head": "e9dd9b22910dd634a00086a8ec64703a40c9e23c",
+  "dirty": [
+   "deas/experiments.csv",
+   "ideas/ideas.csv",
+   "research_reframe/common/__init__.py",
+   "research_reframe/common/config.py",
+   "research_reframe/common/data.py",
+   "research_reframe/common/exec_v2.py",
+   "research_reframe/common/stats.py",
+   "research_reframe/common/tabular_nn.py",
+   "research_reframe/research_log/attempts.jsonl",
+   "tools/kaggle/launch.py",
+   "tools/mirror/sync_code_files.py",
+   "research_reframe/common/reference.py",
+   "research_reframe/holdout/exam_runner.py",
+   "research_reframe/holdout/sealed_date_coverage.tsv",
+   "research_reframe/holdout/sealed_tar_ledger.tsv",
+   "research_reframe/l7/v1_converge/",
+   "research_reframe/l7_design/L7_V1_CONVERGE_DESIGN_v0.1.md",
+   "research_reframe/l7_design/L7_V1_CONVERGE_SYNTHESIS_v0.2.md",
+   "research_reframe/l7_design/reviews/L7_V1_CONVERGE_REVIEW_gemini.md",
+   "research_reframe/l7_design/reviews/L7_V1_CONVERGE_REVIEW_opus.md",
+   "research_reframe/ledger/exam_dry_run/",
+   "research_reframe/tests/test_reference_loader.py",
+   "tools/colab/v1_n_v1_launch.sh",
+   "tools/jobs/E065_t4_probe.json"
+  ]
+ },
+ "code_dataset_version_note": "code af8fc064af364ea5 @ e9dd9b2291",
+ "inputs_sha256": {
+  "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": "d5082801b63459aab647655505e91974eb2e30d8d3acf91acdc815aa19f53241",
+  "research_reframe/data/hist_oos/cache/x_raw_2011_2021.npy": "1e15912755293013c9f03c8d61421d68fd8b61a5ee597b617766b71f0b333c53",
+  "research_reframe/l7/nnopt/cache/meta_2020_2024.parquet": "f43a9243809de09f9467d27a1faa32fc1223db0e68cecd08d8076aa1a2e0f1ed",
+  "research_reframe/l7/nnopt/cache/x_raw_2020_2024.npy": "796735ffb157a6557b08b2798df471eda1ca610eef463cfea0c39efac3973937",
+  "research_reframe/l7/noise/cache/x_block_d_2011_2024.npy": "c3396ffb82868b863ce35d83864b962a72b30e475c62deefbe9a3b72a33b1ec6"
+ },
+ "prereg_sha256": "d713314d2a18a0340fc8433760835ef245d57a64845a5eafefc7ac43357ad3e4",
+ "pytest_rc": 0,
+ "pytest_vm_passed": [
+  "research_reframe/l7/v1_converge/test_s0c.py::test_stats_ulcer_and_cdar95_closed_form",
+  "research_reframe/l7/v1_converge/test_s0c.py::test_stats_top_decile_ic_and_spread",
+  "research_reframe/l7/v1_converge/test_s0c.py::test_stats_topM_book_excess",
+  "research_reframe/l7/v1_converge/test_s0c.py::test_exec_v2_date_dependent_st_limit_n002",
+  "research_reframe/l7/v1_converge/test_s0c.py::test_exec_v2_uniform_v1_lens_params",
+  "research_reframe/l7/v1_converge/test_s0c.py::test_poisoned_future_tree_path",
+  "research_reframe/l7/v1_converge/test_s0c.py::test_poisoned_future_nn_path_107_features[pearson_ic]",
+  "research_reframe/l7/v1_converge/test_s0c.py::test_poisoned_future_nn_path_107_features[z_mse]"
+ ],
+ "pytest_vm_n_passed": 8,
+ "pytest_local_only": [],
+ "pytest_local_note": null,
+ "rc": -14,
+ "wall_s": 266,
+ "finished_utc": "2026-12-10T07:22:03Z",
+ "error": "gate failed: rc=0 passed=8 expected=9"
+}

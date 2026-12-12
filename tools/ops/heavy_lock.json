@@ -1,0 +1,12 @@
+{
+  "_doc": "Shared config for tools/ops/heavy_lock.py (all sessions read this file). Start rule: free_commit - resident_reserve >= min_free_commit. GiB units.",
+  "min_free_commit_gib": 12.0,
+  "resident_reserve_gib": 4.0,
+  "_resident_reserve_note": "QMT client + tick download (resident, not under the exclusive lock). Provisional 4 GiB; data side to replace with a measured value.",
+  "abort_below_gib": null,
+  "max_hold_hours": 12.0,
+  "lock_dir": "_ops",
+  "smoke_min_free_commit_gib": 6.0,
+  "_smoke_note": "HEAVY_LOCK_SMOKE=1: implementer smokes (<=1 month, <=4 GB, <=5 min) skip the exclusive lock but need usable commit >= this.",
+  "_light_job_note": "Architect 2026-12-12: streaming jobs with O(tens of MB) resident (sha256 over 41 GB, read-only scans) are light, not heavy - run them in the smoke envelope in <=4 GB slices (hash_v2_tree.py --segmented). Never lower min_free_commit_gib for an allocating job."
+}

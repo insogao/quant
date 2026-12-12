@@ -1,0 +1,30 @@
+{
+  "fold": "2024-12-02",
+  "loss_type": "pearson_ic",
+  "epochs": 20,
+  "seed": 20261205,
+  "micro_days": 4,
+  "n_pred_rows": 118056,
+  "corr_preds_pooled": 0.809961,
+  "corr_preds_per_day": {
+    "mean": 0.814278,
+    "median": 0.824121,
+    "min": 0.698778,
+    "n_days": 22
+  },
+  "gate_per_day_corr_ge_0999": false,
+  "max_abs_pred_diff": 24.322266,
+  "mean_abs_pred_diff": 0.653068,
+  "ic_none": 0.101985,
+  "ic_micro": 0.103653,
+  "ic_diff": 0.001668,
+  "none_train_sec": 3119.201,
+  "micro_train_sec": 3120.245,
+  "none_peak_vram_alloc_gib": 14.68,
+  "none_peak_vram_reserved_gib": 15.482,
+  "micro_peak_vram_alloc_gib": 9.83,
+  "micro_peak_vram_reserved_gib": 10.248,
+  "gate_micro_vram_le_20gb": true,
+  "none_gpu_util_pct": 99.71,
+  "micro_gpu_util_pct": 99.48
+}

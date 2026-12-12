@@ -1,0 +1,52 @@
+{
+ "job_id": "E065_t4_probe",
+ "idea": "I077",
+ "name": "L7 V1-CONVERGE Kaggle T4 bf16 micro_days=2 late-2024 fold timing probe",
+ "inputs": {
+  "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": "d5082801b63459aab647655505e91974eb2e30d8d3acf91acdc815aa19f53241",
+  "research_reframe/data/hist_oos/cache/x_raw_2011_2021.npy": "1e15912755293013c9f03c8d61421d68fd8b61a5ee597b617766b71f0b333c53",
+  "research_reframe/l7/nnopt/cache/meta_2020_2024.parquet": "f43a9243809de09f9467d27a1faa32fc1223db0e68cecd08d8076aa1a2e0f1ed",
+  "research_reframe/l7/nnopt/cache/x_raw_2020_2024.npy": "796735ffb157a6557b08b2798df471eda1ca610eef463cfea0c39efac3973937",
+  "research_reframe/l7/noise/cache/x_block_d_2011_2024.npy": "c3396ffb82868b863ce35d83864b962a72b30e475c62deefbe9a3b72a33b1ec6"
+ },
+ "code_paths": [
+  "research_reframe/common/",
+  "research_reframe/l7/noise/",
+  "research_reframe/l7/v1_converge/"
+ ],
+ "gate_tests": {
+  "paths": [
+   "research_reframe/l7/v1_converge/test_s0c.py"
+  ],
+  "expect_passed": 8,
+  "local_only": [
+   "test_e061_m30_parity_unchanged_le_2024"
+  ]
+ },
+ "command": "python -u -m research_reframe.l7.v1_converge.n_v1 --epochs 20 --max-gpu-dataset-gib 12.0 --micro-days 2 --loss-type z_mse --out {OUT_DIR}/t4_probe_late2024.json",
+ "env": {
+  "OMP_NUM_THREADS": 4,
+  "OPENBLAS_NUM_THREADS": 1,
+  "MKL_NUM_THREADS": 1,
+  "POLARS_MAX_THREADS": 4,
+  "P0_RSS_LIMIT_GIB": 24,
+  "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+ },
+ "outputs": {
+  "keep": [
+   "*"
+  ],
+  "drop": [],
+  "local_dir": "research_reframe/l7/v1_converge/results/t4_probe"
+ },
+ "resources": {
+  "gpu": true,
+  "ram_gib_peak": 12.0,
+  "runtime_min_expected": 90,
+  "platform": "kaggle_gpu",
+  "workers": 1
+ },
+ "kaggle_kernel": "quant-e065-t4-probe",
+ "prereg_path": "research_reframe/l7_design/L7_V1_CONVERGE_SYNTHESIS_v0.2.md",
+ "prereg_sha256": "d713314d2a18a0340fc8433760835ef245d57a64845a5eafefc7ac43357ad3e4"
+}

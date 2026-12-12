@@ -8,7 +8,17 @@ Submodules:
 - `report`: standard 3-lens + per-year returns tables & waterfall formatter
 - `logging`: `attempts.jsonl` and UTF-8-SIG `ideas.csv` / `experiments.csv` append
 - `resources`: `l4.engineering_v2.resources` re-export (`tree_memory`, `Monitor`, RSS guards)
+- `reference`: Tier-1 reference tables from `datahub/reference`, holdout guard on
 """
-from . import config, data, ledger, logging, report, resources, stats
+from . import config, data, ledger, logging, reference, report, resources, stats
 
-__all__ = ["config", "data", "ledger", "logging", "report", "resources", "stats"]
+__all__ = [
+    "config",
+    "data",
+    "ledger",
+    "logging",
+    "reference",
+    "report",
+    "resources",
+    "stats",
+]

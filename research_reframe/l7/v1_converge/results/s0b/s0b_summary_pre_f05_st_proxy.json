@@ -1,0 +1,1594 @@
+{
+  "timestamp": "2026-12-11T01:19:01",
+  "max_date_read": "2024-12-31",
+  "n_null_draws": 250,
+  "ar1_rho": 0.9,
+  "gate_rule": "S0B_FAIL if Discovery ALL excess LogG vs matched-random-30 median <= 0 OR null_percentile < 80.0%",
+  "verdict": "S0B_PASS",
+  "discovery_ALL_excess_pp": 29.298,
+  "discovery_ALL_null_percentile": 100.0,
+  "discovery": {
+    "span": "discovery",
+    "ex_bse": false,
+    "mcap_coverage": {
+      "float_shares_cov": 1.0,
+      "any_shares_cov": 1.0,
+      "n_elig_pairs": 6797951
+    },
+    "matching_diag": {
+      "L1_median_pit_mcap_bn": 2.244,
+      "Null_median_pit_mcap_bn": 2.395,
+      "L1_median_amt20_mn": 37.446,
+      "Null_median_amt20_mn": 43.651,
+      "L1_annual_turnover": 7.35,
+      "Null_median_annual_turnover": 5.83,
+      "ar1_rho": 0.9
+    },
+    "slices": {
+      "ALL": {
+        "L1_M30": {
+          "n_days": 2132,
+          "log_growth_pct": 38.612,
+          "cagr_pct": 47.126,
+          "mdd_pct": -43.625,
+          "calmar": 1.08,
+          "sharpe": 1.624,
+          "ulcer_pct": 11.418,
+          "cdar95_pct": 31.016,
+          "annual_turnover": 7.35
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 2132,
+          "log_growth_pct": 38.95,
+          "cagr_pct": 47.624,
+          "mdd_pct": -51.135,
+          "calmar": 0.931,
+          "sharpe": 1.551,
+          "ulcer_pct": 14.292,
+          "cdar95_pct": 37.103
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 2132,
+          "log_growth_pct": 27.866,
+          "cagr_pct": 32.135,
+          "mdd_pct": -49.446,
+          "calmar": 0.65,
+          "sharpe": 1.076,
+          "ulcer_pct": 14.502,
+          "cdar95_pct": 36.53
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 9.314,
+          "logg_mean_pct": 9.342,
+          "logg_sd_pct": 2.577,
+          "logg_p80_pct": 11.517,
+          "logg_p95_pct": 13.292,
+          "mdd_median_pct": -67.213,
+          "ulcer_median_pct": 40.846,
+          "cdar95_median_pct": 62.478
+        },
+        "L1_excess_vs_null_median_pp": 29.298,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": -0.338,
+        "L1_excess_vs_SM_pp": 10.746,
+        "L1_size_resid_M30": {
+          "n_days": 2132,
+          "log_growth_pct": 41.369,
+          "cagr_pct": 51.239,
+          "mdd_pct": -31.255,
+          "calmar": 1.639,
+          "sharpe": 1.837,
+          "ulcer_pct": 9.881,
+          "cdar95_pct": 25.824,
+          "annual_turnover": 5.29
+        },
+        "L1_sr_excess_vs_null_median_pp": 32.055,
+        "L1_sr_null_percentile": 100.0
+      },
+      "S1": {
+        "L1_M30": {
+          "n_days": 671,
+          "log_growth_pct": 74.204,
+          "cagr_pct": 110.021,
+          "mdd_pct": -43.625,
+          "calmar": 2.522,
+          "sharpe": 2.619,
+          "ulcer_pct": 11.892,
+          "cdar95_pct": 38.008,
+          "annual_turnover": 7.87
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 671,
+          "log_growth_pct": 90.38,
+          "cagr_pct": 146.898,
+          "mdd_pct": -51.135,
+          "calmar": 2.873,
+          "sharpe": 2.658,
+          "ulcer_pct": 12.297,
+          "cdar95_pct": 40.267
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 671,
+          "log_growth_pct": 59.402,
+          "cagr_pct": 81.125,
+          "mdd_pct": -49.446,
+          "calmar": 1.641,
+          "sharpe": 1.757,
+          "ulcer_pct": 13.377,
+          "cdar95_pct": 42.241
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 34.702,
+          "logg_mean_pct": 34.338,
+          "logg_sd_pct": 4.83,
+          "logg_p80_pct": 38.076,
+          "logg_p95_pct": 42.22,
+          "mdd_median_pct": -52.136,
+          "ulcer_median_pct": 16.292,
+          "cdar95_median_pct": 46.341
+        },
+        "L1_excess_vs_null_median_pp": 39.502,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": -16.176,
+        "L1_excess_vs_SM_pp": 14.802,
+        "L1_size_resid_M30": {
+          "n_days": 671,
+          "log_growth_pct": 60.922,
+          "cagr_pct": 83.9,
+          "mdd_pct": -31.255,
+          "calmar": 2.684,
+          "sharpe": 2.152,
+          "ulcer_pct": 8.024,
+          "cdar95_pct": 24.45,
+          "annual_turnover": 10.19
+        },
+        "L1_sr_excess_vs_null_median_pp": 26.22,
+        "L1_sr_null_percentile": 100.0
+      },
+      "S2": {
+        "L1_M30": {
+          "n_days": 731,
+          "log_growth_pct": 23.67,
+          "cagr_pct": 26.706,
+          "mdd_pct": -33.443,
+          "calmar": 0.799,
+          "sharpe": 1.027,
+          "ulcer_pct": 13.152,
+          "cdar95_pct": 27.329,
+          "annual_turnover": 7.24
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 731,
+          "log_growth_pct": 1.847,
+          "cagr_pct": 1.864,
+          "mdd_pct": -43.61,
+          "calmar": 0.043,
+          "sharpe": 0.201,
+          "ulcer_pct": 18.317,
+          "cdar95_pct": 37.566
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 731,
+          "log_growth_pct": 2.461,
+          "cagr_pct": 2.492,
+          "mdd_pct": -40.428,
+          "calmar": 0.062,
+          "sharpe": 0.232,
+          "ulcer_pct": 16.272,
+          "cdar95_pct": 34.287
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": -24.431,
+          "logg_mean_pct": -24.391,
+          "logg_sd_pct": 3.541,
+          "logg_p80_pct": -21.483,
+          "logg_p95_pct": -18.302,
+          "mdd_median_pct": -55.477,
+          "ulcer_median_pct": 30.282,
+          "cdar95_median_pct": 53.229
+        },
+        "L1_excess_vs_null_median_pp": 48.101,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": 21.823,
+        "L1_excess_vs_SM_pp": 21.209,
+        "L1_size_resid_M30": {
+          "n_days": 731,
+          "log_growth_pct": 41.186,
+          "cagr_pct": 50.962,
+          "mdd_pct": -29.563,
+          "calmar": 1.724,
+          "sharpe": 2.054,
+          "ulcer_pct": 10.822,
+          "cdar95_pct": 26.263,
+          "annual_turnover": 3.87
+        },
+        "L1_sr_excess_vs_null_median_pp": 65.617,
+        "L1_sr_null_percentile": 100.0
+      },
+      "S3": {
+        "L1_M30": {
+          "n_days": 730,
+          "log_growth_pct": 20.858,
+          "cagr_pct": 23.193,
+          "mdd_pct": -22.863,
+          "calmar": 1.014,
+          "sharpe": 1.132,
+          "ulcer_pct": 7.69,
+          "cdar95_pct": 16.737,
+          "annual_turnover": 7.0
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 730,
+          "log_growth_pct": 28.829,
+          "cagr_pct": 33.414,
+          "mdd_pct": -19.21,
+          "calmar": 1.739,
+          "sharpe": 1.614,
+          "ulcer_pct": 6.808,
+          "cdar95_pct": 15.675
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 730,
+          "log_growth_pct": 24.317,
+          "cagr_pct": 27.529,
+          "mdd_pct": -18.936,
+          "calmar": 1.454,
+          "sharpe": 1.214,
+          "ulcer_pct": 7.871,
+          "cdar95_pct": 16.585
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 20.436,
+          "logg_mean_pct": 20.147,
+          "logg_sd_pct": 4.317,
+          "logg_p80_pct": 23.964,
+          "logg_p95_pct": 26.997,
+          "mdd_median_pct": -22.203,
+          "ulcer_median_pct": 9.868,
+          "cdar95_median_pct": 18.961
+        },
+        "L1_excess_vs_null_median_pp": 0.422,
+        "L1_null_percentile": 56.0,
+        "L1_excess_vs_Q1_pp": -7.971,
+        "L1_excess_vs_SM_pp": -3.459,
+        "L1_size_resid_M30": {
+          "n_days": 730,
+          "log_growth_pct": 23.579,
+          "cagr_pct": 26.591,
+          "mdd_pct": -15.443,
+          "calmar": 1.722,
+          "sharpe": 1.287,
+          "ulcer_pct": 7.134,
+          "cdar95_pct": 13.404,
+          "annual_turnover": 2.2
+        },
+        "L1_sr_excess_vs_null_median_pp": 3.143,
+        "L1_sr_null_percentile": 77.6
+      },
+      "ex_2017": {
+        "L1_M30": {
+          "n_days": 1888,
+          "log_growth_pct": 36.275,
+          "cagr_pct": 43.728,
+          "mdd_pct": -43.625,
+          "calmar": 1.002,
+          "sharpe": 1.514,
+          "ulcer_pct": 11.797,
+          "cdar95_pct": 31.904,
+          "annual_turnover": 7.21
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 1888,
+          "log_growth_pct": 44.851,
+          "cagr_pct": 56.597,
+          "mdd_pct": -51.135,
+          "calmar": 1.107,
+          "sharpe": 1.711,
+          "ulcer_pct": 11.689,
+          "cdar95_pct": 33.188
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 1888,
+          "log_growth_pct": 29.082,
+          "cagr_pct": 33.752,
+          "mdd_pct": -49.446,
+          "calmar": 0.683,
+          "sharpe": 1.093,
+          "ulcer_pct": 13.823,
+          "cdar95_pct": 36.315
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 14.061,
+          "logg_mean_pct": 13.971,
+          "logg_sd_pct": 2.808,
+          "logg_p80_pct": 16.225,
+          "logg_p95_pct": 18.477,
+          "mdd_median_pct": -57.15,
+          "ulcer_median_pct": 31.909,
+          "cdar95_median_pct": 51.819
+        },
+        "L1_excess_vs_null_median_pp": 22.214,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": -8.576,
+        "L1_excess_vs_SM_pp": 7.193,
+        "L1_size_resid_M30": {
+          "n_days": 1888,
+          "log_growth_pct": 40.725,
+          "cagr_pct": 50.267,
+          "mdd_pct": -31.255,
+          "calmar": 1.608,
+          "sharpe": 1.735,
+          "ulcer_pct": 10.478,
+          "cdar95_pct": 26.192,
+          "annual_turnover": 5.55
+        },
+        "L1_sr_excess_vs_null_median_pp": 26.664,
+        "L1_sr_null_percentile": 100.0
+      }
+    },
+    "per_year": {
+      "2013": {
+        "L1_M30": {
+          "n_days": 182,
+          "log_growth_pct": 43.283,
+          "cagr_pct": 54.161,
+          "mdd_pct": -11.917,
+          "calmar": 4.545,
+          "sharpe": 2.066,
+          "ulcer_pct": 3.68,
+          "cdar95_pct": 9.774,
+          "annual_turnover": 8.04
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 182,
+          "log_growth_pct": 42.474,
+          "cagr_pct": 52.919,
+          "mdd_pct": -15.312,
+          "calmar": 3.456,
+          "sharpe": 2.224,
+          "ulcer_pct": 5.004,
+          "cdar95_pct": 13.964
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 182,
+          "log_growth_pct": 20.126,
+          "cagr_pct": 22.295,
+          "mdd_pct": -16.445,
+          "calmar": 1.356,
+          "sharpe": 0.997,
+          "ulcer_pct": 6.261,
+          "cdar95_pct": 15.365
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 14.084,
+          "logg_mean_pct": 14.428,
+          "logg_sd_pct": 6.89,
+          "logg_p80_pct": 20.14,
+          "logg_p95_pct": 27.11,
+          "mdd_median_pct": -16.003,
+          "ulcer_median_pct": 6.252,
+          "cdar95_median_pct": 14.404
+        },
+        "L1_excess_vs_null_median_pp": 29.199,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": 0.809,
+        "L1_excess_vs_SM_pp": 23.157,
+        "L1_size_resid_M30": {
+          "n_days": 182,
+          "log_growth_pct": 36.909,
+          "cagr_pct": 44.642,
+          "mdd_pct": -14.532,
+          "calmar": 3.072,
+          "sharpe": 1.554,
+          "ulcer_pct": 5.646,
+          "cdar95_pct": 13.502,
+          "annual_turnover": 10.0
+        },
+        "L1_sr_excess_vs_null_median_pp": 22.825,
+        "L1_sr_null_percentile": 100.0
+      },
+      "2014": {
+        "L1_M30": {
+          "n_days": 245,
+          "log_growth_pct": 58.941,
+          "cagr_pct": 80.293,
+          "mdd_pct": -7.257,
+          "calmar": 11.065,
+          "sharpe": 3.221,
+          "ulcer_pct": 2.461,
+          "cdar95_pct": 6.172,
+          "annual_turnover": 6.44
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 245,
+          "log_growth_pct": 66.075,
+          "cagr_pct": 93.624,
+          "mdd_pct": -11.398,
+          "calmar": 8.214,
+          "sharpe": 3.472,
+          "ulcer_pct": 2.831,
+          "cdar95_pct": 8.656
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 245,
+          "log_growth_pct": 42.959,
+          "cagr_pct": 53.663,
+          "mdd_pct": -11.504,
+          "calmar": 4.665,
+          "sharpe": 2.078,
+          "ulcer_pct": 3.962,
+          "cdar95_pct": 9.712
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 30.663,
+          "logg_mean_pct": 30.65,
+          "logg_sd_pct": 6.632,
+          "logg_p80_pct": 35.91,
+          "logg_p95_pct": 41.719,
+          "mdd_median_pct": -11.151,
+          "ulcer_median_pct": 4.092,
+          "cdar95_median_pct": 9.257
+        },
+        "L1_excess_vs_null_median_pp": 28.278,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": -7.134,
+        "L1_excess_vs_SM_pp": 15.982,
+        "L1_size_resid_M30": {
+          "n_days": 245,
+          "log_growth_pct": 41.663,
+          "cagr_pct": 51.684,
+          "mdd_pct": -11.84,
+          "calmar": 4.365,
+          "sharpe": 2.103,
+          "ulcer_pct": 3.648,
+          "cdar95_pct": 9.211,
+          "annual_turnover": 10.45
+        },
+        "L1_sr_excess_vs_null_median_pp": 11.0,
+        "L1_sr_null_percentile": 94.8
+      },
+      "2015": {
+        "L1_M30": {
+          "n_days": 244,
+          "log_growth_pct": 112.593,
+          "cagr_pct": 208.307,
+          "mdd_pct": -43.625,
+          "calmar": 4.775,
+          "sharpe": 2.898,
+          "ulcer_pct": 19.282,
+          "cdar95_pct": 40.489,
+          "annual_turnover": 9.18
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 244,
+          "log_growth_pct": 150.519,
+          "cagr_pct": 350.501,
+          "mdd_pct": -51.135,
+          "calmar": 6.854,
+          "sharpe": 3.042,
+          "ulcer_pct": 19.634,
+          "cdar95_pct": 43.966
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 244,
+          "log_growth_pct": 105.207,
+          "cagr_pct": 186.358,
+          "mdd_pct": -49.446,
+          "calmar": 3.769,
+          "sharpe": 2.177,
+          "ulcer_pct": 21.039,
+          "cdar95_pct": 45.777
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 53.015,
+          "logg_mean_pct": 52.891,
+          "logg_sd_pct": 9.56,
+          "logg_p80_pct": 61.152,
+          "logg_p95_pct": 67.97,
+          "mdd_median_pct": -52.136,
+          "ulcer_median_pct": 26.065,
+          "cdar95_median_pct": 49.27
+        },
+        "L1_excess_vs_null_median_pp": 59.578,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": -37.926,
+        "L1_excess_vs_SM_pp": 7.386,
+        "L1_size_resid_M30": {
+          "n_days": 244,
+          "log_growth_pct": 98.171,
+          "cagr_pct": 166.901,
+          "mdd_pct": -31.255,
+          "calmar": 5.34,
+          "sharpe": 2.647,
+          "ulcer_pct": 10.904,
+          "cdar95_pct": 26.933,
+          "annual_turnover": 10.07
+        },
+        "L1_sr_excess_vs_null_median_pp": 45.156,
+        "L1_sr_null_percentile": 100.0
+      },
+      "2016": {
+        "L1_M30": {
+          "n_days": 244,
+          "log_growth_pct": 27.815,
+          "cagr_pct": 32.069,
+          "mdd_pct": -25.733,
+          "calmar": 1.246,
+          "sharpe": 1.083,
+          "ulcer_pct": 12.72,
+          "cdar95_pct": 26.416,
+          "annual_turnover": 6.91
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 244,
+          "log_growth_pct": 38.937,
+          "cagr_pct": 47.605,
+          "mdd_pct": -23.774,
+          "calmar": 2.002,
+          "sharpe": 1.399,
+          "ulcer_pct": 10.033,
+          "cdar95_pct": 24.889
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 244,
+          "log_growth_pct": 18.242,
+          "cagr_pct": 20.012,
+          "mdd_pct": -27.163,
+          "calmar": 0.737,
+          "sharpe": 0.696,
+          "ulcer_pct": 13.497,
+          "cdar95_pct": 29.628
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": -12.356,
+          "logg_mean_pct": -12.319,
+          "logg_sd_pct": 6.544,
+          "logg_p80_pct": -6.575,
+          "logg_p95_pct": -1.66,
+          "mdd_median_pct": -25.515,
+          "ulcer_median_pct": 17.214,
+          "cdar95_median_pct": 28.149
+        },
+        "L1_excess_vs_null_median_pp": 40.171,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": -11.122,
+        "L1_excess_vs_SM_pp": 9.573,
+        "L1_size_resid_M30": {
+          "n_days": 244,
+          "log_growth_pct": 104.643,
+          "cagr_pct": 184.747,
+          "mdd_pct": -22.161,
+          "calmar": 8.337,
+          "sharpe": 3.867,
+          "ulcer_pct": 8.436,
+          "cdar95_pct": 22.418,
+          "annual_turnover": 6.76
+        },
+        "L1_sr_excess_vs_null_median_pp": 116.999,
+        "L1_sr_null_percentile": 100.0
+      },
+      "2017": {
+        "L1_M30": {
+          "n_days": 244,
+          "log_growth_pct": 56.692,
+          "cagr_pct": 76.282,
+          "mdd_pct": -20.096,
+          "calmar": 3.796,
+          "sharpe": 2.638,
+          "ulcer_pct": 8.972,
+          "cdar95_pct": 18.469,
+          "annual_turnover": 8.5
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 244,
+          "log_growth_pct": -6.712,
+          "cagr_pct": -6.492,
+          "mdd_pct": -19.51,
+          "calmar": -0.333,
+          "sharpe": -0.305,
+          "ulcer_pct": 10.809,
+          "cdar95_pct": 18.245
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 244,
+          "log_growth_pct": 18.453,
+          "cagr_pct": 20.265,
+          "mdd_pct": -19.476,
+          "calmar": 1.041,
+          "sharpe": 0.944,
+          "ulcer_pct": 8.974,
+          "cdar95_pct": 17.066
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": -26.315,
+          "logg_mean_pct": -26.472,
+          "logg_sd_pct": 6.189,
+          "logg_p80_pct": -21.524,
+          "logg_p95_pct": -16.053,
+          "mdd_median_pct": -29.221,
+          "ulcer_median_pct": 17.613,
+          "cdar95_median_pct": 27.889
+        },
+        "L1_excess_vs_null_median_pp": 83.007,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": 63.404,
+        "L1_excess_vs_SM_pp": 38.239,
+        "L1_size_resid_M30": {
+          "n_days": 244,
+          "log_growth_pct": 46.354,
+          "cagr_pct": 58.969,
+          "mdd_pct": -5.972,
+          "calmar": 9.875,
+          "sharpe": 4.348,
+          "ulcer_pct": 1.831,
+          "cdar95_pct": 5.115,
+          "annual_turnover": 3.28
+        },
+        "L1_sr_excess_vs_null_median_pp": 72.669,
+        "L1_sr_null_percentile": 100.0
+      },
+      "2018": {
+        "L1_M30": {
+          "n_days": 243,
+          "log_growth_pct": -13.649,
+          "cagr_pct": -12.759,
+          "mdd_pct": -33.443,
+          "calmar": -0.382,
+          "sharpe": -0.378,
+          "ulcer_pct": 16.175,
+          "cdar95_pct": 30.066,
+          "annual_turnover": 6.29
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 243,
+          "log_growth_pct": -26.801,
+          "cagr_pct": -23.51,
+          "mdd_pct": -34.971,
+          "calmar": -0.672,
+          "sharpe": -1.007,
+          "ulcer_pct": 18.243,
+          "cdar95_pct": 32.115
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 243,
+          "log_growth_pct": -29.441,
+          "cagr_pct": -25.503,
+          "mdd_pct": -36.944,
+          "calmar": -0.69,
+          "sharpe": -0.895,
+          "ulcer_pct": 19.008,
+          "cdar95_pct": 33.944
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": -34.607,
+          "logg_mean_pct": -34.422,
+          "logg_sd_pct": 5.906,
+          "logg_p80_pct": -29.823,
+          "logg_p95_pct": -24.042,
+          "mdd_median_pct": -37.876,
+          "ulcer_median_pct": 20.321,
+          "cdar95_median_pct": 35.113
+        },
+        "L1_excess_vs_null_median_pp": 20.958,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": 13.152,
+        "L1_excess_vs_SM_pp": 15.792,
+        "L1_size_resid_M30": {
+          "n_days": 243,
+          "log_growth_pct": -27.722,
+          "cagr_pct": -24.211,
+          "mdd_pct": -29.563,
+          "calmar": -0.819,
+          "sharpe": -1.285,
+          "ulcer_pct": 16.651,
+          "cdar95_pct": 27.738,
+          "annual_turnover": 1.58
+        },
+        "L1_sr_excess_vs_null_median_pp": 6.885,
+        "L1_sr_null_percentile": 87.2
+      },
+      "2019": {
+        "L1_M30": {
+          "n_days": 244,
+          "log_growth_pct": 33.645,
+          "cagr_pct": 39.996,
+          "mdd_pct": -15.051,
+          "calmar": 2.657,
+          "sharpe": 1.747,
+          "ulcer_pct": 6.95,
+          "cdar95_pct": 12.74,
+          "annual_turnover": 6.06
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 244,
+          "log_growth_pct": 35.335,
+          "cagr_pct": 42.383,
+          "mdd_pct": -16.184,
+          "calmar": 2.619,
+          "sharpe": 1.788,
+          "ulcer_pct": 8.573,
+          "cdar95_pct": 15.03
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 244,
+          "log_growth_pct": 27.652,
+          "cagr_pct": 31.853,
+          "mdd_pct": -18.691,
+          "calmar": 1.704,
+          "sharpe": 1.271,
+          "ulcer_pct": 10.701,
+          "cdar95_pct": 17.528
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 23.077,
+          "logg_mean_pct": 22.93,
+          "logg_sd_pct": 6.09,
+          "logg_p80_pct": 28.372,
+          "logg_p95_pct": 32.702,
+          "mdd_median_pct": -19.752,
+          "ulcer_median_pct": 11.47,
+          "cdar95_median_pct": 18.5
+        },
+        "L1_excess_vs_null_median_pp": 10.568,
+        "L1_null_percentile": 96.4,
+        "L1_excess_vs_Q1_pp": -1.69,
+        "L1_excess_vs_SM_pp": 5.993,
+        "L1_size_resid_M30": {
+          "n_days": 244,
+          "log_growth_pct": 37.984,
+          "cagr_pct": 46.205,
+          "mdd_pct": -12.113,
+          "calmar": 3.815,
+          "sharpe": 2.238,
+          "ulcer_pct": 5.41,
+          "cdar95_pct": 10.625,
+          "annual_turnover": 2.17
+        },
+        "L1_sr_excess_vs_null_median_pp": 14.907,
+        "L1_sr_null_percentile": 99.2
+      },
+      "2020": {
+        "L1_M30": {
+          "n_days": 243,
+          "log_growth_pct": 8.525,
+          "cagr_pct": 8.899,
+          "mdd_pct": -15.485,
+          "calmar": 0.575,
+          "sharpe": 0.507,
+          "ulcer_pct": 5.048,
+          "cdar95_pct": 11.718,
+          "annual_turnover": 7.13
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 243,
+          "log_growth_pct": 18.741,
+          "cagr_pct": 20.613,
+          "mdd_pct": -15.495,
+          "calmar": 1.33,
+          "sharpe": 1.022,
+          "ulcer_pct": 4.432,
+          "cdar95_pct": 11.313
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 243,
+          "log_growth_pct": 18.847,
+          "cagr_pct": 20.74,
+          "mdd_pct": -13.341,
+          "calmar": 1.555,
+          "sharpe": 0.901,
+          "ulcer_pct": 4.824,
+          "cdar95_pct": 10.712
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 12.56,
+          "logg_mean_pct": 12.209,
+          "logg_sd_pct": 8.771,
+          "logg_p80_pct": 19.815,
+          "logg_p95_pct": 25.346,
+          "mdd_median_pct": -14.972,
+          "ulcer_median_pct": 6.245,
+          "cdar95_median_pct": 12.829
+        },
+        "L1_excess_vs_null_median_pp": -4.035,
+        "L1_null_percentile": 33.2,
+        "L1_excess_vs_Q1_pp": -10.216,
+        "L1_excess_vs_SM_pp": -10.322,
+        "L1_size_resid_M30": {
+          "n_days": 243,
+          "log_growth_pct": 30.183,
+          "cagr_pct": 35.233,
+          "mdd_pct": -15.32,
+          "calmar": 2.3,
+          "sharpe": 1.53,
+          "ulcer_pct": 6.54,
+          "cdar95_pct": 12.541,
+          "annual_turnover": 2.08
+        },
+        "L1_sr_excess_vs_null_median_pp": 17.623,
+        "L1_sr_null_percentile": 97.2
+      },
+      "2021": {
+        "L1_M30": {
+          "n_days": 243,
+          "log_growth_pct": 20.352,
+          "cagr_pct": 22.572,
+          "mdd_pct": -12.703,
+          "calmar": 1.777,
+          "sharpe": 1.17,
+          "ulcer_pct": 4.114,
+          "cdar95_pct": 10.015,
+          "annual_turnover": 7.81
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 243,
+          "log_growth_pct": 32.383,
+          "cagr_pct": 38.241,
+          "mdd_pct": -11.483,
+          "calmar": 3.33,
+          "sharpe": 2.226,
+          "ulcer_pct": 3.451,
+          "cdar95_pct": 9.542
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 243,
+          "log_growth_pct": 26.439,
+          "cagr_pct": 30.264,
+          "mdd_pct": -12.766,
+          "calmar": 2.371,
+          "sharpe": 1.614,
+          "ulcer_pct": 3.789,
+          "cdar95_pct": 9.99
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 24.944,
+          "logg_mean_pct": 25.289,
+          "logg_sd_pct": 7.741,
+          "logg_p80_pct": 31.935,
+          "logg_p95_pct": 39.275,
+          "mdd_median_pct": -12.047,
+          "ulcer_median_pct": 3.984,
+          "cdar95_median_pct": 9.851
+        },
+        "L1_excess_vs_null_median_pp": -4.592,
+        "L1_null_percentile": 25.2,
+        "L1_excess_vs_Q1_pp": -12.031,
+        "L1_excess_vs_SM_pp": -6.087,
+        "L1_size_resid_M30": {
+          "n_days": 243,
+          "log_growth_pct": 2.511,
+          "cagr_pct": 2.543,
+          "mdd_pct": -15.443,
+          "calmar": 0.165,
+          "sharpe": 0.225,
+          "ulcer_pct": 8.985,
+          "cdar95_pct": 14.354,
+          "annual_turnover": 2.33
+        },
+        "L1_sr_excess_vs_null_median_pp": -22.433,
+        "L1_sr_null_percentile": 0.0
+      }
+    }
+  },
+  "replication_full": {
+    "span": "replication",
+    "ex_bse": false,
+    "mcap_coverage": {
+      "float_shares_cov": 0.9995,
+      "any_shares_cov": 0.99951,
+      "n_elig_pairs": 3724115
+    },
+    "matching_diag": {
+      "L1_median_pit_mcap_bn": 3.783,
+      "Null_median_pit_mcap_bn": 3.609,
+      "L1_median_amt20_mn": 30.54,
+      "Null_median_amt20_mn": 36.914,
+      "L1_annual_turnover": 2.73,
+      "Null_median_annual_turnover": 5.86,
+      "ar1_rho": 0.9
+    },
+    "slices": {
+      "ALL": {
+        "L1_M30": {
+          "n_days": 726,
+          "log_growth_pct": 17.152,
+          "cagr_pct": 18.71,
+          "mdd_pct": -24.726,
+          "calmar": 0.757,
+          "sharpe": 0.929,
+          "ulcer_pct": 6.288,
+          "cdar95_pct": 17.292,
+          "annual_turnover": 2.73
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 726,
+          "log_growth_pct": 18.004,
+          "cagr_pct": 19.726,
+          "mdd_pct": -35.007,
+          "calmar": 0.563,
+          "sharpe": 0.799,
+          "ulcer_pct": 11.5,
+          "cdar95_pct": 26.269
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 726,
+          "log_growth_pct": -0.247,
+          "cagr_pct": -0.247,
+          "mdd_pct": -33.576,
+          "calmar": -0.007,
+          "sharpe": 0.12,
+          "ulcer_pct": 13.27,
+          "cdar95_pct": 28.397
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 3.7,
+          "logg_mean_pct": 3.755,
+          "logg_sd_pct": 3.736,
+          "logg_p80_pct": 6.333,
+          "logg_p95_pct": 10.435,
+          "mdd_median_pct": -29.006,
+          "ulcer_median_pct": 11.45,
+          "cdar95_median_pct": 25.108
+        },
+        "L1_excess_vs_null_median_pp": 13.452,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": -0.852,
+        "L1_excess_vs_SM_pp": 17.399,
+        "L1_size_resid_M30": {
+          "n_days": 726,
+          "log_growth_pct": 3.058,
+          "cagr_pct": 3.105,
+          "mdd_pct": -32.021,
+          "calmar": 0.097,
+          "sharpe": 0.249,
+          "ulcer_pct": 20.299,
+          "cdar95_pct": 29.31,
+          "annual_turnover": 5.44
+        },
+        "L1_sr_excess_vs_null_median_pp": -0.642,
+        "L1_sr_null_percentile": 42.4
+      },
+      "ex_2024_09_11": {
+        "L1_M30": {
+          "n_days": 668,
+          "log_growth_pct": 8.87,
+          "cagr_pct": 9.275,
+          "mdd_pct": -24.726,
+          "calmar": 0.375,
+          "sharpe": 0.559,
+          "ulcer_pct": 6.367,
+          "cdar95_pct": 17.647,
+          "annual_turnover": 2.65
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 668,
+          "log_growth_pct": 2.829,
+          "cagr_pct": 2.87,
+          "mdd_pct": -35.007,
+          "calmar": 0.082,
+          "sharpe": 0.239,
+          "ulcer_pct": 11.939,
+          "cdar95_pct": 26.515
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 668,
+          "log_growth_pct": -12.809,
+          "cagr_pct": -12.023,
+          "mdd_pct": -33.576,
+          "calmar": -0.358,
+          "sharpe": -0.428,
+          "ulcer_pct": 13.814,
+          "cdar95_pct": 28.254
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": -7.159,
+          "logg_mean_pct": -7.192,
+          "logg_sd_pct": 3.759,
+          "logg_p80_pct": -4.147,
+          "logg_p95_pct": -0.711,
+          "mdd_median_pct": -29.319,
+          "ulcer_median_pct": 11.822,
+          "cdar95_median_pct": 25.105
+        },
+        "L1_excess_vs_null_median_pp": 16.029,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": 6.041,
+        "L1_excess_vs_SM_pp": 21.679,
+        "L1_size_resid_M30": {
+          "n_days": 668,
+          "log_growth_pct": -12.128,
+          "cagr_pct": -11.421,
+          "mdd_pct": -32.021,
+          "calmar": -0.357,
+          "sharpe": -0.513,
+          "ulcer_pct": 21.113,
+          "cdar95_pct": 29.443,
+          "annual_turnover": 5.23
+        },
+        "L1_sr_excess_vs_null_median_pp": -4.969,
+        "L1_sr_null_percentile": 9.2
+      }
+    },
+    "per_year": {
+      "2022": {
+        "L1_M30": {
+          "n_days": 242,
+          "log_growth_pct": 9.787,
+          "cagr_pct": 10.282,
+          "mdd_pct": -24.726,
+          "calmar": 0.416,
+          "sharpe": 0.556,
+          "ulcer_pct": 8.138,
+          "cdar95_pct": 20.538,
+          "annual_turnover": 3.89
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 242,
+          "log_growth_pct": 5.036,
+          "cagr_pct": 5.165,
+          "mdd_pct": -25.628,
+          "calmar": 0.202,
+          "sharpe": 0.336,
+          "ulcer_pct": 8.279,
+          "cdar95_pct": 20.813
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 242,
+          "log_growth_pct": -11.559,
+          "cagr_pct": -10.916,
+          "mdd_pct": -29.333,
+          "calmar": -0.372,
+          "sharpe": -0.352,
+          "ulcer_pct": 12.184,
+          "cdar95_pct": 24.542
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": -4.678,
+          "logg_mean_pct": -3.945,
+          "logg_sd_pct": 7.061,
+          "logg_p80_pct": 1.854,
+          "logg_p95_pct": 9.301,
+          "mdd_median_pct": -24.241,
+          "ulcer_median_pct": 9.2,
+          "cdar95_median_pct": 20.028
+        },
+        "L1_excess_vs_null_median_pp": 14.465,
+        "L1_null_percentile": 95.2,
+        "L1_excess_vs_Q1_pp": 4.751,
+        "L1_excess_vs_SM_pp": 21.346,
+        "L1_size_resid_M30": {
+          "n_days": 242,
+          "log_growth_pct": -26.342,
+          "cagr_pct": -23.158,
+          "mdd_pct": -26.34,
+          "calmar": -0.879,
+          "sharpe": -1.141,
+          "ulcer_pct": 16.0,
+          "cdar95_pct": 24.082,
+          "annual_turnover": 5.09
+        },
+        "L1_sr_excess_vs_null_median_pp": -21.664,
+        "L1_sr_null_percentile": 0.0
+      },
+      "2023": {
+        "L1_M30": {
+          "n_days": 242,
+          "log_growth_pct": 20.434,
+          "cagr_pct": 22.671,
+          "mdd_pct": -5.174,
+          "calmar": 4.382,
+          "sharpe": 1.925,
+          "ulcer_pct": 1.65,
+          "cdar95_pct": 3.898,
+          "annual_turnover": 1.19
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 242,
+          "log_growth_pct": 32.502,
+          "cagr_pct": 38.406,
+          "mdd_pct": -9.042,
+          "calmar": 4.247,
+          "sharpe": 2.32,
+          "ulcer_pct": 2.777,
+          "cdar95_pct": 6.986
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 242,
+          "log_growth_pct": 7.18,
+          "cagr_pct": 7.444,
+          "mdd_pct": -12.756,
+          "calmar": 0.584,
+          "sharpe": 0.571,
+          "ulcer_pct": 4.98,
+          "cdar95_pct": 9.685
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 10.784,
+          "logg_mean_pct": 11.175,
+          "logg_sd_pct": 5.704,
+          "logg_p80_pct": 15.933,
+          "logg_p95_pct": 20.742,
+          "mdd_median_pct": -10.819,
+          "ulcer_median_pct": 3.995,
+          "cdar95_median_pct": 8.255
+        },
+        "L1_excess_vs_null_median_pp": 9.65,
+        "L1_null_percentile": 94.8,
+        "L1_excess_vs_Q1_pp": -12.068,
+        "L1_excess_vs_SM_pp": 13.254,
+        "L1_size_resid_M30": {
+          "n_days": 242,
+          "log_growth_pct": 6.628,
+          "cagr_pct": 6.853,
+          "mdd_pct": -15.91,
+          "calmar": 0.431,
+          "sharpe": 0.502,
+          "ulcer_pct": 7.688,
+          "cdar95_pct": 13.907,
+          "annual_turnover": 5.26
+        },
+        "L1_sr_excess_vs_null_median_pp": -4.156,
+        "L1_sr_null_percentile": 19.2
+      },
+      "2024": {
+        "L1_M30": {
+          "n_days": 242,
+          "log_growth_pct": 21.234,
+          "cagr_pct": 23.656,
+          "mdd_pct": -18.911,
+          "calmar": 1.251,
+          "sharpe": 0.934,
+          "ulcer_pct": 7.014,
+          "cdar95_pct": 14.471,
+          "annual_turnover": 3.11
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 242,
+          "log_growth_pct": 16.473,
+          "cagr_pct": 17.907,
+          "mdd_pct": -35.007,
+          "calmar": 0.512,
+          "sharpe": 0.619,
+          "ulcer_pct": 17.883,
+          "cdar95_pct": 28.306
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 242,
+          "log_growth_pct": 3.637,
+          "cagr_pct": 3.704,
+          "mdd_pct": -30.075,
+          "calmar": 0.123,
+          "sharpe": 0.278,
+          "ulcer_pct": 15.397,
+          "cdar95_pct": 26.205
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 3.817,
+          "logg_mean_pct": 4.035,
+          "logg_sd_pct": 7.071,
+          "logg_p80_pct": 9.259,
+          "logg_p95_pct": 17.442,
+          "mdd_median_pct": -26.328,
+          "ulcer_median_pct": 13.892,
+          "cdar95_median_pct": 23.663
+        },
+        "L1_excess_vs_null_median_pp": 17.417,
+        "L1_null_percentile": 98.0,
+        "L1_excess_vs_Q1_pp": 4.761,
+        "L1_excess_vs_SM_pp": 17.597,
+        "L1_size_resid_M30": {
+          "n_days": 242,
+          "log_growth_pct": 28.888,
+          "cagr_pct": 33.493,
+          "mdd_pct": -15.381,
+          "calmar": 2.177,
+          "sharpe": 1.192,
+          "ulcer_pct": 7.299,
+          "cdar95_pct": 14.416,
+          "annual_turnover": 5.97
+        },
+        "L1_sr_excess_vs_null_median_pp": 25.071,
+        "L1_sr_null_percentile": 100.0
+      }
+    }
+  },
+  "replication_ex_bse": {
+    "span": "replication",
+    "ex_bse": true,
+    "mcap_coverage": {
+      "float_shares_cov": 0.9995,
+      "any_shares_cov": 0.99951,
+      "n_elig_pairs": 3724115
+    },
+    "matching_diag": {
+      "L1_median_pit_mcap_bn": 4.145,
+      "Null_median_pit_mcap_bn": 3.646,
+      "L1_median_amt20_mn": 30.581,
+      "Null_median_amt20_mn": 38.336,
+      "L1_annual_turnover": 2.41,
+      "Null_median_annual_turnover": 5.85,
+      "ar1_rho": 0.9
+    },
+    "slices": {
+      "ALL": {
+        "L1_M30": {
+          "n_days": 726,
+          "log_growth_pct": 15.416,
+          "cagr_pct": 16.668,
+          "mdd_pct": -24.232,
+          "calmar": 0.688,
+          "sharpe": 0.886,
+          "ulcer_pct": 6.03,
+          "cdar95_pct": 16.916,
+          "annual_turnover": 2.41
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 726,
+          "log_growth_pct": 18.004,
+          "cagr_pct": 19.726,
+          "mdd_pct": -35.007,
+          "calmar": 0.563,
+          "sharpe": 0.799,
+          "ulcer_pct": 11.5,
+          "cdar95_pct": 26.269
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 726,
+          "log_growth_pct": 0.515,
+          "cagr_pct": 0.516,
+          "mdd_pct": -31.318,
+          "calmar": 0.016,
+          "sharpe": 0.146,
+          "ulcer_pct": 11.86,
+          "cdar95_pct": 25.317
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 4.133,
+          "logg_mean_pct": 4.151,
+          "logg_sd_pct": 3.594,
+          "logg_p80_pct": 7.014,
+          "logg_p95_pct": 9.811,
+          "mdd_median_pct": -27.892,
+          "ulcer_median_pct": 10.611,
+          "cdar95_median_pct": 23.346
+        },
+        "L1_excess_vs_null_median_pp": 11.283,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": -2.588,
+        "L1_excess_vs_SM_pp": 14.901,
+        "L1_size_resid_M30": {
+          "n_days": 726,
+          "log_growth_pct": 4.432,
+          "cagr_pct": 4.532,
+          "mdd_pct": -32.706,
+          "calmar": 0.139,
+          "sharpe": 0.326,
+          "ulcer_pct": 20.182,
+          "cdar95_pct": 29.927,
+          "annual_turnover": 4.65
+        },
+        "L1_sr_excess_vs_null_median_pp": 0.299,
+        "L1_sr_null_percentile": 54.0
+      },
+      "ex_2024_09_11": {
+        "L1_M30": {
+          "n_days": 668,
+          "log_growth_pct": 8.6,
+          "cagr_pct": 8.981,
+          "mdd_pct": -24.232,
+          "calmar": 0.371,
+          "sharpe": 0.565,
+          "ulcer_pct": 6.083,
+          "cdar95_pct": 17.303,
+          "annual_turnover": 2.35
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 668,
+          "log_growth_pct": 2.829,
+          "cagr_pct": 2.87,
+          "mdd_pct": -35.007,
+          "calmar": 0.082,
+          "sharpe": 0.239,
+          "ulcer_pct": 11.939,
+          "cdar95_pct": 26.515
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 668,
+          "log_growth_pct": -9.932,
+          "cagr_pct": -9.454,
+          "mdd_pct": -31.318,
+          "calmar": -0.302,
+          "sharpe": -0.317,
+          "ulcer_pct": 12.291,
+          "cdar95_pct": 24.978
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": -4.447,
+          "logg_mean_pct": -4.578,
+          "logg_sd_pct": 3.631,
+          "logg_p80_pct": -1.364,
+          "logg_p95_pct": 1.179,
+          "mdd_median_pct": -27.753,
+          "ulcer_median_pct": 10.948,
+          "cdar95_median_pct": 23.227
+        },
+        "L1_excess_vs_null_median_pp": 13.047,
+        "L1_null_percentile": 100.0,
+        "L1_excess_vs_Q1_pp": 5.771,
+        "L1_excess_vs_SM_pp": 18.532,
+        "L1_size_resid_M30": {
+          "n_days": 668,
+          "log_growth_pct": -3.591,
+          "cagr_pct": -3.527,
+          "mdd_pct": -32.706,
+          "calmar": -0.108,
+          "sharpe": -0.109,
+          "ulcer_pct": 20.94,
+          "cdar95_pct": 30.017,
+          "annual_turnover": 4.41
+        },
+        "L1_sr_excess_vs_null_median_pp": 0.856,
+        "L1_sr_null_percentile": 59.2
+      }
+    },
+    "per_year": {
+      "2022": {
+        "L1_M30": {
+          "n_days": 242,
+          "log_growth_pct": 10.144,
+          "cagr_pct": 10.676,
+          "mdd_pct": -24.232,
+          "calmar": 0.441,
+          "sharpe": 0.576,
+          "ulcer_pct": 7.777,
+          "cdar95_pct": 20.22,
+          "annual_turnover": 3.77
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 242,
+          "log_growth_pct": 5.036,
+          "cagr_pct": 5.165,
+          "mdd_pct": -25.628,
+          "calmar": 0.202,
+          "sharpe": 0.336,
+          "ulcer_pct": 8.279,
+          "cdar95_pct": 20.813
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 242,
+          "log_growth_pct": -11.195,
+          "cagr_pct": -10.591,
+          "mdd_pct": -29.082,
+          "calmar": -0.364,
+          "sharpe": -0.332,
+          "ulcer_pct": 11.84,
+          "cdar95_pct": 24.217
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": -3.196,
+          "logg_mean_pct": -3.026,
+          "logg_sd_pct": 7.074,
+          "logg_p80_pct": 2.419,
+          "logg_p95_pct": 8.277,
+          "mdd_median_pct": -24.17,
+          "ulcer_median_pct": 8.862,
+          "cdar95_median_pct": 19.671
+        },
+        "L1_excess_vs_null_median_pp": 13.34,
+        "L1_null_percentile": 96.4,
+        "L1_excess_vs_Q1_pp": 5.108,
+        "L1_excess_vs_SM_pp": 21.339,
+        "L1_size_resid_M30": {
+          "n_days": 242,
+          "log_growth_pct": -24.508,
+          "cagr_pct": -21.735,
+          "mdd_pct": -24.842,
+          "calmar": -0.875,
+          "sharpe": -1.078,
+          "ulcer_pct": 15.826,
+          "cdar95_pct": 23.182,
+          "annual_turnover": 4.72
+        },
+        "L1_sr_excess_vs_null_median_pp": -21.312,
+        "L1_sr_null_percentile": 0.0
+      },
+      "2023": {
+        "L1_M30": {
+          "n_days": 242,
+          "log_growth_pct": 18.241,
+          "cagr_pct": 20.01,
+          "mdd_pct": -5.236,
+          "calmar": 3.821,
+          "sharpe": 1.733,
+          "ulcer_pct": 1.822,
+          "cdar95_pct": 4.136,
+          "annual_turnover": 1.2
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 242,
+          "log_growth_pct": 32.502,
+          "cagr_pct": 38.406,
+          "mdd_pct": -9.042,
+          "calmar": 4.247,
+          "sharpe": 2.32,
+          "ulcer_pct": 2.777,
+          "cdar95_pct": 6.986
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 242,
+          "log_growth_pct": 7.204,
+          "cagr_pct": 7.47,
+          "mdd_pct": -12.246,
+          "calmar": 0.61,
+          "sharpe": 0.568,
+          "ulcer_pct": 4.694,
+          "cdar95_pct": 9.275
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 11.671,
+          "logg_mean_pct": 11.703,
+          "logg_sd_pct": 5.296,
+          "logg_p80_pct": 15.522,
+          "logg_p95_pct": 20.546,
+          "mdd_median_pct": -10.453,
+          "ulcer_median_pct": 3.644,
+          "cdar95_median_pct": 7.918
+        },
+        "L1_excess_vs_null_median_pp": 6.57,
+        "L1_null_percentile": 88.8,
+        "L1_excess_vs_Q1_pp": -14.261,
+        "L1_excess_vs_SM_pp": 11.037,
+        "L1_size_resid_M30": {
+          "n_days": 242,
+          "log_growth_pct": -4.815,
+          "cagr_pct": -4.701,
+          "mdd_pct": -20.075,
+          "calmar": -0.234,
+          "sharpe": -0.268,
+          "ulcer_pct": 11.214,
+          "cdar95_pct": 17.704,
+          "annual_turnover": 4.37
+        },
+        "L1_sr_excess_vs_null_median_pp": -16.486,
+        "L1_sr_null_percentile": 0.0
+      },
+      "2024": {
+        "L1_M30": {
+          "n_days": 242,
+          "log_growth_pct": 17.863,
+          "cagr_pct": 19.558,
+          "mdd_pct": -18.749,
+          "calmar": 1.043,
+          "sharpe": 0.871,
+          "ulcer_pct": 6.714,
+          "cdar95_pct": 13.87,
+          "annual_turnover": 2.26
+        },
+        "EW_MicroCap_Q1_Net": {
+          "n_days": 242,
+          "log_growth_pct": 16.473,
+          "cagr_pct": 17.907,
+          "mdd_pct": -35.007,
+          "calmar": 0.512,
+          "sharpe": 0.619,
+          "ulcer_pct": 17.883,
+          "cdar95_pct": 28.306
+        },
+        "EW_SizeMatched_Net": {
+          "n_days": 242,
+          "log_growth_pct": 5.535,
+          "cagr_pct": 5.691,
+          "mdd_pct": -27.653,
+          "calmar": 0.206,
+          "sharpe": 0.332,
+          "ulcer_pct": 12.574,
+          "cdar95_pct": 22.527
+        },
+        "MatchedRandom30_Null": {
+          "n_draws": 250,
+          "logg_median_pct": 3.98,
+          "logg_mean_pct": 3.777,
+          "logg_sd_pct": 6.704,
+          "logg_p80_pct": 9.114,
+          "logg_p95_pct": 15.444,
+          "mdd_median_pct": -24.894,
+          "ulcer_median_pct": 12.691,
+          "cdar95_median_pct": 21.63
+        },
+        "L1_excess_vs_null_median_pp": 13.883,
+        "L1_null_percentile": 96.8,
+        "L1_excess_vs_Q1_pp": 1.39,
+        "L1_excess_vs_SM_pp": 12.328,
+        "L1_size_resid_M30": {
+          "n_days": 242,
+          "log_growth_pct": 42.619,
+          "cagr_pct": 53.142,
+          "mdd_pct": -9.655,
+          "calmar": 5.504,
+          "sharpe": 2.067,
+          "ulcer_pct": 3.813,
+          "cdar95_pct": 8.382,
+          "annual_turnover": 4.85
+        },
+        "L1_sr_excess_vs_null_median_pp": 38.639,
+        "L1_sr_null_percentile": 100.0
+      }
+    }
+  },
+  "ic_diagnostics": {
+    "L1_size_resid_disc": {
+      "n_days": 2126,
+      "rank_ic_mean": 0.13736,
+      "within_top_decile_ic_mean": 0.05925,
+      "top_decile_minus_univ_bps": 168.7,
+      "within_mcap_q_ic": {
+        "Q1": 0.16785,
+        "Q2": 0.14251,
+        "Q3": 0.13786,
+        "Q4": 0.12782,
+        "Q5": 0.1049
+      }
+    },
+    "L1_size_resid_rep": {
+      "n_days": 720,
+      "rank_ic_mean": 0.0892,
+      "within_top_decile_ic_mean": 0.00828,
+      "top_decile_minus_univ_bps": 58.52,
+      "within_mcap_q_ic": {
+        "Q1": 0.11136,
+        "Q2": 0.09499,
+        "Q3": 0.09382,
+        "Q4": 0.08059,
+        "Q5": 0.06225
+      }
+    },
+    "L1_orig_disc": {
+      "n_days": 2126,
+      "rank_ic_mean": 0.15045,
+      "within_top_decile_ic_mean": 0.07153,
+      "top_decile_minus_univ_bps": 164.7,
+      "within_mcap_q_ic": {
+        "Q1": 0.18151,
+        "Q2": 0.15453,
+        "Q3": 0.14942,
+        "Q4": 0.13879,
+        "Q5": 0.11827
+      }
+    },
+    "L1_orig_rep": {
+      "n_days": 720,
+      "rank_ic_mean": 0.1158,
+      "within_top_decile_ic_mean": 0.02458,
+      "top_decile_minus_univ_bps": 48.04,
+      "within_mcap_q_ic": {
+        "Q1": 0.13563,
+        "Q2": 0.12256,
+        "Q3": 0.12291,
+        "Q4": 0.10976,
+        "Q5": 0.083
+      }
+    }
+  }
+}

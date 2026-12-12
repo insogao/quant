@@ -1,0 +1,100 @@
+{
+  "null_disc_B250": {
+    "n_draws": 250,
+    "logg_median_pct": 9.314,
+    "logg_mean_pct": 9.342,
+    "logg_sd_pct": 2.577,
+    "logg_p80_pct": 11.517,
+    "logg_p95_pct": 13.292,
+    "mdd_median_pct": -67.213,
+    "ulcer_median_pct": 40.846,
+    "cdar95_median_pct": 62.478
+  },
+  "null_rep_B250": {
+    "n_draws": 250,
+    "logg_median_pct": 3.7,
+    "logg_mean_pct": 3.755,
+    "logg_sd_pct": 3.736,
+    "logg_p80_pct": 6.333,
+    "logg_p95_pct": 10.435,
+    "mdd_median_pct": -29.006,
+    "ulcer_median_pct": 11.45,
+    "cdar95_median_pct": 25.108
+  },
+  "arms": {
+    "L_V1_s20261128_yrank5": {
+      "disc_ic": 0.15639,
+      "disc_p0_log_g": 47.68,
+      "disc_p0_mdd": -31.05,
+      "disc_p0_calmar": 1.968,
+      "disc_p0_ulcer": 9.38,
+      "disc_p0_cdar95": 24.1,
+      "disc_5ph_mean": 48.6,
+      "disc_5ph_sd": 3.48,
+      "disc_5ph_range": [
+        43.66,
+        52.09
+      ],
+      "disc_excess_vs_s0b_null_med_pp": 38.37,
+      "disc_gt_s0b_null_p95": true,
+      "rep_ic": 0.1173,
+      "rep_p0_log_g": 13.82,
+      "rep_p0_mdd": -37.29,
+      "rep_p0_calmar": 0.397,
+      "rep_p0_ulcer": 11.53,
+      "rep_p0_cdar95": 27.59,
+      "rep_p0_yrs": {
+        "2022": 18.59,
+        "2023": 20.38,
+        "2024": 2.5
+      },
+      "rep_5ph_mean": 16.08,
+      "rep_5ph_sd": 3.78,
+      "rep_5ph_range": [
+        12.06,
+        21.69
+      ],
+      "rep_excess_vs_s0b_null_med_pp": 10.12,
+      "rep_gt_s0b_null_p95": true,
+      "top30_0603_st": 7,
+      "top30_0603_delist": 2
+    },
+    "L_V1_5seed_yrank5": {
+      "disc_ic": 0.15766,
+      "disc_p0_log_g": 49.02,
+      "disc_p0_mdd": -31.36,
+      "disc_p0_calmar": 2.018,
+      "disc_p0_ulcer": 8.84,
+      "disc_p0_cdar95": 22.96,
+      "disc_5ph_mean": 49.26,
+      "disc_5ph_sd": 2.58,
+      "disc_5ph_range": [
+        46.43,
+        52.47
+      ],
+      "disc_excess_vs_s0b_null_med_pp": 39.71,
+      "disc_gt_s0b_null_p95": true,
+      "rep_ic": 0.11771,
+      "rep_p0_log_g": 12.06,
+      "rep_p0_mdd": -37.22,
+      "rep_p0_calmar": 0.344,
+      "rep_p0_ulcer": 10.93,
+      "rep_p0_cdar95": 25.66,
+      "rep_p0_yrs": {
+        "2022": 12.92,
+        "2023": 22.44,
+        "2024": 0.82
+      },
+      "rep_5ph_mean": 16.78,
+      "rep_5ph_sd": 3.42,
+      "rep_5ph_range": [
+        12.06,
+        20.73
+      ],
+      "rep_excess_vs_s0b_null_med_pp": 8.36,
+      "rep_gt_s0b_null_p95": true,
+      "top30_0603_st": 5,
+      "top30_0603_delist": 2
+    }
+  }
+}

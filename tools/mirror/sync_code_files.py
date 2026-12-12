@@ -39,6 +39,8 @@ def main() -> None:
         assert not any(s in t for s in bm.SECRET_MARKERS), f"credential-like content in {r}"
         dst = bm.STAGE / r
         dst.parent.mkdir(parents=True, exist_ok=True)
+        if dst.exists():
+            dst.unlink()
         shutil.copy2(src, dst)
         man["files"][r] = {"kind": "code", "size": dst.stat().st_size, "sha256": bm.sha256(dst)}
         rels.append(r)

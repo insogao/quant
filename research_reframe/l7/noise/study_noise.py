@@ -102,9 +102,19 @@ def resolve_study_paths(data_root: Path | None = None) -> dict[str, Path]:
     cache_dir = rf / "data" / "cache"
     panel_20_24 = cache_dir / "panel_trunc_2024-12-31_2f47f427f8ef.parquet"
     if not panel_20_24.exists() and cache_dir.exists():
-        cands = sorted(cache_dir.glob("panel_trunc_2024-12-31_*.parquet"))
-        if cands:
-            panel_20_24 = cands[-1]
+        # F09 fail-closed: never fall back to arbitrary sorted(glob)[-1] (which picks stale v1 schema);
+        # only accept a cached panel whose .meta.json explicitly declares schema_version v2_no_prebse.
+        matched: list[Path] = []
+        for cand in sorted(cache_dir.glob("panel_trunc_2024-12-31_*.parquet")):
+            mp = cand.with_suffix(".meta.json")
+            if mp.exists():
+                try:
+                    if json.loads(mp.read_text(encoding="utf-8")).get("schema_version") == "common_trunc_panel_v2_no_prebse":
+                        matched.append(cand)
+                except Exception:
+                    pass
+        if len(matched) == 1:
+            panel_20_24 = matched[0]
     return {
         "root": root,
         "prereg": rf / "l7" / "noise" / "PREREG_NOISE.md",

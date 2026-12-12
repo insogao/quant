@@ -93,3 +93,22 @@ research_reframe/l7/rearview/results/stageB_meta.json
 **/results/**/telemetry.json
 tools/memsnap/snaps/
 tools/mirror/stage_*/
+
+# 2026-12-12: model checkpoint metadata, error dumps, sealed-period ledgers
+**/ckpts/
+*.err
+research_reframe/holdout/sealed_*.tsv
+research_reframe/l7/v1_converge/results/**/*profile*.json
+research_reframe/l7/v1_converge/results/**/t4_probe*.json
+# DAYTOKEN = "day token" feature research, not credentials (re-include despite *token* rule)
+!research_reframe/l7/daytoken/
+!research_reframe/l7/daytoken/**
+research_reframe/l7/daytoken/cache/
+research_reframe/l7/daytoken/**/out/
+!research_reframe/l7_design/*DAYTOKEN*
+!research_reframe/l7_design/reviews/*DAYTOKEN*
+research_reframe/l7/daytoken/**/*.parquet
+research_reframe/l7/daytoken/**/*.log
+research_reframe/l7/daytoken/*.log
+research_reframe/l7/daytoken/**/work/
+research_reframe/l7/daytoken/**/__pycache__/

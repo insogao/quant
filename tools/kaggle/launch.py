@@ -47,29 +47,75 @@ def kaggle(*args: str, cwd: Path | None = None) -> str:
     return out
 
 
+def snapshot_and_pack_code(
+    root: Path,
+    rel_paths: list[str],
+    out_tar: Path | None,
+    *,
+    check_secrets: bool = True,
+    on_before_pack: callable | None = None,
+) -> tuple[dict[str, str], str, list[str]]:
+    """F29: Snapshot files once into memory, hash the snapshot, pack that exact snapshot atomically,
+    and detect/warn if any packaged file changed on disk during the build."""
+    import io
+
+    snap: dict[str, tuple[bytes, int, float]] = {}
+    files: dict[str, str] = {}
+    for rel in sorted(set(rel_paths)):
+        r = Path(rel).as_posix()
+        p = root / r
+        st = p.stat()
+        data = p.read_bytes()
+        if check_secrets and p.suffix in (".py", ".md", ".json", ".txt", ".toml", ".ini", ".cfg", ".sh") and len(data) < 5_000_000:
+            t = data.decode("utf-8", errors="ignore")
+            assert not any(s in t for s in bm.SECRET_MARKERS), f"credential-like content in {r}"
+        snap[r] = (data, st.st_mode & 0o777, st.st_mtime)
+        files[r] = hashlib.sha256(data).hexdigest()
+
+    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:16]
+    if on_before_pack is not None:
+        on_before_pack()
+
+    if out_tar is not None:
+        tmp_tar = out_tar.with_name(out_tar.name + ".tmp")
+        with tarfile.open(tmp_tar, "w:gz") as tf:
+            for r in sorted(snap):
+                data, mode, mtime = snap[r]
+                ti = tarfile.TarInfo(name=r)
+                ti.size = len(data)
+                ti.mode = mode or 0o644
+                ti.mtime = int(mtime)
+                tf.addfile(ti, io.BytesIO(data))
+        tmp_tar.replace(out_tar)
+
+    changed: list[str] = []
+    for r, expected_sha in files.items():
+        p = root / r
+        if not p.exists() or sha256(p) != expected_sha:
+            changed.append(r)
+    if changed:
+        print(
+            f"[WARN] F29: {len(changed)} packaged file(s) changed on disk during build "
+            f"(tarball matches frozen snapshot {digest}): {', '.join(changed)}",
+            flush=True,
+        )
+    return files, digest, changed
+
+
 def update_code(dry: bool) -> str:
-    """Stage all mirror code files into a tarball dataset; version it only if the content changed."""
+    """Stage all mirror code files into a tarball dataset atomically (F29); version only if changed."""
     d = KDIR / "datasets" / "quant-code"
     d.mkdir(parents=True, exist_ok=True)
-    files = {}
-    for rel in bm.iter_code():
-        r = Path(rel).as_posix()
-        if bm.excluded(r):
-            continue
-        p = ROOT / rel
-        if p.suffix in (".py", ".md", ".json", ".txt", ".toml", ".ini", ".cfg", ".sh") and p.stat().st_size < 5_000_000:
-            t = p.read_text(encoding="utf-8", errors="ignore")
-            assert not any(s in t for s in bm.SECRET_MARKERS), f"credential-like content in {r}"
-        files[r] = sha256(p)
-    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:16]
+    rels = [Path(rel).as_posix() for rel in bm.iter_code() if not bm.excluded(Path(rel).as_posix())]
     meta_p = d / "QUANT_CODE.json"
     old = json.loads(meta_p.read_text()) if meta_p.exists() else {}
+
+    # F29: Snapshot + hash + atomic pack from the exact same bytes
+    tp = d / "code.tar.gz"
+    files, digest, _changed = snapshot_and_pack_code(ROOT, rels, tp, check_secrets=True)
     if old.get("uploaded_digest") == digest:
         return digest
-    tp = d / "code.tar.gz"
-    with tarfile.open(tp, "w:gz") as tf:
-        for r in files:
-            tf.add(ROOT / r, arcname=r)
+
     git = bm.git_state()
     meta = {"digest": digest, "git": git, "built": dt.datetime.now().isoformat(timespec="seconds"), "files": files,
             "note": f"code {digest} @ {git.get('head', '')[:10]}"}
@@ -128,7 +174,7 @@ def push(spec: dict, inputs: dict, datasets: list[str], shard: dict | None, dry:
     (kd / "run.py").write_text(tpl.replace("__JOB_JSON__", js), encoding="utf-8")
     (kd / "kernel-metadata.json").write_text(json.dumps({
         "id": f"{OWNER}/{kid}", "title": kid, "code_file": "run.py", "language": "python", "kernel_type": "script",
-        "is_private": True, "enable_gpu": False, "enable_internet": True,
+        "is_private": True, "enable_gpu": bool(spec.get("resources", {}).get("gpu", False)), "enable_internet": True,
         "dataset_sources": [f"{OWNER}/quant-code", *datasets], "competition_sources": [], "kernel_sources": []}, indent=1))
     if not dry:
         print(kaggle("kernels", "push", "-p", ".", cwd=kd))
@@ -220,6 +266,7 @@ def main() -> None:
     ap.add_argument("--all-shards", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-code-update", action="store_true")
+    ap.add_argument("--skip-gate-tests", action="store_true", help="Skip running spec gate_tests locally")
     ap.add_argument("--collect", action="store_true")
     ap.add_argument("--local", action="store_true", help="run on this PC against the local data root")
     ap.add_argument("--max-threads", type=int, default=22, help="--local: cap on total threads of running local jobs")
@@ -227,6 +274,14 @@ def main() -> None:
     a = ap.parse_args()
     spec = json.loads((ROOT / "tools" / "jobs" / f"{a.job_id}.json").read_text(encoding="utf-8"))
     assert sha256(ROOT / spec["prereg_path"]) == spec["prereg_sha256"], "PREREG changed since the spec was frozen"
+    if spec.get("gate_tests") and not a.collect and not a.dry_run and not a.skip_gate_tests:
+        gt = spec["gate_tests"]
+        tpaths = [str(ROOT / p) for p in gt.get("paths", [])]
+        if tpaths:
+            env_gt = dict(os.environ, PYTHONPATH=str(ROOT))
+            cmd_gt = [sys.executable, "-m", "pytest", *tpaths, "-q"]
+            r_gt = subprocess.run(cmd_gt, cwd=ROOT, env=env_gt)
+            assert r_gt.returncode == 0, f"gate_tests failed (rc={r_gt.returncode}) for {a.job_id}"
     shards = spec.get("shards") or []
     if a.collect:
         dest = ROOT / spec["outputs"]["local_dir"]

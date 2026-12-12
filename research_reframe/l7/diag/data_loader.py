@@ -88,6 +88,10 @@ def load_truncated_panel(
         .select(cols)
         .collect(engine="streaming")
     )
+    # N005 (2026-12-11): BSE rows also need date >= securities_master pre_bse_cutoff_date (not only 2021-11-15)
+    from research_reframe.common.reference import drop_pre_bse_rows
+
+    raw = drop_pre_bse_rows(raw)
     assert_max_date_le_2024(raw, "panel_raw", "date", max_date=max_date)
 
     # Rename precomputed test-only column immediately so it can never be accidentally used
@@ -211,9 +215,12 @@ def trim_panel_to_work_window(
 
 def load_explicit_predictions(max_date: dt.date = MAX_ALLOWED_DATE) -> pl.DataFrame:
     """Load frozen C1_POS predictions by EXPLICIT filename (no glob, R1) and assert <= 2024-12-31."""
+    from research_reframe.common.config import forbid_shadow_path
+
     parts: list[pl.DataFrame] = []
     for fold, expected_year, fname in EXPLICIT_PRED_FILES:
         path = IMG_PRED_DIR / fname
+        forbid_shadow_path(path)
         assert path.exists(), f"Missing frozen prediction file: {path}"
         df = (
             pl.scan_parquet(path)

@@ -1,0 +1,51 @@
+{
+ "job_id": "E065_zmse_2t4",
+ "idea": "I077",
+ "name": "L7 V1-CONVERGE N_V1_zMSE seed 20261205 on Kaggle 2xT4 (y_rank5 Amendment A4, fp16 + GradScaler, micro_days=4, <=2024)",
+ "prereg_path": "research_reframe/l7_design/L7_V1_CONVERGE_SYNTHESIS_v0.2.md",
+ "prereg_sha256": "195dc13bf7569cd9a0517fed92eac9072ef2fb829b7a899f1367fcd21bec9897",
+ "prereg_repin_reason": "Re-pinned from d713314d... after Amendments A3 and A4 were appended to L7_V1_CONVERGE_SYNTHESIS_v0.2.md; expect_passed updated 9->17 for A1/A4/F03 tests in test_s0c.py (18 total - 1 local_only).",
+ "inputs": {
+  "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": "d5082801b63459aab647655505e91974eb2e30d8d3acf91acdc815aa19f53241",
+  "research_reframe/data/hist_oos/cache/x_raw_2011_2021.npy": "1e15912755293013c9f03c8d61421d68fd8b61a5ee597b617766b71f0b333c53",
+  "research_reframe/l7/nnopt/cache/meta_2020_2024.parquet": "f43a9243809de09f9467d27a1faa32fc1223db0e68cecd08d8076aa1a2e0f1ed",
+  "research_reframe/l7/nnopt/cache/x_raw_2020_2024.npy": "796735ffb157a6557b08b2798df471eda1ca610eef463cfea0c39efac3973937",
+  "research_reframe/l7/noise/cache/x_block_d_2011_2024.npy": "c3396ffb82868b863ce35d83864b962a72b30e475c62deefbe9a3b72a33b1ec6"
+ },
+ "code_paths": [
+  "research_reframe/common/",
+  "research_reframe/l7/noise/",
+  "research_reframe/l7/v1_converge/"
+ ],
+ "gate_tests": {
+  "paths": [
+   "research_reframe/l7/v1_converge/test_s0c.py"
+  ],
+  "expect_passed": 19,
+  "local_only": [
+   "test_e061_m30_parity_unchanged_le_2024"
+  ]
+ },
+ "command": "python -u -m research_reframe.l7.v1_converge.run_zmse_2gpu --out-dir {OUT_DIR} --seed 20261205 --micro-days 4 --epochs 20 --split-fold 33 --max-gpu-dataset-gib 12.0",
+ "env": {
+  "OMP_NUM_THREADS": 2,
+  "OPENBLAS_NUM_THREADS": 1,
+  "MKL_NUM_THREADS": 1,
+  "POLARS_MAX_THREADS": 2,
+  "P0_RSS_LIMIT_GIB": 24,
+  "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+ },
+ "outputs": {
+  "keep": ["*"],
+  "drop": [],
+  "local_dir": "research_reframe/l7/v1_converge/results/zmse_2t4"
+ },
+ "resources": {
+  "gpu": true,
+  "ram_gib_peak": 16.0,
+  "runtime_min_expected": 480,
+  "platform": "kaggle_gpu",
+  "workers": 2
+ },
+ "kaggle_kernel": "quant-e065-zmse-2t4"
+}

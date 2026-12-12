@@ -34,7 +34,7 @@ import numpy as np
 import pandas as pd
 import polars as pl
 
-from research_reframe.common.config import MAX_ALLOWED_DATE
+from research_reframe.common.config import MAX_ALLOWED_DATE, RESEARCH_POLICY, WindowPolicy, assert_policy_date
 from research_reframe.common.ledger import COMPONENTS, LoserExitPolicy
 from research_reframe.common.report import TRADING_DAYS_PER_YEAR_CN
 from research_reframe.dataset import disk_check
@@ -44,10 +44,12 @@ from research_reframe.decision_v3 import _lot_round_buy, compute_buy_value, comp
 CHINEXT_20PCT_DATE: dt.date = dt.date(2020, 8, 24)
 BSE_LAUNCH_DATE: dt.date = dt.date(2021, 11, 15)
 MAIN_REG_IPO_DATE: dt.date = dt.date(2023, 4, 10)
+ST_10PCT_DATE: dt.date = dt.date(2026, 7, 6)  # SSE/SZSE revised trading rules (2026-04-24, data notice N002)
 
 CHINEXT_20PCT_TS: pd.Timestamp = pd.Timestamp("2020-08-24")
 BSE_LAUNCH_TS: pd.Timestamp = pd.Timestamp("2021-11-15")
 MAIN_REG_IPO_TS: pd.Timestamp = pd.Timestamp("2023-04-10")
+ST_10PCT_TS: pd.Timestamp = pd.Timestamp("2026-07-06")
 
 DEFAULT_STALE_DAYS: int = 60
 DEFAULT_STALE_HAIRCUT: float = 0.50
@@ -56,9 +58,11 @@ __all__ = [
     "CHINEXT_20PCT_DATE",
     "BSE_LAUNCH_DATE",
     "MAIN_REG_IPO_DATE",
+    "ST_10PCT_DATE",
     "CHINEXT_20PCT_TS",
     "BSE_LAUNCH_TS",
     "MAIN_REG_IPO_TS",
+    "ST_10PCT_TS",
     "DEFAULT_STALE_DAYS",
     "DEFAULT_STALE_HAIRCUT",
     "is_bse_sym",
@@ -77,10 +81,15 @@ __all__ = [
     "EXEC_V2_USER_FEE",
     "EXEC_V2_VWAP5",
     "EXEC_V2_NEARLIMIT50",
+    "EXEC_V2_USER_CANONICAL",
+    "EXEC_V2_USER_VWAP5",
+    "EXEC_V2_USER_NEARLIMIT50",
+    "make_v1_lens_configs",
     "EXEC_V1_LEGACY",
     "compute_user_fees",
     "compute_user_buy_value",
     "lot_round_buy_exec_v2",
+    "build_pit_st_array",
     "build_exec_v2_aux_arrays",
     "run_exec_v2_ledger",
 ]
@@ -271,7 +280,9 @@ def statutory_limit_rate(
         return 0.20
     if board == "chinext":
         return 0.20 if ts >= CHINEXT_20PCT_TS else 0.10
-    return 0.05 if is_st else 0.10
+    if is_st:
+        return 0.10 if ts >= ST_10PCT_TS else 0.05
+    return 0.10
 
 
 def statutory_limit_price(
@@ -490,12 +501,36 @@ class ExecV2Config:
     record_trades: bool = False
     record_positions: bool = False           # True: record closed-position log (for P1 trade-level test)
     record_attribution: bool = False
+    st_source: str = "pit_st_history"        # F05: "pit_st_history" (official PIT st_history) | "legacy_st_proxy"
+    buy_limit_above_prev_close: float | None = None   # Action 6: e.g. 0.02 -> unfilled if open > prev_close*(1+x); slot stays cash
+    sell_limit_below_prev_close: float | None = None  # Action 6: e.g. 0.03 -> unfilled if open < prev_close*(1-x); retries next day
+    phase_offset: int = 0                             # Action 7: rebalance phase offset in [0, h-1] (0 = canonical)
 
 
 EXEC_V2_DEFAULT: ExecV2Config = ExecV2Config()
 EXEC_V2_USER_FEE: ExecV2Config = replace(EXEC_V2_DEFAULT, fee_mode="user")
 EXEC_V2_VWAP5: ExecV2Config = replace(EXEC_V2_DEFAULT, use_vwap5_fill=True)
 EXEC_V2_NEARLIMIT50: ExecV2Config = replace(EXEC_V2_DEFAULT, near_limit_fill_prob=0.50)
+
+# Uniform V1 reporting lenses (L7_V1_CONVERGE_SYNTHESIS_v0.2 §1 S0c):
+# All lenses use fee_mode="user", star_one_share_increment=True, max_one_lot_target_mult=1.5.
+EXEC_V2_USER_CANONICAL: ExecV2Config = replace(
+    EXEC_V2_DEFAULT,
+    fee_mode="user",
+    star_one_share_increment=True,
+    max_one_lot_target_mult=1.5,
+)
+EXEC_V2_USER_VWAP5: ExecV2Config = replace(EXEC_V2_USER_CANONICAL, use_vwap5_fill=True)
+EXEC_V2_USER_NEARLIMIT50: ExecV2Config = replace(EXEC_V2_USER_CANONICAL, near_limit_fill_prob=0.50)
+
+
+def make_v1_lens_configs(*, tercile_caps: tuple[int, int, int] | None = None) -> dict[str, ExecV2Config]:
+    """Return the three uniform V1 reporting lenses (`canonical`, `vwap5`, `nearlimit50`)."""
+    return {
+        "canonical": replace(EXEC_V2_USER_CANONICAL, tercile_caps=tercile_caps),
+        "vwap5": replace(EXEC_V2_USER_VWAP5, tercile_caps=tercile_caps),
+        "nearlimit50": replace(EXEC_V2_USER_NEARLIMIT50, tercile_caps=tercile_caps),
+    }
 EXEC_V1_LEGACY: ExecV2Config = ExecV2Config(
     stale_days=None,
     stale_haircut=1.0,
@@ -504,7 +539,46 @@ EXEC_V1_LEGACY: ExecV2Config = ExecV2Config(
     sell_blocks=True,
     block_opening_limit_buy=True,
     block_opening_limit_sell=False,
+    st_source="legacy_st_proxy",
 )
+
+
+def build_pit_st_array(
+    dates: pd.DatetimeIndex,
+    sid: dict[str, int],
+    *,
+    max_date: dt.date | None = None,
+) -> np.ndarray:
+    """Build `(T, S)` uint8 official PIT ST mask from `datahub/reference/st_history.parquet` (F05)."""
+    from research_reframe.common import reference as ref
+
+    shape = (len(dates), len(sid))
+    out = np.zeros(shape, dtype=np.uint8)
+    if len(dates) == 0 or len(sid) == 0:
+        return out
+    st_path = ref.REFERENCE_DIR / "st_history.parquet"
+    if not st_path.exists():
+        raise FileNotFoundError(f"Official PIT ST table missing: {st_path} (F05 fail-closed)")
+    bound = (max_date + dt.timedelta(days=1)) if max_date is not None else ref.RESEARCH_CUTOFF
+    st_hist = ref.load_st_history(max_date=bound)
+
+    # Map both exact symbol and 6-digit bare code -> sid index
+    code6_to_si: dict[str, int] = {}
+    for sym, idx in sid.items():
+        code6_to_si[str(sym).split(".")[0]] = idx
+
+    for r in st_hist.select(["symbol", "start_date", "end_date"]).iter_rows(named=True):
+        sym = str(r["symbol"])
+        si = sid.get(sym)
+        if si is None:
+            si = code6_to_si.get(sym.split(".")[0])
+        if si is None:
+            continue
+        t_lo = int(dates.searchsorted(pd.Timestamp(r["start_date"]), side="left"))
+        t_hi = int(dates.searchsorted(pd.Timestamp(r["end_date"]), side="right"))
+        if t_hi > t_lo:
+            out[t_lo:t_hi, si] = 1
+    return out
 
 
 def build_exec_v2_aux_arrays(
@@ -584,6 +658,7 @@ def build_exec_v2_aux_arrays(
 
     return {
         "st_proxy": st_arr,
+        "is_st_pit": build_pit_st_array(dates, sid, max_date=dates.max().date() if len(dates) else None),
         "ipo_age_days": ipo_age_arr,
         "ipo_pre_2020": ipo_pre_arr,
         "amt_decile": amt_dec_arr,
@@ -600,32 +675,65 @@ def run_exec_v2_ledger(
     cfg: ExecV2Config = EXEC_V2_DEFAULT,
     aux: dict[str, np.ndarray] | None = None,
     max_allowed_date: dt.date = MAX_ALLOWED_DATE,
+    window_policy: WindowPolicy = RESEARCH_POLICY,
     overlay_init_fn: Callable[[int, int, dict[str, Any], dict[str, np.ndarray], dict[str, np.ndarray]], None] | None = None,
     overlay_exit_fn: Callable[[int, int, dict[str, Any], dict[str, np.ndarray], dict[str, np.ndarray]], bool | str | None] | None = None,
     overlay_intraday_fn: Callable[[int, int, dict[str, Any], dict[str, np.ndarray], dict[str, np.ndarray]], tuple[str, float] | None] | None = None,
     overlay_day_end_fn: Callable[[int, dict[int, dict[str, Any]], dict[str, np.ndarray], dict[str, np.ndarray]], list[tuple[int, str]]] | None = None,
     overlay_start_date: pd.Timestamp | dt.date | None = None,
     buy_exclude_mask: np.ndarray | None = None,
+    m_by_date: dict[pd.Timestamp, int] | None = None,
+    group_by_date: dict[pd.Timestamp, dict[int, Any]] | None = None,
+    group_cap: int | None = None,
+    exec_price_fn: Callable[[int, int, str], float | None] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Run Module B wide-hold percentile loser-exit ledger under canonical EXEC_v2 (or legacy/lens config).
+
+    Optional risk overlays (COMBO, L8 2026-12-11; both default None = bit-identical to the original ledger):
+    - `m_by_date`: {signal date t -> target #names}. Executed on day t+1: per-name ticket stays NAV/M (so the
+      count IS the exposure), buys stop once holdings reach the target, and held names beyond the target are
+      sold at the open worst-rank-first (normal EXEC_v2 sell blocks; a blocked trim retries next day).
+    - `group_by_date` + `group_cap`: {signal date t -> {symbol idx -> group}}; a new buy is skipped when the
+      candidate's group already holds `group_cap` names (no forced sells). Not combinable with `tercile_caps`.
+    - `exec_price_fn(i, symbol_idx, side)` (E073 mode E, L8 2026-12-12; default None = bit-identical): for a regular
+      (non-overlay) buy / sell on day i, returns the RAW execution price chosen intraday by the caller, NaN if the order
+      cannot fill at its intraday time (buy skipped / sell kept pending and retried next day), or None to keep the
+      default open / VWAP5 execution. When a price is returned the opening limit / near-limit checks are skipped (the
+      caller already judged limits at its execution bar); fees use that price; marking stays at the open.
 
     - Under `EXEC_V1_LEGACY`, reproduces `run_tercile_constrained_b_ledger` / E045 / E046 bit-for-bit (`<1e-12`).
     - Under `EXEC_V2_DEFAULT`, enforces all 5 EXEC_v2 rules with exact daily NAV/cash identity.
     - Flag-gated overlay hooks (`overlay_init_fn`, `overlay_exit_fn`, `overlay_intraday_fn`) bypass
       `pos["due"]` while executing through normal EXEC_v2 sell blocks and exact NAV/cash identity.
     """
-    assert max_allowed_date <= MAX_ALLOWED_DATE
+    assert_policy_date(max_allowed_date, "exec_v2.max_allowed_date", window_policy)
     dates, sid, a = prepared
     max_ts = pd.Timestamp(max_allowed_date)
     assert dates.max() <= max_ts
     assert max(signals) <= max_ts
+    assert_policy_date(dates.max().date(), "exec_v2.dates", window_policy)
+    assert_policy_date(max(signals).date(), "exec_v2.signals", window_policy)
     symbols = np.array(list(sid))
     boards = np.array([classify_board_sym(str(s)) for s in symbols])
     date_strs = [d.strftime("%Y-%m-%d") for d in dates]
     overlay_start_ts = pd.Timestamp(overlay_start_date) if overlay_start_date is not None else None
+    m_map: dict[pd.Timestamp, int] | None = (
+        {pd.Timestamp(k).normalize(): int(v) for k, v in m_by_date.items()} if m_by_date is not None else None
+    )
+    g_map: dict[pd.Timestamp, dict[int, Any]] | None = (
+        {pd.Timestamp(k).normalize(): v for k, v in group_by_date.items()} if group_by_date is not None else None
+    )
+    if group_cap is not None:
+        assert g_map is not None, "group_cap requires group_by_date"
+        assert cfg.tercile_caps is None, "group_cap is not combinable with tercile_caps"
 
     aux = aux or {}
-    st_arr = aux.get("st_proxy")
+    if cfg.st_source == "pit_st_history" and "is_st_pit" in aux:
+        st_arr = aux.get("is_st_pit")
+    elif cfg.st_source == "legacy_st_proxy":
+        st_arr = aux.get("st_proxy")
+    else:
+        st_arr = aux.get("is_st_pit", aux.get("st_proxy"))
     ipo_age_arr = aux.get("ipo_age_days")
     ipo_pre_arr = aux.get("ipo_pre_2020")
     amt_dec_arr = aux.get("amt_decile")
@@ -672,9 +780,22 @@ def run_exec_v2_ledger(
         near_limit_sell_skips=0,
         overlay_triggers=0,
         overlay_exits=0,
+        exec_fn_buys=0,
+        exec_fn_sells=0,
+        exec_fn_blocked_buys=0,
+        exec_fn_blocked_sells=0,
+        exposure_trims=0,
+        group_cap_skips=0,
         cooldown_skips=0,
         entry_excluded_skips=0,
+        auction_limit_buy_submitted=0,
+        auction_limit_buy_filled=0,
+        auction_limit_buy_misses=0,
+        auction_limit_sell_submitted=0,
+        auction_limit_sell_filled=0,
+        auction_limit_sell_misses=0,
     )
+    auction_buy_events: list[tuple[int, int, bool, bool]] = []  # (day_i, sym_i, filled, missed_by_limit)
 
     def _inc_blk(yr: int, key: str) -> None:
         d = blocked_by_year.setdefault(
@@ -915,7 +1036,28 @@ def run_exec_v2_ledger(
             lower_close = _check_at_limit(i, symbol, float(a["close"][i, symbol]), ref_px, False, date)
             suspect = a["suspect_action"][i, symbol] == 1
 
-            if intraday_reason is None:
+            fn_px = exec_price_fn(i, symbol, "sell") if (exec_price_fn is not None and intraday_reason is None and fill_override_raw is None) else None
+            if fn_px is not None:
+                if not (np.isfinite(fn_px) and fn_px > 0.0):
+                    pos["pending_exit"] = True
+                    stats["exec_fn_blocked_sells"] += 1
+                    return False
+                fill_override_raw = float(fn_px)
+                stats["exec_fn_sells"] += 1
+            if fn_px is not None:
+                # E073 mode E: the caller judged limits at its intraday execution bar; keep the data-quality block only
+                if cfg.sell_blocks and suspect:
+                    pos["pending_exit"] = True
+                    stats["blocked_sell"] += 1
+                    _inc_blk(yr, "sell_suspect_action")
+                    return False
+            elif intraday_reason is None:
+                if cfg.sell_limit_below_prev_close is not None:
+                    stats["auction_limit_sell_submitted"] += 1
+                    if np.isfinite(ref_px) and ref_px > 0.0 and op < ref_px * (1.0 - float(cfg.sell_limit_below_prev_close)):
+                        pos["pending_exit"] = True
+                        stats["auction_limit_sell_misses"] += 1
+                        return False
                 if cfg.sell_blocks and (((oneprice or cfg.block_opening_limit_sell) and lower_open) or suspect):
                     pos["pending_exit"] = True
                     stats["blocked_sell"] += 1
@@ -1023,6 +1165,8 @@ def run_exec_v2_ledger(
                     )
                 )
             _record_closed_position(symbol, pos, value, fee, fill_px * factor, exit_reason_str)
+            if intraday_reason is None and cfg.sell_limit_below_prev_close is not None:
+                stats["auction_limit_sell_filled"] += 1
             del sleeve["pos"][symbol]
             return True
 
@@ -1032,9 +1176,17 @@ def run_exec_v2_ledger(
             factor = float(a["factor"][i, symbol])
             if not np.isfinite(op) or not np.isfinite(factor) or float(a["amount"][i, symbol]) <= 0.0:
                 return False
-            if is_buy_blocked(symbol):
-                return False
-            fill_px = exec_raw_px(symbol)
+            fn_px = exec_price_fn(i, symbol, "buy") if exec_price_fn is not None else None
+            if fn_px is not None:
+                if not (np.isfinite(fn_px) and fn_px > 0.0) or (cfg.buy_blocks and a["suspect_action"][i, symbol] == 1):
+                    stats["exec_fn_blocked_buys"] += 1
+                    return False
+                fill_px = float(fn_px)
+                stats["exec_fn_buys"] += 1
+            else:
+                if is_buy_blocked(symbol):
+                    return False
+                fill_px = exec_raw_px(symbol)
             sigma, amount = get_cost_inputs(symbol, None)
             avail = min(float(ticket_budget), float(sleeve["cash"]))
             _buy_val_fn = compute_user_buy_value if cfg.fee_mode == "user" else compute_buy_value
@@ -1151,7 +1303,7 @@ def run_exec_v2_ledger(
                 pre_open_pos[sym] = (float(pos["qty"]) * float(last[sym]), float(pos["qty"]) * px(sym, "open"))
 
         open_before = sleeve["cash"] + sum(p["qty"] * px(sym, "open") for sym, p in sleeve["pos"].items())
-        review = i > first and (i - first - 1) % policy.h == 0 and bool(ranking)
+        review = i > first and (i - first - 1 - int(cfg.phase_offset)) % policy.h == 0 and bool(ranking)
 
         # 0. Force-exit any non-pending held position exceeding stale_days
         if cfg.stale_days is not None:
@@ -1175,6 +1327,47 @@ def run_exec_v2_ledger(
             if (not pos.get("overlay_pending_exit", False)) and i < pos["due"]:
                 continue
             execute_sell(sym)
+
+        # 1b. Optional exposure trim (m_by_date): sell worst-ranked live holdings beyond today's target count
+        m_target: int | None = None
+        if m_map is not None:
+            m_target = int(m_map.get(prior.normalize(), policy.m)) if prior is not None else int(policy.m)
+            live_items = [
+                (sym, pos) for sym, pos in sleeve["pos"].items()
+                if not (pos.get("pending_exit", False) or pos.get("overlay_pending_exit", False)) and i > int(pos["entry_i"])
+            ]
+            n_pending = len(sleeve["pos"]) - len(live_items)
+            excess = len(live_items) + n_pending - m_target
+            if excess > 0 and live_items:
+                live_items.sort(key=lambda it: (ranks.get(it[0], 10**9), it[0]), reverse=True)
+                for sym, pos in live_items[:excess]:
+                    pos["pending_exit"] = True
+                    pos["due"] = min(int(pos["due"]), i)
+                    stats["exposure_trims"] += 1
+                    execute_sell(sym)
+
+        g_today: dict[int, Any] | None = None
+        g_extra: dict[Any, int] = {}  # candidates already queued (auction-limit branch) but not yet held
+        if group_cap is not None and g_map is not None:
+            g_today = g_map.get(prior.normalize(), {}) if prior is not None else {}
+
+        def group_blocked(symbol: int) -> bool:
+            if g_today is None:
+                return False
+            g_c = g_today.get(symbol)
+            if g_c is None:
+                return False
+            n_held = sum(1 for s_h in sleeve["pos"] if g_today.get(s_h) == g_c) + g_extra.get(g_c, 0)
+            if n_held >= int(group_cap):  # type: ignore[arg-type]
+                stats["group_cap_skips"] += 1
+                return True
+            return False
+
+        def group_add(symbol: int) -> None:
+            if g_today is not None:
+                g_c = g_today.get(symbol)
+                if g_c is not None:
+                    g_extra[g_c] = g_extra.get(g_c, 0) + 1
 
         if review:
             n_scored = len(ranking)
@@ -1200,26 +1393,78 @@ def run_exec_v2_ledger(
         # 2. Buys / Backfill
         if review and ranking:
             effective_m = min(policy.m, len(ranking))
-            slots = max(0, effective_m - len(sleeve["pos"]))
+            slot_cap = effective_m if m_target is None else min(effective_m, m_target)
+            slots = max(0, slot_cap - len(sleeve["pos"]))
             if slots > 0 and sleeve["cash"] > 1e-6:
                 equity_open = sum(p["qty"] * px(sym, "open") for sym, p in sleeve["pos"].items())
                 nav_open = sleeve["cash"] + equity_open
                 target_per_name = nav_open / max(effective_m, 1)
 
                 if cfg.tercile_caps is None:
-                    for sym in ranking:
-                        if len(sleeve["pos"]) >= effective_m or sleeve["cash"] <= 1.0:
-                            break
-                        if sym in sleeve["pos"]:
-                            continue
-                        if cfg.overlay_cooldown_days > 0 and i < cooldown_until.get(sym, -1):
-                            stats["cooldown_skips"] += 1
-                            continue
-                        if is_entry_excluded(sym):
-                            stats["entry_excluded_skips"] += 1
-                            continue
-                        sg_s = int(prior_sg.get(sym, -1))
-                        execute_buy(sym, target_per_name, sg_s)
+                    if cfg.buy_limit_above_prev_close is not None:
+                        # Action 6: user submits pre-auction limit buy orders for the top `slots` tradable targets
+                        # (skipping names that are untradable/limit-up-locked even under Limit-Up);
+                        # if open > prev_close * (1 + x), order is unfilled and that slot stays in cash until next rebalance.
+                        cands: list[int] = []
+                        for sym in ranking:
+                            if len(cands) >= slots:
+                                break
+                            if sym in sleeve["pos"]:
+                                continue
+                            if cfg.overlay_cooldown_days > 0 and i < cooldown_until.get(sym, -1):
+                                stats["cooldown_skips"] += 1
+                                continue
+                            if is_entry_excluded(sym):
+                                stats["entry_excluded_skips"] += 1
+                                continue
+                            op_c = float(a["open"][i, sym])
+                            fac_c = float(a["factor"][i, sym])
+                            if not np.isfinite(op_c) or not np.isfinite(fac_c) or float(a["amount"][i, sym]) <= 0.0:
+                                continue
+                            if is_buy_blocked(sym):
+                                continue
+                            if group_blocked(sym):
+                                continue
+                            cands.append(sym)
+                            group_add(sym)
+                        for sym in cands:
+                            if sleeve["cash"] <= 1.0:
+                                break
+                            stats["auction_limit_buy_submitted"] += 1
+                            op_s = float(a["open"][i, sym])
+                            ref_s = float(a["reference_close"][i, sym]) if "reference_close" in a else (float(a["close"][i - 1, sym]) if i > 0 else float("nan"))
+                            if (
+                                np.isfinite(op_s)
+                                and np.isfinite(ref_s)
+                                and ref_s > 0.0
+                                and op_s > ref_s * (1.0 + float(cfg.buy_limit_above_prev_close))
+                            ):
+                                stats["auction_limit_buy_misses"] += 1
+                                auction_buy_events.append((i, sym, False, True))
+                                continue
+                            sg_s = int(prior_sg.get(sym, -1))
+                            ok_b = execute_buy(sym, target_per_name, sg_s)
+                            if ok_b:
+                                stats["auction_limit_buy_filled"] += 1
+                                auction_buy_events.append((i, sym, True, False))
+                            else:
+                                auction_buy_events.append((i, sym, False, False))
+                    else:
+                        for sym in ranking:
+                            if len(sleeve["pos"]) >= slot_cap or sleeve["cash"] <= 1.0:
+                                break
+                            if sym in sleeve["pos"]:
+                                continue
+                            if cfg.overlay_cooldown_days > 0 and i < cooldown_until.get(sym, -1):
+                                stats["cooldown_skips"] += 1
+                                continue
+                            if is_entry_excluded(sym):
+                                stats["entry_excluded_skips"] += 1
+                                continue
+                            if group_blocked(sym):
+                                continue
+                            sg_s = int(prior_sg.get(sym, -1))
+                            execute_buy(sym, target_per_name, sg_s)
                 else:
                     held_counts = [0, 0, 0]
                     for sym, pos in sleeve["pos"].items():
@@ -1227,7 +1472,7 @@ def run_exec_v2_ledger(
                         if g_cur in (0, 1, 2):
                             held_counts[int(g_cur)] += 1
                     for sym in ranking:
-                        if len(sleeve["pos"]) >= effective_m or sleeve["cash"] <= 1.0:
+                        if len(sleeve["pos"]) >= slot_cap or sleeve["cash"] <= 1.0:
                             break
                         if sym in sleeve["pos"]:
                             continue
@@ -1411,6 +1656,8 @@ def run_exec_v2_ledger(
     stats["max_identity"] = max_identity
     stats["blocked_by_year"] = {str(k): v for k, v in sorted(blocked_by_year.items())}
     stats["stale_events"] = stale_events
+    if cfg.buy_limit_above_prev_close is not None:
+        stats["auction_buy_events"] = auction_buy_events
     if cfg.record_trades:
         stats["trades_df"] = pd.DataFrame(trades_log)
     if cfg.record_positions:

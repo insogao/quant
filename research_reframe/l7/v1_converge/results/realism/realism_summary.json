@@ -1,0 +1,2543 @@
+{
+  "timestamp": "2026-12-11T11:51:29",
+  "max_date_read": "2024-12-31",
+  "st_source": "pit_st_history",
+  "discovery": {
+    "action7": {
+      "mcap_coverage": {
+        "float_shares_cov": 1.0,
+        "any_shares_cov": 1.0,
+        "n_elig_pairs": 6797951
+      },
+      "arms": {
+        "CH4_Rule_M30": {
+          "lenses": {
+            "canonical": {
+              "n_days": 2132,
+              "logg_pct": 12.012,
+              "cagr_pct": 12.763,
+              "mdd_pct": -54.547,
+              "sharpe": 0.728,
+              "ulcer_pct": 26.95,
+              "cdar95_pct": 48.467,
+              "ann_turnover": 1.45,
+              "mean_cash_pct": 8.27,
+              "mean_positions": 29.91
+            },
+            "vwap5": {
+              "n_days": 2132,
+              "logg_pct": 11.607,
+              "cagr_pct": 12.308,
+              "mdd_pct": -55.273,
+              "sharpe": 0.705,
+              "ulcer_pct": 27.753,
+              "cdar95_pct": 49.294,
+              "ann_turnover": 1.45,
+              "mean_cash_pct": 7.97,
+              "mean_positions": 29.91
+            },
+            "nearlimit50": {
+              "n_days": 2132,
+              "logg_pct": 11.441,
+              "cagr_pct": 12.121,
+              "mdd_pct": -53.85,
+              "sharpe": 0.702,
+              "ulcer_pct": 27.102,
+              "cdar95_pct": 48.339,
+              "ann_turnover": 1.44,
+              "mean_cash_pct": 8.01,
+              "mean_positions": 29.91
+            }
+          },
+          "per_year_canonical": {
+            "2013": {
+              "n_days": 182,
+              "logg_pct": 13.605,
+              "cagr_pct": 14.574,
+              "mdd_pct": -13.595,
+              "sharpe": 0.891,
+              "ulcer_pct": 4.917,
+              "cdar95_pct": 12.215,
+              "ann_turnover": 1.66,
+              "mean_cash_pct": 9.6,
+              "mean_positions": 29.92
+            },
+            "2014": {
+              "n_days": 245,
+              "logg_pct": 39.477,
+              "cagr_pct": 48.405,
+              "mdd_pct": -8.726,
+              "sharpe": 2.852,
+              "ulcer_pct": 2.145,
+              "cdar95_pct": 6.569,
+              "ann_turnover": 1.85,
+              "mean_cash_pct": 9.25,
+              "mean_positions": 29.88
+            },
+            "2015": {
+              "n_days": 244,
+              "logg_pct": 55.123,
+              "cagr_pct": 73.539,
+              "mdd_pct": -41.449,
+              "sharpe": 1.71,
+              "ulcer_pct": 20.69,
+              "cdar95_pct": 39.619,
+              "ann_turnover": 1.87,
+              "mean_cash_pct": 4.48,
+              "mean_positions": 29.82
+            },
+            "2016": {
+              "n_days": 244,
+              "logg_pct": -2.227,
+              "cagr_pct": -2.203,
+              "mdd_pct": -23.269,
+              "sharpe": 0.004,
+              "ulcer_pct": 10.451,
+              "cdar95_pct": 21.443,
+              "ann_turnover": 1.49,
+              "mean_cash_pct": 8.19,
+              "mean_positions": 29.93
+            },
+            "2017": {
+              "n_days": 244,
+              "logg_pct": -9.233,
+              "cagr_pct": -8.82,
+              "mdd_pct": -14.1,
+              "sharpe": -0.828,
+              "ulcer_pct": 8.111,
+              "cdar95_pct": 13.437,
+              "ann_turnover": 1.26,
+              "mean_cash_pct": 9.76,
+              "mean_positions": 29.91
+            },
+            "2018": {
+              "n_days": 243,
+              "logg_pct": -41.571,
+              "cagr_pct": -34.013,
+              "mdd_pct": -43.065,
+              "sharpe": -2.518,
+              "ulcer_pct": 25.194,
+              "cdar95_pct": 41.061,
+              "ann_turnover": 1.49,
+              "mean_cash_pct": 7.64,
+              "mean_positions": 29.88
+            },
+            "2019": {
+              "n_days": 244,
+              "logg_pct": 20.812,
+              "cagr_pct": 23.136,
+              "mdd_pct": -18.343,
+              "sharpe": 1.438,
+              "ulcer_pct": 11.478,
+              "cdar95_pct": 17.465,
+              "ann_turnover": 1.34,
+              "mean_cash_pct": 8.05,
+              "mean_positions": 29.96
+            },
+            "2020": {
+              "n_days": 243,
+              "logg_pct": 1.896,
+              "cagr_pct": 1.914,
+              "mdd_pct": -12.386,
+              "sharpe": 0.202,
+              "ulcer_pct": 6.121,
+              "cdar95_pct": 11.333,
+              "ann_turnover": 0.98,
+              "mean_cash_pct": 7.26,
+              "mean_positions": 29.92
+            },
+            "2021": {
+              "n_days": 243,
+              "logg_pct": 30.33,
+              "cagr_pct": 35.433,
+              "mdd_pct": -9.816,
+              "sharpe": 2.641,
+              "ulcer_pct": 3.325,
+              "cdar95_pct": 8.159,
+              "ann_turnover": 1.15,
+              "mean_cash_pct": 10.55,
+              "mean_positions": 29.98
+            }
+          },
+          "phase5_canonical": {
+            "logg_pcts": [
+              12.012,
+              10.165,
+              12.176,
+              11.12,
+              10.847
+            ],
+            "mean_logg_pct": 11.264,
+            "sd_logg_pct": 0.836,
+            "min_logg_pct": 10.165,
+            "max_logg_pct": 12.176,
+            "mean_mdd_pct": -58.129
+          }
+        },
+        "L1_orig_M30": {
+          "lenses": {
+            "canonical": {
+              "n_days": 2132,
+              "logg_pct": 38.35,
+              "cagr_pct": 46.742,
+              "mdd_pct": -43.982,
+              "sharpe": 1.61,
+              "ulcer_pct": 11.516,
+              "cdar95_pct": 31.423,
+              "ann_turnover": 7.34,
+              "mean_cash_pct": 6.51,
+              "mean_positions": 29.87
+            },
+            "vwap5": {
+              "n_days": 2132,
+              "logg_pct": 38.638,
+              "cagr_pct": 47.164,
+              "mdd_pct": -43.321,
+              "sharpe": 1.626,
+              "ulcer_pct": 11.319,
+              "cdar95_pct": 31.05,
+              "ann_turnover": 7.34,
+              "mean_cash_pct": 6.61,
+              "mean_positions": 29.87
+            },
+            "nearlimit50": {
+              "n_days": 2132,
+              "logg_pct": 31.607,
+              "cagr_pct": 37.172,
+              "mdd_pct": -45.406,
+              "sharpe": 1.359,
+              "ulcer_pct": 11.811,
+              "cdar95_pct": 31.486,
+              "ann_turnover": 7.09,
+              "mean_cash_pct": 6.57,
+              "mean_positions": 29.88
+            }
+          },
+          "per_year_canonical": {
+            "2013": {
+              "n_days": 182,
+              "logg_pct": 43.283,
+              "cagr_pct": 54.161,
+              "mdd_pct": -11.917,
+              "sharpe": 2.066,
+              "ulcer_pct": 3.68,
+              "cdar95_pct": 9.774,
+              "ann_turnover": 8.04,
+              "mean_cash_pct": 7.88,
+              "mean_positions": 29.89
+            },
+            "2014": {
+              "n_days": 245,
+              "logg_pct": 58.94,
+              "cagr_pct": 80.291,
+              "mdd_pct": -7.257,
+              "sharpe": 3.221,
+              "ulcer_pct": 2.461,
+              "cdar95_pct": 6.172,
+              "ann_turnover": 6.44,
+              "mean_cash_pct": 6.93,
+              "mean_positions": 29.88
+            },
+            "2015": {
+              "n_days": 244,
+              "logg_pct": 109.987,
+              "cagr_pct": 200.378,
+              "mdd_pct": -43.982,
+              "sharpe": 2.809,
+              "ulcer_pct": 19.802,
+              "cdar95_pct": 40.945,
+              "ann_turnover": 9.02,
+              "mean_cash_pct": 9.03,
+              "mean_positions": 29.68
+            },
+            "2016": {
+              "n_days": 244,
+              "logg_pct": 27.592,
+              "cagr_pct": 31.774,
+              "mdd_pct": -29.794,
+              "sharpe": 1.074,
+              "ulcer_pct": 12.751,
+              "cdar95_pct": 26.51,
+              "ann_turnover": 6.92,
+              "mean_cash_pct": 7.02,
+              "mean_positions": 29.78
+            },
+            "2017": {
+              "n_days": 244,
+              "logg_pct": 56.693,
+              "cagr_pct": 76.285,
+              "mdd_pct": -20.059,
+              "sharpe": 2.641,
+              "ulcer_pct": 8.954,
+              "cdar95_pct": 18.434,
+              "ann_turnover": 8.49,
+              "mean_cash_pct": 7.7,
+              "mean_positions": 29.92
+            },
+            "2018": {
+              "n_days": 243,
+              "logg_pct": -13.903,
+              "cagr_pct": -12.98,
+              "mdd_pct": -33.471,
+              "sharpe": -0.387,
+              "ulcer_pct": 16.196,
+              "cdar95_pct": 30.091,
+              "ann_turnover": 6.3,
+              "mean_cash_pct": 6.43,
+              "mean_positions": 29.9
+            },
+            "2019": {
+              "n_days": 244,
+              "logg_pct": 33.401,
+              "cagr_pct": 39.655,
+              "mdd_pct": -15.24,
+              "sharpe": 1.738,
+              "ulcer_pct": 6.951,
+              "cdar95_pct": 12.788,
+              "ann_turnover": 6.13,
+              "mean_cash_pct": 5.48,
+              "mean_positions": 29.94
+            },
+            "2020": {
+              "n_days": 243,
+              "logg_pct": 9.508,
+              "cagr_pct": 9.975,
+              "mdd_pct": -15.257,
+              "sharpe": 0.555,
+              "ulcer_pct": 4.922,
+              "cdar95_pct": 11.562,
+              "ann_turnover": 7.06,
+              "mean_cash_pct": 6.13,
+              "mean_positions": 29.91
+            },
+            "2021": {
+              "n_days": 243,
+              "logg_pct": 20.415,
+              "cagr_pct": 22.649,
+              "mdd_pct": -12.722,
+              "sharpe": 1.173,
+              "ulcer_pct": 4.113,
+              "cdar95_pct": 10.016,
+              "ann_turnover": 7.81,
+              "mean_cash_pct": 2.35,
+              "mean_positions": 29.93
+            }
+          },
+          "phase5_canonical": {
+            "logg_pcts": [
+              38.35,
+              45.742,
+              41.894,
+              45.617,
+              45.696
+            ],
+            "mean_logg_pct": 43.46,
+            "sd_logg_pct": 3.295,
+            "min_logg_pct": 38.35,
+            "max_logg_pct": 45.742,
+            "mean_mdd_pct": -37.873
+          }
+        },
+        "L_V1_yrank5_M30": {
+          "lenses": {
+            "canonical": {
+              "n_days": 2132,
+              "logg_pct": 48.911,
+              "cagr_pct": 63.086,
+              "mdd_pct": -30.418,
+              "sharpe": 2.002,
+              "ulcer_pct": 9.093,
+              "cdar95_pct": 22.879,
+              "ann_turnover": 6.66,
+              "mean_cash_pct": 7.12,
+              "mean_positions": 29.86
+            },
+            "vwap5": {
+              "n_days": 2132,
+              "logg_pct": 49.244,
+              "cagr_pct": 63.63,
+              "mdd_pct": -29.425,
+              "sharpe": 2.017,
+              "ulcer_pct": 9.02,
+              "cdar95_pct": 22.53,
+              "ann_turnover": 6.66,
+              "mean_cash_pct": 7.16,
+              "mean_positions": 29.86
+            },
+            "nearlimit50": {
+              "n_days": 2132,
+              "logg_pct": 39.412,
+              "cagr_pct": 48.307,
+              "mdd_pct": -32.476,
+              "sharpe": 1.628,
+              "ulcer_pct": 9.62,
+              "cdar95_pct": 23.644,
+              "ann_turnover": 6.54,
+              "mean_cash_pct": 6.66,
+              "mean_positions": 29.86
+            }
+          },
+          "per_year_canonical": {
+            "2013": {
+              "n_days": 182,
+              "logg_pct": 48.007,
+              "cagr_pct": 61.619,
+              "mdd_pct": -9.6,
+              "sharpe": 2.458,
+              "ulcer_pct": 3.058,
+              "cdar95_pct": 8.033,
+              "ann_turnover": 6.78,
+              "mean_cash_pct": 10.88,
+              "mean_positions": 29.66
+            },
+            "2014": {
+              "n_days": 245,
+              "logg_pct": 53.904,
+              "cagr_pct": 71.436,
+              "mdd_pct": -12.778,
+              "sharpe": 2.825,
+              "ulcer_pct": 3.091,
+              "cdar95_pct": 9.319,
+              "ann_turnover": 5.69,
+              "mean_cash_pct": 7.93,
+              "mean_positions": 29.82
+            },
+            "2015": {
+              "n_days": 244,
+              "logg_pct": 147.49,
+              "cagr_pct": 337.058,
+              "mdd_pct": -30.418,
+              "sharpe": 3.804,
+              "ulcer_pct": 9.784,
+              "cdar95_pct": 26.176,
+              "ann_turnover": 7.0,
+              "mean_cash_pct": 8.98,
+              "mean_positions": 29.77
+            },
+            "2016": {
+              "n_days": 244,
+              "logg_pct": 101.146,
+              "cagr_pct": 174.96,
+              "mdd_pct": -27.792,
+              "sharpe": 3.438,
+              "ulcer_pct": 10.212,
+              "cdar95_pct": 25.238,
+              "ann_turnover": 7.89,
+              "mean_cash_pct": 10.14,
+              "mean_positions": 29.8
+            },
+            "2017": {
+              "n_days": 244,
+              "logg_pct": 22.362,
+              "cagr_pct": 25.06,
+              "mdd_pct": -15.979,
+              "sharpe": 1.13,
+              "ulcer_pct": 8.394,
+              "cdar95_pct": 15.364,
+              "ann_turnover": 6.65,
+              "mean_cash_pct": 6.74,
+              "mean_positions": 29.87
+            },
+            "2018": {
+              "n_days": 243,
+              "logg_pct": -4.061,
+              "cagr_pct": -3.979,
+              "mdd_pct": -23.669,
+              "sharpe": -0.004,
+              "ulcer_pct": 10.98,
+              "cdar95_pct": 20.974,
+              "ann_turnover": 7.51,
+              "mean_cash_pct": 4.5,
+              "mean_positions": 29.9
+            },
+            "2019": {
+              "n_days": 244,
+              "logg_pct": 44.28,
+              "cagr_pct": 55.705,
+              "mdd_pct": -13.773,
+              "sharpe": 1.999,
+              "ulcer_pct": 5.455,
+              "cdar95_pct": 11.592,
+              "ann_turnover": 6.55,
+              "mean_cash_pct": 6.08,
+              "mean_positions": 29.99
+            },
+            "2020": {
+              "n_days": 243,
+              "logg_pct": 13.06,
+              "cagr_pct": 13.951,
+              "mdd_pct": -15.522,
+              "sharpe": 0.708,
+              "ulcer_pct": 6.791,
+              "cdar95_pct": 13.923,
+              "ann_turnover": 5.71,
+              "mean_cash_pct": 5.8,
+              "mean_positions": 29.93
+            },
+            "2021": {
+              "n_days": 243,
+              "logg_pct": 13.251,
+              "cagr_pct": 14.17,
+              "mdd_pct": -10.786,
+              "sharpe": 0.862,
+              "ulcer_pct": 4.309,
+              "cdar95_pct": 9.305,
+              "ann_turnover": 6.18,
+              "mean_cash_pct": 4.0,
+              "mean_positions": 29.98
+            }
+          },
+          "phase5_canonical": {
+            "logg_pcts": [
+              48.911,
+              50.727,
+              47.007,
+              52.399,
+              46.465
+            ],
+            "mean_logg_pct": 49.102,
+            "sd_logg_pct": 2.494,
+            "min_logg_pct": 46.465,
+            "max_logg_pct": 52.399,
+            "mean_mdd_pct": -37.964
+          }
+        }
+      }
+    },
+    "action6": {
+      "L1_orig_M30": {
+        "buy_lim_1pct__sell_mkt_open": {
+          "buy_limit": 0.01,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 21.488,
+            "cagr_pct": 23.972,
+            "mdd_pct": -34.326,
+            "sharpe": 1.022,
+            "ulcer_pct": 12.743,
+            "cdar95_pct": 25.675,
+            "ann_turnover": 6.06,
+            "mean_cash_pct": 9.65,
+            "mean_positions": 28.66
+          },
+          "buy_submitted": 2262,
+          "buy_filled": 1743,
+          "buy_misses_by_limit": 519,
+          "buy_fill_rate_pct": 77.06,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 518,
+            "n_filled": 1644,
+            "missed_5d_open_to_open": {
+              "n": 517,
+              "mean_pct": 5.968,
+              "median_pct": 0.174
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 517,
+              "mean_pct": 12.266,
+              "median_pct": 4.582
+            },
+            "filled_5d_open_to_open": {
+              "n": 1640,
+              "mean_pct": 1.122,
+              "median_pct": 1.206
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1640,
+              "mean_pct": 0.81,
+              "median_pct": 1.159
+            }
+          }
+        },
+        "buy_lim_2pct__sell_mkt_open": {
+          "buy_limit": 0.02,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 22.692,
+            "cagr_pct": 25.473,
+            "mdd_pct": -34.816,
+            "sharpe": 1.059,
+            "ulcer_pct": 11.796,
+            "cdar95_pct": 26.627,
+            "ann_turnover": 6.31,
+            "mean_cash_pct": 8.79,
+            "mean_positions": 29.01
+          },
+          "buy_submitted": 2179,
+          "buy_filled": 1808,
+          "buy_misses_by_limit": 371,
+          "buy_fill_rate_pct": 82.97,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 370,
+            "n_filled": 1711,
+            "missed_5d_open_to_open": {
+              "n": 370,
+              "mean_pct": 8.251,
+              "median_pct": 0.957
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 370,
+              "mean_pct": 16.196,
+              "median_pct": 7.766
+            },
+            "filled_5d_open_to_open": {
+              "n": 1707,
+              "mean_pct": 1.019,
+              "median_pct": 1.011
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1707,
+              "mean_pct": 0.867,
+              "median_pct": 1.139
+            }
+          }
+        },
+        "buy_lim_3pct__sell_mkt_open": {
+          "buy_limit": 0.03,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 23.261,
+            "cagr_pct": 26.189,
+            "mdd_pct": -35.813,
+            "sharpe": 1.072,
+            "ulcer_pct": 11.602,
+            "cdar95_pct": 27.23,
+            "ann_turnover": 6.46,
+            "mean_cash_pct": 8.26,
+            "mean_positions": 29.15
+          },
+          "buy_submitted": 2159,
+          "buy_filled": 1851,
+          "buy_misses_by_limit": 308,
+          "buy_fill_rate_pct": 85.73,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 308,
+            "n_filled": 1753,
+            "missed_5d_open_to_open": {
+              "n": 308,
+              "mean_pct": 9.305,
+              "median_pct": -0.105
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 308,
+              "mean_pct": 18.232,
+              "median_pct": 8.913
+            },
+            "filled_5d_open_to_open": {
+              "n": 1749,
+              "mean_pct": 1.076,
+              "median_pct": 1.054
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1749,
+              "mean_pct": 1.048,
+              "median_pct": 1.213
+            }
+          }
+        },
+        "buy_lim_5pct__sell_mkt_open": {
+          "buy_limit": 0.05,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 22.617,
+            "cagr_pct": 25.378,
+            "mdd_pct": -37.838,
+            "sharpe": 1.041,
+            "ulcer_pct": 12.015,
+            "cdar95_pct": 27.996,
+            "ann_turnover": 6.61,
+            "mean_cash_pct": 7.72,
+            "mean_positions": 29.31
+          },
+          "buy_submitted": 2132,
+          "buy_filled": 1895,
+          "buy_misses_by_limit": 237,
+          "buy_fill_rate_pct": 88.88,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 237,
+            "n_filled": 1796,
+            "missed_5d_open_to_open": {
+              "n": 237,
+              "mean_pct": 12.858,
+              "median_pct": 3.571
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 237,
+              "mean_pct": 23.152,
+              "median_pct": 13.928
+            },
+            "filled_5d_open_to_open": {
+              "n": 1792,
+              "mean_pct": 1.001,
+              "median_pct": 0.958
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1792,
+              "mean_pct": 1.137,
+              "median_pct": 1.2
+            }
+          }
+        },
+        "buy_limit_up__sell_mkt_open": {
+          "buy_limit": null,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 38.35,
+            "cagr_pct": 46.742,
+            "mdd_pct": -43.982,
+            "sharpe": 1.61,
+            "ulcer_pct": 11.516,
+            "cdar95_pct": 31.423,
+            "ann_turnover": 7.34,
+            "mean_cash_pct": 6.51,
+            "mean_positions": 29.87
+          },
+          "buy_submitted": 0,
+          "buy_filled": 0,
+          "buy_misses_by_limit": 0,
+          "buy_fill_rate_pct": 100.0,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": null
+        },
+        "buy_lim_1pct__sell_lim_m3pct": {
+          "buy_limit": 0.01,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 21.693,
+            "cagr_pct": 24.225,
+            "mdd_pct": -35.337,
+            "sharpe": 1.023,
+            "ulcer_pct": 12.492,
+            "cdar95_pct": 25.772,
+            "ann_turnover": 6.05,
+            "mean_cash_pct": 10.04,
+            "mean_positions": 28.52
+          },
+          "buy_submitted": 2263,
+          "buy_filled": 1740,
+          "buy_misses_by_limit": 523,
+          "buy_fill_rate_pct": 76.89,
+          "sell_submitted": 1847,
+          "sell_filled": 1676,
+          "sell_misses_by_limit": 171,
+          "sell_fill_rate_pct": 90.74,
+          "opportunity_cost": {
+            "n_missed_by_limit": 522,
+            "n_filled": 1640,
+            "missed_5d_open_to_open": {
+              "n": 519,
+              "mean_pct": 6.096,
+              "median_pct": 0.152
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 519,
+              "mean_pct": 12.457,
+              "median_pct": 4.582
+            },
+            "filled_5d_open_to_open": {
+              "n": 1636,
+              "mean_pct": 1.078,
+              "median_pct": 1.262
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1636,
+              "mean_pct": 0.835,
+              "median_pct": 1.238
+            }
+          }
+        },
+        "buy_lim_2pct__sell_lim_m3pct": {
+          "buy_limit": 0.02,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 23.525,
+            "cagr_pct": 26.522,
+            "mdd_pct": -34.835,
+            "sharpe": 1.09,
+            "ulcer_pct": 11.475,
+            "cdar95_pct": 25.374,
+            "ann_turnover": 6.29,
+            "mean_cash_pct": 9.13,
+            "mean_positions": 28.84
+          },
+          "buy_submitted": 2184,
+          "buy_filled": 1802,
+          "buy_misses_by_limit": 382,
+          "buy_fill_rate_pct": 82.51,
+          "sell_submitted": 1918,
+          "sell_filled": 1739,
+          "sell_misses_by_limit": 179,
+          "sell_fill_rate_pct": 90.67,
+          "opportunity_cost": {
+            "n_missed_by_limit": 381,
+            "n_filled": 1704,
+            "missed_5d_open_to_open": {
+              "n": 380,
+              "mean_pct": 8.114,
+              "median_pct": 0.854
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 380,
+              "mean_pct": 16.122,
+              "median_pct": 7.727
+            },
+            "filled_5d_open_to_open": {
+              "n": 1701,
+              "mean_pct": 1.003,
+              "median_pct": 1.067
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1701,
+              "mean_pct": 0.886,
+              "median_pct": 1.223
+            }
+          }
+        },
+        "buy_lim_3pct__sell_lim_m3pct": {
+          "buy_limit": 0.03,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 22.718,
+            "cagr_pct": 25.506,
+            "mdd_pct": -38.533,
+            "sharpe": 1.049,
+            "ulcer_pct": 11.794,
+            "cdar95_pct": 27.329,
+            "ann_turnover": 6.34,
+            "mean_cash_pct": 8.84,
+            "mean_positions": 29.0
+          },
+          "buy_submitted": 2133,
+          "buy_filled": 1819,
+          "buy_misses_by_limit": 314,
+          "buy_fill_rate_pct": 85.28,
+          "sell_submitted": 1928,
+          "sell_filled": 1756,
+          "sell_misses_by_limit": 172,
+          "sell_fill_rate_pct": 91.08,
+          "opportunity_cost": {
+            "n_missed_by_limit": 314,
+            "n_filled": 1719,
+            "missed_5d_open_to_open": {
+              "n": 313,
+              "mean_pct": 9.329,
+              "median_pct": -0.008
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 313,
+              "mean_pct": 18.333,
+              "median_pct": 8.97
+            },
+            "filled_5d_open_to_open": {
+              "n": 1716,
+              "mean_pct": 0.979,
+              "median_pct": 1.057
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1716,
+              "mean_pct": 0.987,
+              "median_pct": 1.249
+            }
+          }
+        },
+        "buy_lim_5pct__sell_lim_m3pct": {
+          "buy_limit": 0.05,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 21.64,
+            "cagr_pct": 24.16,
+            "mdd_pct": -40.116,
+            "sharpe": 0.994,
+            "ulcer_pct": 13.237,
+            "cdar95_pct": 29.644,
+            "ann_turnover": 6.52,
+            "mean_cash_pct": 8.19,
+            "mean_positions": 29.15
+          },
+          "buy_submitted": 2115,
+          "buy_filled": 1870,
+          "buy_misses_by_limit": 245,
+          "buy_fill_rate_pct": 88.42,
+          "sell_submitted": 2001,
+          "sell_filled": 1809,
+          "sell_misses_by_limit": 192,
+          "sell_fill_rate_pct": 90.4,
+          "opportunity_cost": {
+            "n_missed_by_limit": 245,
+            "n_filled": 1770,
+            "missed_5d_open_to_open": {
+              "n": 244,
+              "mean_pct": 12.77,
+              "median_pct": 3.481
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 244,
+              "mean_pct": 23.136,
+              "median_pct": 14.042
+            },
+            "filled_5d_open_to_open": {
+              "n": 1767,
+              "mean_pct": 0.843,
+              "median_pct": 0.919
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1767,
+              "mean_pct": 0.996,
+              "median_pct": 1.213
+            }
+          }
+        },
+        "buy_limit_up__sell_lim_m3pct": {
+          "buy_limit": null,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 37.322,
+            "cagr_pct": 45.241,
+            "mdd_pct": -43.312,
+            "sharpe": 1.59,
+            "ulcer_pct": 11.52,
+            "cdar95_pct": 31.248,
+            "ann_turnover": 7.19,
+            "mean_cash_pct": 7.19,
+            "mean_positions": 29.68
+          },
+          "buy_submitted": 0,
+          "buy_filled": 0,
+          "buy_misses_by_limit": 0,
+          "buy_fill_rate_pct": 100.0,
+          "sell_submitted": 2193,
+          "sell_filled": 1973,
+          "sell_misses_by_limit": 220,
+          "sell_fill_rate_pct": 89.97,
+          "opportunity_cost": null
+        }
+      },
+      "L_V1_yrank5_M30": {
+        "buy_lim_1pct__sell_mkt_open": {
+          "buy_limit": 0.01,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 29.304,
+            "cagr_pct": 34.05,
+            "mdd_pct": -30.669,
+            "sharpe": 1.31,
+            "ulcer_pct": 9.626,
+            "cdar95_pct": 21.986,
+            "ann_turnover": 5.56,
+            "mean_cash_pct": 9.61,
+            "mean_positions": 28.73
+          },
+          "buy_submitted": 2012,
+          "buy_filled": 1522,
+          "buy_misses_by_limit": 490,
+          "buy_fill_rate_pct": 75.65,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 490,
+            "n_filled": 1519,
+            "missed_5d_open_to_open": {
+              "n": 488,
+              "mean_pct": 7.802,
+              "median_pct": 1.453
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 488,
+              "mean_pct": 13.827,
+              "median_pct": 4.716
+            },
+            "filled_5d_open_to_open": {
+              "n": 1516,
+              "mean_pct": 1.19,
+              "median_pct": 1.024
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1516,
+              "mean_pct": 0.639,
+              "median_pct": 1.024
+            }
+          }
+        },
+        "buy_lim_2pct__sell_mkt_open": {
+          "buy_limit": 0.02,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 29.204,
+            "cagr_pct": 33.915,
+            "mdd_pct": -34.8,
+            "sharpe": 1.289,
+            "ulcer_pct": 10.085,
+            "cdar95_pct": 24.167,
+            "ann_turnover": 5.7,
+            "mean_cash_pct": 8.82,
+            "mean_positions": 29.07
+          },
+          "buy_submitted": 1902,
+          "buy_filled": 1560,
+          "buy_misses_by_limit": 342,
+          "buy_fill_rate_pct": 82.02,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 342,
+            "n_filled": 1558,
+            "missed_5d_open_to_open": {
+              "n": 339,
+              "mean_pct": 10.356,
+              "median_pct": 1.681
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 339,
+              "mean_pct": 18.206,
+              "median_pct": 8.296
+            },
+            "filled_5d_open_to_open": {
+              "n": 1555,
+              "mean_pct": 1.264,
+              "median_pct": 1.027
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1555,
+              "mean_pct": 0.839,
+              "median_pct": 1.12
+            }
+          }
+        },
+        "buy_lim_3pct__sell_mkt_open": {
+          "buy_limit": 0.03,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 28.78,
+            "cagr_pct": 33.349,
+            "mdd_pct": -37.423,
+            "sharpe": 1.262,
+            "ulcer_pct": 10.353,
+            "cdar95_pct": 25.617,
+            "ann_turnover": 5.82,
+            "mean_cash_pct": 8.34,
+            "mean_positions": 29.22
+          },
+          "buy_submitted": 1870,
+          "buy_filled": 1595,
+          "buy_misses_by_limit": 275,
+          "buy_fill_rate_pct": 85.29,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 275,
+            "n_filled": 1592,
+            "missed_5d_open_to_open": {
+              "n": 272,
+              "mean_pct": 13.593,
+              "median_pct": 5.276
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 272,
+              "mean_pct": 22.733,
+              "median_pct": 11.86
+            },
+            "filled_5d_open_to_open": {
+              "n": 1591,
+              "mean_pct": 1.16,
+              "median_pct": 1.02
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1591,
+              "mean_pct": 0.848,
+              "median_pct": 1.094
+            }
+          }
+        },
+        "buy_lim_5pct__sell_mkt_open": {
+          "buy_limit": 0.05,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 26.914,
+            "cagr_pct": 30.884,
+            "mdd_pct": -39.882,
+            "sharpe": 1.179,
+            "ulcer_pct": 11.523,
+            "cdar95_pct": 27.61,
+            "ann_turnover": 5.96,
+            "mean_cash_pct": 7.92,
+            "mean_positions": 29.36
+          },
+          "buy_submitted": 1851,
+          "buy_filled": 1634,
+          "buy_misses_by_limit": 217,
+          "buy_fill_rate_pct": 88.28,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 217,
+            "n_filled": 1631,
+            "missed_5d_open_to_open": {
+              "n": 214,
+              "mean_pct": 18.18,
+              "median_pct": 10.205
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 214,
+              "mean_pct": 28.801,
+              "median_pct": 20.105
+            },
+            "filled_5d_open_to_open": {
+              "n": 1630,
+              "mean_pct": 1.013,
+              "median_pct": 0.947
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1630,
+              "mean_pct": 0.816,
+              "median_pct": 1.093
+            }
+          }
+        },
+        "buy_limit_up__sell_mkt_open": {
+          "buy_limit": null,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 48.911,
+            "cagr_pct": 63.086,
+            "mdd_pct": -30.418,
+            "sharpe": 2.002,
+            "ulcer_pct": 9.093,
+            "cdar95_pct": 22.879,
+            "ann_turnover": 6.66,
+            "mean_cash_pct": 7.12,
+            "mean_positions": 29.86
+          },
+          "buy_submitted": 0,
+          "buy_filled": 0,
+          "buy_misses_by_limit": 0,
+          "buy_fill_rate_pct": 100.0,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": null
+        },
+        "buy_lim_1pct__sell_lim_m3pct": {
+          "buy_limit": 0.01,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 28.452,
+            "cagr_pct": 32.912,
+            "mdd_pct": -31.593,
+            "sharpe": 1.286,
+            "ulcer_pct": 10.045,
+            "cdar95_pct": 22.667,
+            "ann_turnover": 5.52,
+            "mean_cash_pct": 10.07,
+            "mean_positions": 28.58
+          },
+          "buy_submitted": 2013,
+          "buy_filled": 1510,
+          "buy_misses_by_limit": 503,
+          "buy_fill_rate_pct": 75.01,
+          "sell_submitted": 1583,
+          "sell_filled": 1457,
+          "sell_misses_by_limit": 126,
+          "sell_fill_rate_pct": 92.04,
+          "opportunity_cost": {
+            "n_missed_by_limit": 503,
+            "n_filled": 1508,
+            "missed_5d_open_to_open": {
+              "n": 501,
+              "mean_pct": 7.668,
+              "median_pct": 1.405
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 501,
+              "mean_pct": 13.652,
+              "median_pct": 4.753
+            },
+            "filled_5d_open_to_open": {
+              "n": 1505,
+              "mean_pct": 1.147,
+              "median_pct": 0.995
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1505,
+              "mean_pct": 0.616,
+              "median_pct": 1.01
+            }
+          }
+        },
+        "buy_lim_2pct__sell_lim_m3pct": {
+          "buy_limit": 0.02,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 29.376,
+            "cagr_pct": 34.147,
+            "mdd_pct": -34.662,
+            "sharpe": 1.306,
+            "ulcer_pct": 9.629,
+            "cdar95_pct": 24.067,
+            "ann_turnover": 5.67,
+            "mean_cash_pct": 9.3,
+            "mean_positions": 28.94
+          },
+          "buy_submitted": 1897,
+          "buy_filled": 1553,
+          "buy_misses_by_limit": 344,
+          "buy_fill_rate_pct": 81.87,
+          "sell_submitted": 1624,
+          "sell_filled": 1498,
+          "sell_misses_by_limit": 126,
+          "sell_fill_rate_pct": 92.24,
+          "opportunity_cost": {
+            "n_missed_by_limit": 344,
+            "n_filled": 1551,
+            "missed_5d_open_to_open": {
+              "n": 341,
+              "mean_pct": 10.162,
+              "median_pct": 1.674
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 341,
+              "mean_pct": 17.966,
+              "median_pct": 7.998
+            },
+            "filled_5d_open_to_open": {
+              "n": 1548,
+              "mean_pct": 1.195,
+              "median_pct": 0.998
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1548,
+              "mean_pct": 0.793,
+              "median_pct": 1.028
+            }
+          }
+        },
+        "buy_lim_3pct__sell_lim_m3pct": {
+          "buy_limit": 0.03,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 27.931,
+            "cagr_pct": 32.222,
+            "mdd_pct": -37.54,
+            "sharpe": 1.239,
+            "ulcer_pct": 10.704,
+            "cdar95_pct": 26.065,
+            "ann_turnover": 5.71,
+            "mean_cash_pct": 8.78,
+            "mean_positions": 29.09
+          },
+          "buy_submitted": 1842,
+          "buy_filled": 1567,
+          "buy_misses_by_limit": 275,
+          "buy_fill_rate_pct": 85.07,
+          "sell_submitted": 1635,
+          "sell_filled": 1508,
+          "sell_misses_by_limit": 127,
+          "sell_fill_rate_pct": 92.23,
+          "opportunity_cost": {
+            "n_missed_by_limit": 275,
+            "n_filled": 1564,
+            "missed_5d_open_to_open": {
+              "n": 272,
+              "mean_pct": 13.652,
+              "median_pct": 5.276
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 272,
+              "mean_pct": 22.869,
+              "median_pct": 12.103
+            },
+            "filled_5d_open_to_open": {
+              "n": 1563,
+              "mean_pct": 1.017,
+              "median_pct": 0.923
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1563,
+              "mean_pct": 0.748,
+              "median_pct": 1.027
+            }
+          }
+        },
+        "buy_lim_5pct__sell_lim_m3pct": {
+          "buy_limit": 0.05,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 26.871,
+            "cagr_pct": 30.827,
+            "mdd_pct": -39.12,
+            "sharpe": 1.189,
+            "ulcer_pct": 11.19,
+            "cdar95_pct": 26.913,
+            "ann_turnover": 5.88,
+            "mean_cash_pct": 8.51,
+            "mean_positions": 29.22
+          },
+          "buy_submitted": 1828,
+          "buy_filled": 1613,
+          "buy_misses_by_limit": 215,
+          "buy_fill_rate_pct": 88.24,
+          "sell_submitted": 1684,
+          "sell_filled": 1554,
+          "sell_misses_by_limit": 130,
+          "sell_fill_rate_pct": 92.28,
+          "opportunity_cost": {
+            "n_missed_by_limit": 215,
+            "n_filled": 1610,
+            "missed_5d_open_to_open": {
+              "n": 212,
+              "mean_pct": 18.575,
+              "median_pct": 10.365
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 212,
+              "mean_pct": 29.26,
+              "median_pct": 20.741
+            },
+            "filled_5d_open_to_open": {
+              "n": 1609,
+              "mean_pct": 0.953,
+              "median_pct": 0.853
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 1609,
+              "mean_pct": 0.831,
+              "median_pct": 1.044
+            }
+          }
+        },
+        "buy_limit_up__sell_lim_m3pct": {
+          "buy_limit": null,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 2132,
+            "logg_pct": 51.232,
+            "cagr_pct": 66.916,
+            "mdd_pct": -29.108,
+            "sharpe": 2.124,
+            "ulcer_pct": 8.79,
+            "cdar95_pct": 21.816,
+            "ann_turnover": 6.65,
+            "mean_cash_pct": 7.83,
+            "mean_positions": 29.67
+          },
+          "buy_submitted": 0,
+          "buy_filled": 0,
+          "buy_misses_by_limit": 0,
+          "buy_fill_rate_pct": 100.0,
+          "sell_submitted": 1917,
+          "sell_filled": 1742,
+          "sell_misses_by_limit": 175,
+          "sell_fill_rate_pct": 90.87,
+          "opportunity_cost": null
+        }
+      }
+    }
+  },
+  "replication": {
+    "action7": {
+      "mcap_coverage": {
+        "float_shares_cov": 0.9995,
+        "any_shares_cov": 0.99951,
+        "n_elig_pairs": 3724115
+      },
+      "arms": {
+        "CH4_Rule_M30": {
+          "lenses": {
+            "canonical": {
+              "n_days": 726,
+              "logg_pct": 6.944,
+              "cagr_pct": 7.19,
+              "mdd_pct": -47.664,
+              "sharpe": 0.381,
+              "ulcer_pct": 23.664,
+              "cdar95_pct": 44.611,
+              "ann_turnover": 1.84,
+              "mean_cash_pct": 11.59,
+              "mean_positions": 29.9
+            },
+            "vwap5": {
+              "n_days": 726,
+              "logg_pct": 6.786,
+              "cagr_pct": 7.022,
+              "mdd_pct": -47.901,
+              "sharpe": 0.375,
+              "ulcer_pct": 23.663,
+              "cdar95_pct": 44.92,
+              "ann_turnover": 1.84,
+              "mean_cash_pct": 11.45,
+              "mean_positions": 29.9
+            },
+            "nearlimit50": {
+              "n_days": 726,
+              "logg_pct": 6.984,
+              "cagr_pct": 7.234,
+              "mdd_pct": -47.699,
+              "sharpe": 0.382,
+              "ulcer_pct": 23.684,
+              "cdar95_pct": 44.653,
+              "ann_turnover": 1.83,
+              "mean_cash_pct": 11.57,
+              "mean_positions": 29.9
+            }
+          },
+          "per_year_canonical": {
+            "2022": {
+              "n_days": 242,
+              "logg_pct": -22.899,
+              "cagr_pct": -20.466,
+              "mdd_pct": -33.925,
+              "sharpe": -1.068,
+              "ulcer_pct": 19.949,
+              "cdar95_pct": 30.108,
+              "ann_turnover": 1.54,
+              "mean_cash_pct": 11.63,
+              "mean_positions": 29.86
+            },
+            "2023": {
+              "n_days": 242,
+              "logg_pct": 42.477,
+              "cagr_pct": 52.923,
+              "mdd_pct": -9.669,
+              "sharpe": 1.696,
+              "ulcer_pct": 4.152,
+              "cdar95_pct": 8.769,
+              "ann_turnover": 1.69,
+              "mean_cash_pct": 15.95,
+              "mean_positions": 29.98
+            },
+            "2024": {
+              "n_days": 242,
+              "logg_pct": 1.253,
+              "cagr_pct": 1.261,
+              "mdd_pct": -43.583,
+              "sharpe": 0.215,
+              "ulcer_pct": 26.869,
+              "cdar95_pct": 42.133,
+              "ann_turnover": 2.28,
+              "mean_cash_pct": 7.18,
+              "mean_positions": 29.86
+            }
+          },
+          "phase5_canonical": {
+            "logg_pcts": [
+              6.944,
+              -0.916,
+              -3.619,
+              4.397,
+              -0.39
+            ],
+            "mean_logg_pct": 1.283,
+            "sd_logg_pct": 4.284,
+            "min_logg_pct": -3.619,
+            "max_logg_pct": 6.944,
+            "mean_mdd_pct": -47.512
+          }
+        },
+        "L1_orig_M30": {
+          "lenses": {
+            "canonical": {
+              "n_days": 726,
+              "logg_pct": 17.088,
+              "cagr_pct": 18.635,
+              "mdd_pct": -24.726,
+              "sharpe": 0.925,
+              "ulcer_pct": 6.306,
+              "cdar95_pct": 17.312,
+              "ann_turnover": 2.72,
+              "mean_cash_pct": 8.28,
+              "mean_positions": 29.94
+            },
+            "vwap5": {
+              "n_days": 726,
+              "logg_pct": 16.033,
+              "cagr_pct": 17.39,
+              "mdd_pct": -25.052,
+              "sharpe": 0.873,
+              "ulcer_pct": 6.694,
+              "cdar95_pct": 17.767,
+              "ann_turnover": 2.71,
+              "mean_cash_pct": 7.94,
+              "mean_positions": 29.94
+            },
+            "nearlimit50": {
+              "n_days": 726,
+              "logg_pct": 17.219,
+              "cagr_pct": 18.79,
+              "mdd_pct": -24.333,
+              "sharpe": 0.934,
+              "ulcer_pct": 6.331,
+              "cdar95_pct": 16.952,
+              "ann_turnover": 2.72,
+              "mean_cash_pct": 8.43,
+              "mean_positions": 29.93
+            }
+          },
+          "per_year_canonical": {
+            "2022": {
+              "n_days": 242,
+              "logg_pct": 9.787,
+              "cagr_pct": 10.282,
+              "mdd_pct": -24.726,
+              "sharpe": 0.556,
+              "ulcer_pct": 8.138,
+              "cdar95_pct": 20.538,
+              "ann_turnover": 3.89,
+              "mean_cash_pct": 7.33,
+              "mean_positions": 29.86
+            },
+            "2023": {
+              "n_days": 242,
+              "logg_pct": 20.434,
+              "cagr_pct": 22.671,
+              "mdd_pct": -5.174,
+              "sharpe": 1.925,
+              "ulcer_pct": 1.65,
+              "cdar95_pct": 3.898,
+              "ann_turnover": 1.19,
+              "mean_cash_pct": 9.56,
+              "mean_positions": 30.0
+            },
+            "2024": {
+              "n_days": 242,
+              "logg_pct": 21.044,
+              "cagr_pct": 23.422,
+              "mdd_pct": -18.911,
+              "sharpe": 0.926,
+              "ulcer_pct": 7.062,
+              "cdar95_pct": 14.542,
+              "ann_turnover": 3.08,
+              "mean_cash_pct": 7.96,
+              "mean_positions": 29.95
+            }
+          },
+          "phase5_canonical": {
+            "logg_pcts": [
+              17.088,
+              19.746,
+              23.327,
+              16.567,
+              14.101
+            ],
+            "mean_logg_pct": 18.166,
+            "sd_logg_pct": 3.513,
+            "min_logg_pct": 14.101,
+            "max_logg_pct": 23.327,
+            "mean_mdd_pct": -22.782
+          }
+        },
+        "L_V1_yrank5_M30": {
+          "lenses": {
+            "canonical": {
+              "n_days": 726,
+              "logg_pct": 12.059,
+              "cagr_pct": 12.816,
+              "mdd_pct": -37.216,
+              "sharpe": 0.573,
+              "ulcer_pct": 10.932,
+              "cdar95_pct": 25.66,
+              "ann_turnover": 4.56,
+              "mean_cash_pct": 9.74,
+              "mean_positions": 29.94
+            },
+            "vwap5": {
+              "n_days": 726,
+              "logg_pct": 11.454,
+              "cagr_pct": 12.135,
+              "mdd_pct": -37.559,
+              "sharpe": 0.551,
+              "ulcer_pct": 11.137,
+              "cdar95_pct": 26.134,
+              "ann_turnover": 4.56,
+              "mean_cash_pct": 9.78,
+              "mean_positions": 29.94
+            },
+            "nearlimit50": {
+              "n_days": 726,
+              "logg_pct": 13.679,
+              "cagr_pct": 14.659,
+              "mdd_pct": -36.896,
+              "sharpe": 0.629,
+              "ulcer_pct": 10.922,
+              "cdar95_pct": 25.697,
+              "ann_turnover": 4.6,
+              "mean_cash_pct": 9.77,
+              "mean_positions": 29.94
+            }
+          },
+          "per_year_canonical": {
+            "2022": {
+              "n_days": 242,
+              "logg_pct": 12.919,
+              "cagr_pct": 13.791,
+              "mdd_pct": -24.087,
+              "sharpe": 0.639,
+              "ulcer_pct": 7.649,
+              "cdar95_pct": 18.866,
+              "ann_turnover": 6.48,
+              "mean_cash_pct": 11.22,
+              "mean_positions": 29.83
+            },
+            "2023": {
+              "n_days": 242,
+              "logg_pct": 22.44,
+              "cagr_pct": 25.158,
+              "mdd_pct": -10.375,
+              "sharpe": 1.666,
+              "ulcer_pct": 3.237,
+              "cdar95_pct": 7.701,
+              "ann_turnover": 3.52,
+              "mean_cash_pct": 7.5,
+              "mean_positions": 30.0
+            },
+            "2024": {
+              "n_days": 242,
+              "logg_pct": 0.818,
+              "cagr_pct": 0.821,
+              "mdd_pct": -36.061,
+              "sharpe": 0.215,
+              "ulcer_pct": 15.809,
+              "cdar95_pct": 27.151,
+              "ann_turnover": 3.68,
+              "mean_cash_pct": 10.49,
+              "mean_positions": 29.99
+            }
+          },
+          "phase5_canonical": {
+            "logg_pcts": [
+              12.059,
+              14.944,
+              16.329,
+              18.54,
+              20.612
+            ],
+            "mean_logg_pct": 16.497,
+            "sd_logg_pct": 3.288,
+            "min_logg_pct": 12.059,
+            "max_logg_pct": 20.612,
+            "mean_mdd_pct": -35.12
+          }
+        }
+      }
+    },
+    "action6": {
+      "L1_orig_M30": {
+        "buy_lim_1pct__sell_mkt_open": {
+          "buy_limit": 0.01,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 15.468,
+            "cagr_pct": 16.728,
+            "mdd_pct": -24.951,
+            "sharpe": 0.883,
+            "ulcer_pct": 6.413,
+            "cdar95_pct": 17.443,
+            "ann_turnover": 2.51,
+            "mean_cash_pct": 8.49,
+            "mean_positions": 29.63
+          },
+          "buy_submitted": 293,
+          "buy_filled": 247,
+          "buy_misses_by_limit": 44,
+          "buy_fill_rate_pct": 84.3,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 44,
+            "n_filled": 243,
+            "missed_5d_open_to_open": {
+              "n": 44,
+              "mean_pct": 4.326,
+              "median_pct": 2.155
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 44,
+              "mean_pct": 8.21,
+              "median_pct": 4.238
+            },
+            "filled_5d_open_to_open": {
+              "n": 242,
+              "mean_pct": 0.16,
+              "median_pct": 0.0
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 242,
+              "mean_pct": 0.751,
+              "median_pct": 0.184
+            }
+          }
+        },
+        "buy_lim_2pct__sell_mkt_open": {
+          "buy_limit": 0.02,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 16.324,
+            "cagr_pct": 17.732,
+            "mdd_pct": -25.436,
+            "sharpe": 0.908,
+            "ulcer_pct": 6.113,
+            "cdar95_pct": 17.787,
+            "ann_turnover": 2.52,
+            "mean_cash_pct": 8.22,
+            "mean_positions": 29.78
+          },
+          "buy_submitted": 272,
+          "buy_filled": 248,
+          "buy_misses_by_limit": 22,
+          "buy_fill_rate_pct": 91.18,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 22,
+            "n_filled": 244,
+            "missed_5d_open_to_open": {
+              "n": 22,
+              "mean_pct": 4.753,
+              "median_pct": 2.383
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 22,
+              "mean_pct": 10.389,
+              "median_pct": 4.724
+            },
+            "filled_5d_open_to_open": {
+              "n": 243,
+              "mean_pct": 0.39,
+              "median_pct": 0.0
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 243,
+              "mean_pct": 1.097,
+              "median_pct": 0.287
+            }
+          }
+        },
+        "buy_lim_3pct__sell_mkt_open": {
+          "buy_limit": 0.03,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 16.477,
+            "cagr_pct": 17.912,
+            "mdd_pct": -24.545,
+            "sharpe": 0.902,
+            "ulcer_pct": 6.659,
+            "cdar95_pct": 17.578,
+            "ann_turnover": 2.63,
+            "mean_cash_pct": 8.23,
+            "mean_positions": 29.83
+          },
+          "buy_submitted": 274,
+          "buy_filled": 259,
+          "buy_misses_by_limit": 12,
+          "buy_fill_rate_pct": 94.53,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 12,
+            "n_filled": 255,
+            "missed_5d_open_to_open": {
+              "n": 12,
+              "mean_pct": 10.808,
+              "median_pct": 5.411
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 12,
+              "mean_pct": 20.183,
+              "median_pct": 12.486
+            },
+            "filled_5d_open_to_open": {
+              "n": 254,
+              "mean_pct": 0.363,
+              "median_pct": 0.244
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 254,
+              "mean_pct": 0.783,
+              "median_pct": 0.255
+            }
+          }
+        },
+        "buy_lim_5pct__sell_mkt_open": {
+          "buy_limit": 0.05,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 16.327,
+            "cagr_pct": 17.735,
+            "mdd_pct": -24.545,
+            "sharpe": 0.893,
+            "ulcer_pct": 6.634,
+            "cdar95_pct": 17.572,
+            "ann_turnover": 2.66,
+            "mean_cash_pct": 8.31,
+            "mean_positions": 29.86
+          },
+          "buy_submitted": 273,
+          "buy_filled": 262,
+          "buy_misses_by_limit": 8,
+          "buy_fill_rate_pct": 95.97,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 8,
+            "n_filled": 258,
+            "missed_5d_open_to_open": {
+              "n": 8,
+              "mean_pct": 14.221,
+              "median_pct": 16.215
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 8,
+              "mean_pct": 26.478,
+              "median_pct": 27.261
+            },
+            "filled_5d_open_to_open": {
+              "n": 257,
+              "mean_pct": 0.348,
+              "median_pct": 0.249
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 257,
+              "mean_pct": 0.818,
+              "median_pct": 0.287
+            }
+          }
+        },
+        "buy_limit_up__sell_mkt_open": {
+          "buy_limit": null,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 17.088,
+            "cagr_pct": 18.635,
+            "mdd_pct": -24.726,
+            "sharpe": 0.925,
+            "ulcer_pct": 6.306,
+            "cdar95_pct": 17.312,
+            "ann_turnover": 2.72,
+            "mean_cash_pct": 8.28,
+            "mean_positions": 29.94
+          },
+          "buy_submitted": 0,
+          "buy_filled": 0,
+          "buy_misses_by_limit": 0,
+          "buy_fill_rate_pct": 100.0,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": null
+        },
+        "buy_lim_1pct__sell_lim_m3pct": {
+          "buy_limit": 0.01,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 17.075,
+            "cagr_pct": 18.62,
+            "mdd_pct": -25.498,
+            "sharpe": 0.952,
+            "ulcer_pct": 7.19,
+            "cdar95_pct": 18.295,
+            "ann_turnover": 2.51,
+            "mean_cash_pct": 9.31,
+            "mean_positions": 29.53
+          },
+          "buy_submitted": 292,
+          "buy_filled": 247,
+          "buy_misses_by_limit": 43,
+          "buy_fill_rate_pct": 84.59,
+          "sell_submitted": 261,
+          "sell_filled": 216,
+          "sell_misses_by_limit": 45,
+          "sell_fill_rate_pct": 82.76,
+          "opportunity_cost": {
+            "n_missed_by_limit": 43,
+            "n_filled": 242,
+            "missed_5d_open_to_open": {
+              "n": 43,
+              "mean_pct": 3.561,
+              "median_pct": 1.644
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 43,
+              "mean_pct": 7.551,
+              "median_pct": 4.188
+            },
+            "filled_5d_open_to_open": {
+              "n": 241,
+              "mean_pct": 0.817,
+              "median_pct": 0.264
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 241,
+              "mean_pct": 1.192,
+              "median_pct": 0.52
+            }
+          }
+        },
+        "buy_lim_2pct__sell_lim_m3pct": {
+          "buy_limit": 0.02,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 19.186,
+            "cagr_pct": 21.151,
+            "mdd_pct": -25.176,
+            "sharpe": 1.029,
+            "ulcer_pct": 6.552,
+            "cdar95_pct": 17.3,
+            "ann_turnover": 2.5,
+            "mean_cash_pct": 8.57,
+            "mean_positions": 29.71
+          },
+          "buy_submitted": 267,
+          "buy_filled": 246,
+          "buy_misses_by_limit": 19,
+          "buy_fill_rate_pct": 92.13,
+          "sell_submitted": 252,
+          "sell_filled": 215,
+          "sell_misses_by_limit": 37,
+          "sell_fill_rate_pct": 85.32,
+          "opportunity_cost": {
+            "n_missed_by_limit": 19,
+            "n_filled": 241,
+            "missed_5d_open_to_open": {
+              "n": 19,
+              "mean_pct": 6.969,
+              "median_pct": 4.274
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 19,
+              "mean_pct": 13.159,
+              "median_pct": 7.904
+            },
+            "filled_5d_open_to_open": {
+              "n": 240,
+              "mean_pct": 1.17,
+              "median_pct": 0.251
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 240,
+              "mean_pct": 1.622,
+              "median_pct": 0.318
+            }
+          }
+        },
+        "buy_lim_3pct__sell_lim_m3pct": {
+          "buy_limit": 0.03,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 17.547,
+            "cagr_pct": 19.181,
+            "mdd_pct": -24.849,
+            "sharpe": 0.948,
+            "ulcer_pct": 6.43,
+            "cdar95_pct": 17.464,
+            "ann_turnover": 2.56,
+            "mean_cash_pct": 8.32,
+            "mean_positions": 29.76
+          },
+          "buy_submitted": 265,
+          "buy_filled": 252,
+          "buy_misses_by_limit": 10,
+          "buy_fill_rate_pct": 95.09,
+          "sell_submitted": 258,
+          "sell_filled": 221,
+          "sell_misses_by_limit": 37,
+          "sell_fill_rate_pct": 85.66,
+          "opportunity_cost": {
+            "n_missed_by_limit": 10,
+            "n_filled": 247,
+            "missed_5d_open_to_open": {
+              "n": 10,
+              "mean_pct": 14.501,
+              "median_pct": 7.34
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 10,
+              "mean_pct": 24.664,
+              "median_pct": 14.902
+            },
+            "filled_5d_open_to_open": {
+              "n": 246,
+              "mean_pct": 1.064,
+              "median_pct": 0.268
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 246,
+              "mean_pct": 1.438,
+              "median_pct": 0.422
+            }
+          }
+        },
+        "buy_lim_5pct__sell_lim_m3pct": {
+          "buy_limit": 0.05,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 18.83,
+            "cagr_pct": 20.72,
+            "mdd_pct": -24.849,
+            "sharpe": 1.021,
+            "ulcer_pct": 6.165,
+            "cdar95_pct": 17.245,
+            "ann_turnover": 2.6,
+            "mean_cash_pct": 8.41,
+            "mean_positions": 29.78
+          },
+          "buy_submitted": 266,
+          "buy_filled": 256,
+          "buy_misses_by_limit": 7,
+          "buy_fill_rate_pct": 96.24,
+          "sell_submitted": 266,
+          "sell_filled": 225,
+          "sell_misses_by_limit": 41,
+          "sell_fill_rate_pct": 84.59,
+          "opportunity_cost": {
+            "n_missed_by_limit": 7,
+            "n_filled": 251,
+            "missed_5d_open_to_open": {
+              "n": 7,
+              "mean_pct": 18.9,
+              "median_pct": 25.882
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 7,
+              "mean_pct": 32.09,
+              "median_pct": 39.684
+            },
+            "filled_5d_open_to_open": {
+              "n": 250,
+              "mean_pct": 1.246,
+              "median_pct": 0.399
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 250,
+              "mean_pct": 1.719,
+              "median_pct": 0.618
+            }
+          }
+        },
+        "buy_limit_up__sell_lim_m3pct": {
+          "buy_limit": null,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 19.899,
+            "cagr_pct": 22.017,
+            "mdd_pct": -24.807,
+            "sharpe": 1.07,
+            "ulcer_pct": 6.392,
+            "cdar95_pct": 17.395,
+            "ann_turnover": 2.66,
+            "mean_cash_pct": 9.74,
+            "mean_positions": 29.82
+          },
+          "buy_submitted": 0,
+          "buy_filled": 0,
+          "buy_misses_by_limit": 0,
+          "buy_fill_rate_pct": 100.0,
+          "sell_submitted": 275,
+          "sell_filled": 230,
+          "sell_misses_by_limit": 45,
+          "sell_fill_rate_pct": 83.64,
+          "opportunity_cost": null
+        }
+      },
+      "L_V1_yrank5_M30": {
+        "buy_lim_1pct__sell_mkt_open": {
+          "buy_limit": 0.01,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 10.326,
+            "cagr_pct": 10.878,
+            "mdd_pct": -35.715,
+            "sharpe": 0.512,
+            "ulcer_pct": 10.732,
+            "cdar95_pct": 25.163,
+            "ann_turnover": 4.34,
+            "mean_cash_pct": 10.76,
+            "mean_positions": 29.39
+          },
+          "buy_submitted": 503,
+          "buy_filled": 422,
+          "buy_misses_by_limit": 75,
+          "buy_fill_rate_pct": 83.9,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 75,
+            "n_filled": 421,
+            "missed_5d_open_to_open": {
+              "n": 75,
+              "mean_pct": 2.554,
+              "median_pct": 1.876
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 75,
+              "mean_pct": 6.584,
+              "median_pct": 4.747
+            },
+            "filled_5d_open_to_open": {
+              "n": 417,
+              "mean_pct": -0.722,
+              "median_pct": -0.138
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 417,
+              "mean_pct": -0.785,
+              "median_pct": -0.097
+            }
+          }
+        },
+        "buy_lim_2pct__sell_mkt_open": {
+          "buy_limit": 0.02,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 11.067,
+            "cagr_pct": 11.703,
+            "mdd_pct": -37.768,
+            "sharpe": 0.54,
+            "ulcer_pct": 11.004,
+            "cdar95_pct": 25.759,
+            "ann_turnover": 4.44,
+            "mean_cash_pct": 10.72,
+            "mean_positions": 29.72
+          },
+          "buy_submitted": 466,
+          "buy_filled": 433,
+          "buy_misses_by_limit": 28,
+          "buy_fill_rate_pct": 92.92,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 28,
+            "n_filled": 431,
+            "missed_5d_open_to_open": {
+              "n": 28,
+              "mean_pct": 3.323,
+              "median_pct": 0.15
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 28,
+              "mean_pct": 10.17,
+              "median_pct": 4.892
+            },
+            "filled_5d_open_to_open": {
+              "n": 427,
+              "mean_pct": -0.107,
+              "median_pct": 0.028
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 427,
+              "mean_pct": 0.046,
+              "median_pct": 0.172
+            }
+          }
+        },
+        "buy_lim_3pct__sell_mkt_open": {
+          "buy_limit": 0.03,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 10.454,
+            "cagr_pct": 11.02,
+            "mdd_pct": -38.308,
+            "sharpe": 0.515,
+            "ulcer_pct": 11.325,
+            "cdar95_pct": 26.479,
+            "ann_turnover": 4.44,
+            "mean_cash_pct": 10.14,
+            "mean_positions": 29.77
+          },
+          "buy_submitted": 459,
+          "buy_filled": 434,
+          "buy_misses_by_limit": 19,
+          "buy_fill_rate_pct": 94.55,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 19,
+            "n_filled": 432,
+            "missed_5d_open_to_open": {
+              "n": 19,
+              "mean_pct": 3.828,
+              "median_pct": -0.897
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 19,
+              "mean_pct": 14.493,
+              "median_pct": 3.531
+            },
+            "filled_5d_open_to_open": {
+              "n": 428,
+              "mean_pct": -0.229,
+              "median_pct": 0.0
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 428,
+              "mean_pct": -0.102,
+              "median_pct": 0.2
+            }
+          }
+        },
+        "buy_lim_5pct__sell_mkt_open": {
+          "buy_limit": 0.05,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 10.096,
+            "cagr_pct": 10.623,
+            "mdd_pct": -38.501,
+            "sharpe": 0.502,
+            "ulcer_pct": 11.421,
+            "cdar95_pct": 26.635,
+            "ann_turnover": 4.44,
+            "mean_cash_pct": 9.83,
+            "mean_positions": 29.81
+          },
+          "buy_submitted": 453,
+          "buy_filled": 434,
+          "buy_misses_by_limit": 13,
+          "buy_fill_rate_pct": 95.81,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": {
+            "n_missed_by_limit": 13,
+            "n_filled": 432,
+            "missed_5d_open_to_open": {
+              "n": 13,
+              "mean_pct": 6.31,
+              "median_pct": -0.897
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 13,
+              "mean_pct": 20.791,
+              "median_pct": 16.357
+            },
+            "filled_5d_open_to_open": {
+              "n": 428,
+              "mean_pct": -0.305,
+              "median_pct": 0.0
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 428,
+              "mean_pct": -0.172,
+              "median_pct": 0.102
+            }
+          }
+        },
+        "buy_limit_up__sell_mkt_open": {
+          "buy_limit": null,
+          "sell_limit": null,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 12.059,
+            "cagr_pct": 12.816,
+            "mdd_pct": -37.216,
+            "sharpe": 0.573,
+            "ulcer_pct": 10.932,
+            "cdar95_pct": 25.66,
+            "ann_turnover": 4.56,
+            "mean_cash_pct": 9.74,
+            "mean_positions": 29.94
+          },
+          "buy_submitted": 0,
+          "buy_filled": 0,
+          "buy_misses_by_limit": 0,
+          "buy_fill_rate_pct": 100.0,
+          "sell_submitted": 0,
+          "sell_filled": 0,
+          "sell_misses_by_limit": 0,
+          "sell_fill_rate_pct": 100.0,
+          "opportunity_cost": null
+        },
+        "buy_lim_1pct__sell_lim_m3pct": {
+          "buy_limit": 0.01,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 10.205,
+            "cagr_pct": 10.743,
+            "mdd_pct": -35.235,
+            "sharpe": 0.51,
+            "ulcer_pct": 10.486,
+            "cdar95_pct": 24.732,
+            "ann_turnover": 4.24,
+            "mean_cash_pct": 11.06,
+            "mean_positions": 29.29
+          },
+          "buy_submitted": 490,
+          "buy_filled": 413,
+          "buy_misses_by_limit": 71,
+          "buy_fill_rate_pct": 84.29,
+          "sell_submitted": 410,
+          "sell_filled": 383,
+          "sell_misses_by_limit": 27,
+          "sell_fill_rate_pct": 93.41,
+          "opportunity_cost": {
+            "n_missed_by_limit": 71,
+            "n_filled": 412,
+            "missed_5d_open_to_open": {
+              "n": 71,
+              "mean_pct": 1.994,
+              "median_pct": 1.876
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 71,
+              "mean_pct": 6.158,
+              "median_pct": 4.747
+            },
+            "filled_5d_open_to_open": {
+              "n": 408,
+              "mean_pct": -0.362,
+              "median_pct": -0.121
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 408,
+              "mean_pct": -0.415,
+              "median_pct": 0.076
+            }
+          }
+        },
+        "buy_lim_2pct__sell_lim_m3pct": {
+          "buy_limit": 0.02,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 12.835,
+            "cagr_pct": 13.695,
+            "mdd_pct": -35.592,
+            "sharpe": 0.608,
+            "ulcer_pct": 10.427,
+            "cdar95_pct": 24.766,
+            "ann_turnover": 4.26,
+            "mean_cash_pct": 11.07,
+            "mean_positions": 29.59
+          },
+          "buy_submitted": 448,
+          "buy_filled": 415,
+          "buy_misses_by_limit": 29,
+          "buy_fill_rate_pct": 92.63,
+          "sell_submitted": 415,
+          "sell_filled": 385,
+          "sell_misses_by_limit": 30,
+          "sell_fill_rate_pct": 92.77,
+          "opportunity_cost": {
+            "n_missed_by_limit": 29,
+            "n_filled": 415,
+            "missed_5d_open_to_open": {
+              "n": 29,
+              "mean_pct": 1.557,
+              "median_pct": 0.059
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 29,
+              "mean_pct": 9.055,
+              "median_pct": 4.372
+            },
+            "filled_5d_open_to_open": {
+              "n": 411,
+              "mean_pct": 0.37,
+              "median_pct": 0.434
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 411,
+              "mean_pct": 0.571,
+              "median_pct": 0.648
+            }
+          }
+        },
+        "buy_lim_3pct__sell_lim_m3pct": {
+          "buy_limit": 0.03,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 12.985,
+            "cagr_pct": 13.866,
+            "mdd_pct": -35.2,
+            "sharpe": 0.613,
+            "ulcer_pct": 10.369,
+            "cdar95_pct": 24.864,
+            "ann_turnover": 4.34,
+            "mean_cash_pct": 11.07,
+            "mean_positions": 29.64
+          },
+          "buy_submitted": 448,
+          "buy_filled": 423,
+          "buy_misses_by_limit": 21,
+          "buy_fill_rate_pct": 94.42,
+          "sell_submitted": 426,
+          "sell_filled": 393,
+          "sell_misses_by_limit": 33,
+          "sell_fill_rate_pct": 92.25,
+          "opportunity_cost": {
+            "n_missed_by_limit": 21,
+            "n_filled": 423,
+            "missed_5d_open_to_open": {
+              "n": 21,
+              "mean_pct": 3.691,
+              "median_pct": 0.241
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 21,
+              "mean_pct": 14.363,
+              "median_pct": 4.703
+            },
+            "filled_5d_open_to_open": {
+              "n": 419,
+              "mean_pct": 0.2,
+              "median_pct": 0.374
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 419,
+              "mean_pct": 0.4,
+              "median_pct": 0.648
+            }
+          }
+        },
+        "buy_lim_5pct__sell_lim_m3pct": {
+          "buy_limit": 0.05,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 12.297,
+            "cagr_pct": 13.085,
+            "mdd_pct": -35.604,
+            "sharpe": 0.587,
+            "ulcer_pct": 10.237,
+            "cdar95_pct": 24.33,
+            "ann_turnover": 4.42,
+            "mean_cash_pct": 10.89,
+            "mean_positions": 29.67
+          },
+          "buy_submitted": 451,
+          "buy_filled": 431,
+          "buy_misses_by_limit": 15,
+          "buy_fill_rate_pct": 95.57,
+          "sell_submitted": 434,
+          "sell_filled": 401,
+          "sell_misses_by_limit": 33,
+          "sell_fill_rate_pct": 92.4,
+          "opportunity_cost": {
+            "n_missed_by_limit": 15,
+            "n_filled": 431,
+            "missed_5d_open_to_open": {
+              "n": 15,
+              "mean_pct": 5.788,
+              "median_pct": 1.876
+            },
+            "missed_5d_prevclose_to_close": {
+              "n": 15,
+              "mean_pct": 19.769,
+              "median_pct": 16.357
+            },
+            "filled_5d_open_to_open": {
+              "n": 427,
+              "mean_pct": 0.176,
+              "median_pct": 0.288
+            },
+            "filled_5d_prevclose_to_close": {
+              "n": 427,
+              "mean_pct": 0.392,
+              "median_pct": 0.588
+            }
+          }
+        },
+        "buy_limit_up__sell_lim_m3pct": {
+          "buy_limit": null,
+          "sell_limit": 0.03,
+          "metrics": {
+            "n_days": 726,
+            "logg_pct": 13.756,
+            "cagr_pct": 14.747,
+            "mdd_pct": -36.414,
+            "sharpe": 0.632,
+            "ulcer_pct": 10.772,
+            "cdar95_pct": 25.666,
+            "ann_turnover": 4.56,
+            "mean_cash_pct": 10.08,
+            "mean_positions": 29.8
+          },
+          "buy_submitted": 0,
+          "buy_filled": 0,
+          "buy_misses_by_limit": 0,
+          "buy_fill_rate_pct": 100.0,
+          "sell_submitted": 449,
+          "sell_filled": 414,
+          "sell_misses_by_limit": 35,
+          "sell_fill_rate_pct": 92.2,
+          "opportunity_cost": null
+        }
+      }
+    }
+  }
+}

@@ -52,9 +52,14 @@ __all__ = [
     "mde_80",
     "cdar_95",
     "ulcer_index",
+    "top_decile_ic",
+    "topM_book_excess",
     "stationary_bootstrap_sharpe_diff",
     "paired_stationary_bootstrap_mean_diff",
     "romano_wolf_studentized_sharpe_diff",
+    "clustered_se_mean",
+    "clustered_ols",
+    "romano_wolf_cluster_stepdown",
     "stationary_bootstrap_channel_ranking",
     "ledoit_wolf_hac_sharpe_diff",
     "holm_adjust",
@@ -168,6 +173,158 @@ def ulcer_index(r: np.ndarray | Sequence[float]) -> float:
     if len(dd) == 0:
         return float("nan")
     return float(np.sqrt(np.mean(dd**2)))
+
+
+def top_decile_ic(
+    scores: np.ndarray | Sequence[float],
+    labels: np.ndarray | Sequence[float],
+    dates: np.ndarray | Sequence[Any] | None = None,
+    *,
+    quantile: float = 0.90,
+    min_n: int = 10,
+    lag: int = DEFAULT_LAGS,
+) -> dict[str, Any]:
+    """Daily top-decile Spearman RankIC and top-decile-vs-universe equal-weight label spread.
+
+    For each trading date `t`, selects eligible finite `(score, label)` rows with
+    `score >= quantile(score_t, quantile)` (default top 10% of cross-section).
+    Computes:
+    - `within_top_ic`: daily Spearman correlation inside the top decile (Newey-West HAC summary);
+    - `top_minus_univ`: daily equal-weight mean label of top decile minus full cross-section mean
+      (avoids range-restriction attenuation of conditional correlation).
+    If `dates is None`, treats inputs as a single cross-section.
+    """
+    s = np.asarray(scores, dtype=np.float64)
+    y = np.asarray(labels, dtype=np.float64)
+    if s.shape != y.shape or s.ndim != 1:
+        raise ValueError(f"scores and labels must be 1D with matching shape, got {s.shape} vs {y.shape}")
+    if dates is None:
+        d = np.zeros(len(s), dtype=np.int64)
+    else:
+        d = np.asarray(dates)
+        if d.shape != s.shape:
+            raise ValueError(f"dates shape {d.shape} != scores shape {s.shape}")
+
+    valid = np.isfinite(s) & np.isfinite(y)
+    s, y, d = s[valid], y[valid], d[valid]
+    if len(s) == 0:
+        return {
+            "n_days": 0,
+            "quantile": float(quantile),
+            "within_top_ic_mean": float("nan"),
+            "within_top_ic_hac": {},
+            "top_minus_univ_mean": float("nan"),
+            "top_minus_univ_hac": {},
+            "daily_ic": np.array([], dtype=np.float64),
+            "daily_spread": np.array([], dtype=np.float64),
+        }
+
+    order = np.argsort(d, kind="mergesort")
+    d_s, s_s, y_s = d[order], s[order], y[order]
+    _, starts, counts = np.unique(d_s, return_index=True, return_counts=True)
+
+    daily_ic: list[float] = []
+    daily_spread: list[float] = []
+    for st, cnt in zip(starts, counts):
+        sc = s_s[st : st + cnt]
+        lb = y_s[st : st + cnt]
+        if len(sc) < min_n:
+            continue
+        thr = float(np.quantile(sc, quantile))
+        mask = sc >= thr
+        if int(mask.sum()) < max(3, min_n // 2):
+            continue
+        sc_top = sc[mask]
+        lb_top = lb[mask]
+        if np.std(sc_top) > 1e-12 and np.std(lb_top) > 1e-12:
+            r_s = scipy_stats.rankdata(sc_top)
+            r_y = scipy_stats.rankdata(lb_top)
+            ic_val = float(np.corrcoef(r_s, r_y)[0, 1])
+            if np.isfinite(ic_val):
+                daily_ic.append(ic_val)
+        daily_spread.append(float(np.mean(lb_top) - np.mean(lb)))
+
+    ic_arr = np.asarray(daily_ic, dtype=np.float64)
+    sp_arr = np.asarray(daily_spread, dtype=np.float64)
+    ic_hac = newey_west_mean(ic_arr, lag=lag) if len(ic_arr) >= 3 else {
+        "mean": float(np.mean(ic_arr)) if len(ic_arr) else float("nan"),
+        "se": float("nan"),
+        "t": float("nan"),
+        "p": float("nan"),
+    }
+    sp_hac = newey_west_mean(sp_arr, lag=lag) if len(sp_arr) >= 3 else {
+        "mean": float(np.mean(sp_arr)) if len(sp_arr) else float("nan"),
+        "se": float("nan"),
+        "t": float("nan"),
+        "p": float("nan"),
+    }
+    return {
+        "n_days": int(len(sp_arr)),
+        "n_ic_days": int(len(ic_arr)),
+        "quantile": float(quantile),
+        "within_top_ic_mean": float(ic_hac["mean"]),
+        "within_top_ic_hac": ic_hac,
+        "top_minus_univ_mean": float(sp_hac["mean"]),
+        "top_minus_univ_hac": sp_hac,
+        "daily_ic": ic_arr,
+        "daily_spread": sp_arr,
+    }
+
+
+def topM_book_excess(
+    book_returns: np.ndarray | Sequence[float],
+    bench_returns: np.ndarray | Sequence[float],
+    *,
+    lag: int = 10,
+    trading_days: float = 242.0,
+) -> dict[str, Any]:
+    """Paired daily book-vs-benchmark excess statistics (annualized ΔLogG, HAC t/p/MDE80, Ulcer, CDaR95)."""
+    rb = np.asarray(book_returns, dtype=np.float64)
+    rm = np.asarray(bench_returns, dtype=np.float64)
+    if rb.shape != rm.shape or rb.ndim != 1:
+        raise ValueError(f"book_returns and bench_returns must be 1D with matching shape, got {rb.shape} vs {rm.shape}")
+    valid = np.isfinite(rb) & np.isfinite(rm)
+    rb, rm = rb[valid], rm[valid]
+    n = len(rb)
+    if n < 3:
+        return {
+            "n_days": int(n),
+            "ann_logg_book": float("nan"),
+            "ann_logg_bench": float("nan"),
+            "ann_delta_logg": float("nan"),
+            "hac_se_ann": float("nan"),
+            "hac_t": float("nan"),
+            "hac_p": float("nan"),
+            "mde80_ann": float("nan"),
+            "ir_ann": float("nan"),
+            "ulcer_book": float("nan"),
+            "ulcer_bench": float("nan"),
+            "cdar95_book": float("nan"),
+            "cdar95_bench": float("nan"),
+        }
+    lrb = np.log1p(np.clip(rb, -0.999999, None))
+    lrm = np.log1p(np.clip(rm, -0.999999, None))
+    diff_lr = lrb - lrm
+    diff_ar = rb - rm
+    nw = newey_west_mean(diff_lr, lag=lag)
+    se_ann = float(nw["se"] * trading_days) if np.isfinite(nw["se"]) else float("nan")
+    sd_ar = float(np.std(diff_ar, ddof=1))
+    ir_ann = float((np.mean(diff_ar) / sd_ar) * math.sqrt(trading_days)) if sd_ar > 1e-12 else float("nan")
+    return {
+        "n_days": int(n),
+        "ann_logg_book": float(np.mean(lrb) * trading_days),
+        "ann_logg_bench": float(np.mean(lrm) * trading_days),
+        "ann_delta_logg": float(nw["mean"] * trading_days),
+        "hac_se_ann": se_ann,
+        "hac_t": float(nw["t"]),
+        "hac_p": float(nw["p"]),
+        "mde80_ann": mde_80(se_ann),
+        "ir_ann": ir_ann,
+        "ulcer_book": ulcer_index(rb),
+        "ulcer_bench": ulcer_index(rm),
+        "cdar95_book": cdar_95(rb),
+        "cdar95_bench": cdar_95(rm),
+    }
 
 
 def _draw_stationary_bootstrap_chunk(
@@ -480,4 +637,317 @@ def romano_wolf_studentized_mean_diff(
         "t_stat": t_obs,
         "raw_p_boot": raw_p,
         "rw_p": rw_p,
+    }
+
+
+def clustered_se_mean(
+    values: np.ndarray | Sequence[float],
+    clusters: np.ndarray | Sequence[Any],
+    *,
+    one_sided_positive: bool = False,
+) -> dict[str, float]:
+    """One-way cluster-robust mean, SE, t-stat, p-value, and MDE80 (Liang-Zeger with G/(G-1) correction)."""
+    y = np.asarray(values, dtype=np.float64)
+    c = np.asarray(clusters)
+    ok = np.isfinite(y)
+    y, c = y[ok], c[ok]
+    n = len(y)
+    if n < 2:
+        return {"n": n, "n_clusters": 0, "mean": float("nan"), "se": float("nan"), "t": float("nan"), "p": float("nan"), "mde_80": float("nan")}
+    uniq, inv = np.unique(c, return_inverse=True)
+    G = len(uniq)
+    mu = float(np.mean(y))
+    if G < 2:
+        return {"n": n, "n_clusters": int(G), "mean": mu, "se": float("nan"), "t": float("nan"), "p": float("nan"), "mde_80": float("nan")}
+    resid = y - mu
+    cluster_sums = np.bincount(inv, weights=resid, minlength=G)
+    # Small-sample cluster variance: (G / (G - 1)) * sum_g (sum_{i in g} e_i)^2 / n^2
+    var_mu = (G / float(G - 1)) * float(np.sum(cluster_sums**2)) / float(n * n)
+    se = math.sqrt(max(var_mu, 0.0))
+    t_stat = mu / se if se > 1e-12 else 0.0
+    df = max(G - 1, 1)
+    if one_sided_positive:
+        p_val = float(scipy_stats.t.sf(t_stat, df=df))
+    else:
+        p_val = float(2.0 * scipy_stats.t.sf(abs(t_stat), df=df))
+    mde80 = float(Z_MDE_80 * se)
+    return {
+        "n": int(n),
+        "n_clusters": int(G),
+        "mean": mu,
+        "se": se,
+        "t": t_stat,
+        "p": p_val,
+        "mde_80": mde80,
+    }
+
+
+def clustered_ols(
+    y: np.ndarray | Sequence[float],
+    X: np.ndarray,
+    clusters: np.ndarray | Sequence[Any],
+    *,
+    add_intercept: bool = True,
+) -> dict[str, Any]:
+    """OLS with one-way Cameron-Miller cluster-robust covariance matrix."""
+    yv = np.asarray(y, dtype=np.float64)
+    Xm = np.asarray(X, dtype=np.float64)
+    if Xm.ndim == 1:
+        Xm = Xm[:, None]
+    cv = np.asarray(clusters)
+    ok = np.isfinite(yv) & np.all(np.isfinite(Xm), axis=1)
+    yv, Xm, cv = yv[ok], Xm[ok], cv[ok]
+    if add_intercept:
+        Xm = np.column_stack([np.ones(len(yv), dtype=np.float64), Xm])
+    n, k = Xm.shape
+    uniq, inv = np.unique(cv, return_inverse=True)
+    G = len(uniq)
+    if n <= k or G < 2:
+        raise ValueError(f"Insufficient observations/clusters for clustered_ols: n={n}, k={k}, G={G}")
+
+    xtx_inv = np.linalg.pinv(Xm.T @ Xm)
+    beta = xtx_inv @ (Xm.T @ yv)
+    resid = yv - Xm @ beta
+
+    # Meat matrix: sum_g (X_g^T e_g)(X_g^T e_g)^T
+    meat = np.zeros((k, k), dtype=np.float64)
+    for g in range(G):
+        mg = inv == g
+        sg = Xm[mg].T @ resid[mg]
+        meat += np.outer(sg, sg)
+
+    # Cameron-Miller small-sample adjustment
+    scale = (G / float(G - 1)) * ((n - 1) / float(max(n - k, 1)))
+    cov = scale * (xtx_inv @ meat @ xtx_inv)
+    se = np.sqrt(np.maximum(np.diag(cov), 0.0))
+    t_stat = np.where(se > 1e-12, beta / se, 0.0)
+    p_two = 2.0 * scipy_stats.t.sf(np.abs(t_stat), df=max(G - 1, 1))
+    p_pos = scipy_stats.t.sf(t_stat, df=max(G - 1, 1))
+    return {
+        "n": int(n),
+        "n_clusters": int(G),
+        "coef": beta,
+        "se": se,
+        "t": t_stat,
+        "p_two_sided": p_two,
+        "p_one_sided_pos": p_pos,
+    }
+
+
+def romano_wolf_cluster_stepdown(
+    values_mat: np.ndarray,
+    clusters: np.ndarray | Sequence[Any],
+    *,
+    n_boot: int = 2000,
+    seed: int = 20261211,
+    one_sided: bool = True,
+) -> dict[str, Any]:
+    """Romano-Wolf (2005) step-down FWER p-values via cluster bootstrap over K grid cells.
+
+    Parameters
+    ----------
+    values_mat : np.ndarray, shape `(K, N)`
+        Per-observation outcomes (e.g. excess returns) for `K` hypotheses (e.g. 27 grid cells).
+    clusters : array-like, shape `(N,)`
+        Cluster ID (e.g. `A-episode` ID) for each observation.
+    """
+    M = np.asarray(values_mat, dtype=np.float64)
+    assert M.ndim == 2, f"Expected 2D (K, N), got {M.shape}"
+    K, N = M.shape
+    cv = np.asarray(clusters)
+    assert len(cv) == N
+    uniq, inv = np.unique(cv, return_inverse=True)
+    G = len(uniq)
+    if G < 2:
+        raise ValueError(f"Need >= 2 clusters for Romano-Wolf cluster bootstrap, got G={G}")
+
+    # Pre-aggregate per-cluster sums & counts for fast cluster bootstrap
+    obs_mean = np.empty(K, dtype=np.float64)
+    obs_se = np.empty(K, dtype=np.float64)
+    c_sums = np.zeros((K, G), dtype=np.float64)
+    c_cnts = np.zeros((K, G), dtype=np.float64)
+    for k in range(K):
+        st = clustered_se_mean(M[k], cv, one_sided_positive=one_sided)
+        obs_mean[k] = st["mean"]
+        obs_se[k] = st["se"]
+        ok = np.isfinite(M[k])
+        c_sums[k] = np.bincount(inv[ok], weights=M[k, ok], minlength=G)
+        c_cnts[k] = np.bincount(inv[ok], minlength=G)
+
+    raw_t = np.where(obs_se > 1e-12, obs_mean / obs_se, 0.0)
+    t_obs = raw_t if one_sided else np.abs(raw_t)
+    order = np.argsort(-t_obs, kind="mergesort")
+    t_ord = t_obs[order]
+    m_ord = obs_mean[order]
+    se_ord = obs_se[order]
+    cs_ord = c_sums[order]
+    cc_ord = c_cnts[order]
+
+    rng = np.random.default_rng(seed)
+    raw_exc = np.zeros(K, dtype=np.int64)
+    rw_exc = np.zeros(K, dtype=np.int64)
+
+    for _ in range(n_boot):
+        g_idx = rng.integers(0, G, size=G)
+        tot_s = cs_ord[:, g_idx].sum(axis=1)
+        tot_n = np.maximum(cc_ord[:, g_idx].sum(axis=1), 1.0)
+        b_mean = tot_s / tot_n
+        t_b = np.where(se_ord > 1e-12, (b_mean - m_ord) / se_ord, 0.0)
+        if not one_sided:
+            t_b = np.abs(t_b)
+        raw_exc += (t_b >= t_ord).astype(np.int64)
+        rev_max = np.maximum.accumulate(t_b[::-1])[::-1]
+        rw_exc += (rev_max >= t_ord).astype(np.int64)
+
+    raw_p_ord = (1.0 + raw_exc) / (n_boot + 1.0)
+    rw_p_ord = np.minimum(1.0, np.maximum.accumulate((1.0 + rw_exc) / (n_boot + 1.0)))
+
+    raw_p = np.empty(K, dtype=np.float64)
+    rw_p = np.empty(K, dtype=np.float64)
+    raw_p[order] = raw_p_ord
+    rw_p[order] = rw_p_ord
+
+    return {
+        "n_hypotheses": int(K),
+        "n_clusters": int(G),
+        "n_boot": int(n_boot),
+        "mean": obs_mean,
+        "se": obs_se,
+        "t_stat": t_obs,
+        "raw_p": raw_p,
+        "rw_p": rw_p,
+    }
+
+
+def wild_cluster_bootstrap_ols(
+    y: np.ndarray | Sequence[float],
+    X: np.ndarray,
+    clusters: np.ndarray | Sequence[Any],
+    *,
+    param_idx: int = 1,
+    contrast: np.ndarray | Sequence[float] | None = None,
+    n_boot: int = 9999,
+    seed: int = 20261211,
+    add_intercept: bool = False,
+    alternative: str = "greater",
+) -> dict[str, Any]:
+    """Restricted Wild Cluster Bootstrap (WCR, Rademacher +/-1 weights) for OLS or linear contrast c'beta = 0.
+
+    Implements Cameron-Gelbach-Miller (2008) / MacKinnon-Webb (2017) studentized WCR bootstrap:
+      1. Estimate unrestricted OLS beta_hat and CR1 cluster-robust SE of theta = c'beta_hat, t_obs = theta / SE.
+      2. Estimate restricted OLS beta_r subject to c'beta_r = 0 and compute restricted residuals e_r = y - X beta_r.
+      3. For b = 1..B, draw Rademacher weights w_g in {-1, +1} per cluster g = 1..G, form y*_b = X beta_r + w_{g(i)} e_r,
+         re-estimate theta*_b = c'beta*_b and its CR1 SE*_b, and form t*_b = theta*_b / SE*_b.
+      4. Compute bootstrap p-value and 90%/95% percentile-t confidence bounds.
+    """
+    yv = np.asarray(y, dtype=np.float64)
+    Xm = np.asarray(X, dtype=np.float64)
+    if Xm.ndim == 1:
+        Xm = Xm[:, None]
+    cv = np.asarray(clusters)
+    ok = np.isfinite(yv) & np.all(np.isfinite(Xm), axis=1)
+    yv, Xm, cv = yv[ok], Xm[ok], cv[ok]
+    if add_intercept:
+        Xm = np.column_stack([np.ones(len(yv), dtype=np.float64), Xm])
+    n, k = Xm.shape
+    uniq, inv = np.unique(cv, return_inverse=True)
+    G = len(uniq)
+    if n <= k or G < 2:
+        raise ValueError(f"Insufficient observations/clusters for wild_cluster_bootstrap_ols: n={n}, k={k}, G={G}")
+
+    if contrast is not None:
+        c = np.asarray(contrast, dtype=np.float64).reshape(-1)
+        if len(c) != k:
+            raise ValueError(f"contrast length {len(c)} != X cols {k}")
+    else:
+        c = np.zeros(k, dtype=np.float64)
+        c[param_idx] = 1.0
+
+    # Unrestricted OLS
+    xtx = Xm.T @ Xm
+    xtx_inv = np.linalg.pinv(xtx)
+    beta = xtx_inv @ (Xm.T @ yv)
+    resid = yv - Xm @ beta
+
+    # Projection vector a = (X'X)^-1 c, so theta_hat = a' X' y and score_g = a' X_g' e_g = s_g' e_g where s_i = (X a)_i
+    a = xtx_inv @ c
+    theta_hat = float(c @ beta)
+    s_vec = Xm @ a  # (n,)
+
+    # CR1 scaling factor for scalar contrast theta = c'beta
+    cr1_scale = (G / float(G - 1)) * ((n - 1) / float(max(n - k, 1)))
+
+    # Unrestricted CR1 SE for theta_hat
+    g_scores_obs = np.bincount(inv, weights=s_vec * resid, minlength=G)
+    se_obs = math.sqrt(max(0.0, cr1_scale * float(np.sum(g_scores_obs ** 2))))
+    t_obs = theta_hat / se_obs if se_obs > 1e-12 else 0.0
+
+    # Restricted OLS under c'beta = 0:
+    # beta_r = beta - (xtx_inv c) * (c'beta) / (c' xtx_inv c)
+    denom_r = float(c @ a)
+    if denom_r <= 1e-15:
+        raise ValueError("Singular contrast c' (X'X)^-1 c == 0")
+    beta_r = beta - a * (theta_hat / denom_r)
+    e_r = yv - Xm @ beta_r
+
+    # Precompute cluster-level objects for O(G * k * B) vectorized WCR bootstrap!
+    # Notice: for y*_b = X beta_r + sum_g w_{g,b} e_{r,g},
+    #   beta*_b - beta_r = (X'X)^-1 sum_g w_{g,b} (X_g' e_{r,g})
+    #   theta*_b = c' beta*_b = sum_g w_{g,b} (a' X_g' e_{r,g}) = sum_g w_{g,b} u_g
+    #   resid*_b on cluster h: e*_{h,b} = w_{h,b} e_{r,h} - X_h (beta*_b - beta_r)
+    #   score*_{h,b} = s_h' e*_{h,b} = w_{h,b} u_h - (s_h' X_h) (beta*_b - beta_r)
+    #                = w_{h,b} u_h - sum_g w_{g,b} M_{h,g}
+    # where M_{h,g} = (s_h' X_h) (X'X)^-1 (X_g' e_{r,g}) is a (G, G) matrix!
+    # Wait: (G, G) with G <= 600 is tiny (< 3 MB), making 9,999 WCR reps run in ~0.15s!
+    Xe_g = np.zeros((G, k), dtype=np.float64)
+    sX_g = np.zeros((G, k), dtype=np.float64)
+    for g in range(G):
+        mg = inv == g
+        Xg = Xm[mg]
+        Xe_g[g] = Xg.T @ e_r[mg]
+        sX_g[g] = s_vec[mg] @ Xg
+
+    u_g = Xe_g @ a  # (G,) = a' X_g' e_{r,g}
+    # M[h, g] = sX_g[h] @ xtx_inv @ Xe_g[g]
+    M = (sX_g @ xtx_inv) @ Xe_g.T  # (G, G)
+
+    rng = np.random.default_rng(seed)
+    t_boot = np.empty(n_boot, dtype=np.float64)
+    # Process in chunks of 1000 for low peak RAM
+    chunk = 1000
+    for b0 in range(0, n_boot, chunk):
+        b1 = min(n_boot, b0 + chunk)
+        B_c = b1 - b0
+        W = rng.choice(np.array([-1.0, 1.0]), size=(G, B_c))  # (G, B_c)
+        theta_b = u_g @ W  # (B_c,)
+        scores_b = (u_g[:, None] * W) - (M @ W)  # (G, B_c)
+        se_b = np.sqrt(np.maximum(cr1_scale * np.sum(scores_b ** 2, axis=0), 1e-30))
+        t_boot[b0:b1] = theta_b / se_b
+
+    if alternative == "greater":
+        p_boot = float((1.0 + np.sum(t_boot >= t_obs)) / (n_boot + 1.0))
+    elif alternative == "less":
+        p_boot = float((1.0 + np.sum(t_boot <= t_obs)) / (n_boot + 1.0))
+    else:
+        p_boot = float((1.0 + np.sum(np.abs(t_boot) >= abs(t_obs))) / (n_boot + 1.0))
+
+    # Percentile-t confidence bounds using bootstrap t quantiles
+    q05, q10, q90, q95, q025, q975 = np.quantile(t_boot, [0.05, 0.10, 0.90, 0.95, 0.025, 0.975])
+    # 90% two-sided CI upper bound (used for SESOI equivalence negation: upper < 0.4%)
+    ci90_low = theta_hat - float(q95) * se_obs
+    ci90_high = theta_hat - float(q05) * se_obs
+    ci95_low = theta_hat - float(q975) * se_obs
+    ci95_high = theta_hat - float(q025) * se_obs
+
+    return {
+        "n": int(n),
+        "n_clusters": int(G),
+        "n_boot": int(n_boot),
+        "estimate": float(theta_hat),
+        "se_cr1": float(se_obs),
+        "t_obs": float(t_obs),
+        "p_boot": float(p_boot),
+        "alternative": alternative,
+        "ci90": (float(ci90_low), float(ci90_high)),
+        "ci95": (float(ci95_low), float(ci95_high)),
     }

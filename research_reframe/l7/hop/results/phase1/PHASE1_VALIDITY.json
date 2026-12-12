@@ -1,0 +1,101 @@
+{
+  "base_seed": 20261210,
+  "generator_sha256": "761bfd4353cc6bd4e10014d962379a498911ff268db2257e72f646e30e8013ec",
+  "n_panels": 5,
+  "world_stats": [
+    {
+      "panel": 0,
+      "trigger_rate": 0.160396,
+      "p_run_le_L": 0.990391,
+      "identifiable_drop_frac": 0.990532,
+      "mean_drift_on_drop": 0.052375,
+      "oracle_ic_test": 0.114877
+    },
+    {
+      "panel": 1,
+      "trigger_rate": 0.160757,
+      "p_run_le_L": 0.98915,
+      "identifiable_drop_frac": 0.98861,
+      "mean_drift_on_drop": 0.054441,
+      "oracle_ic_test": 0.118608
+    },
+    {
+      "panel": 2,
+      "trigger_rate": 0.159546,
+      "p_run_le_L": 0.983467,
+      "identifiable_drop_frac": 0.982219,
+      "mean_drift_on_drop": 0.057034,
+      "oracle_ic_test": 0.117533
+    },
+    {
+      "panel": 3,
+      "trigger_rate": 0.159824,
+      "p_run_le_L": 0.989131,
+      "identifiable_drop_frac": 0.988788,
+      "mean_drift_on_drop": 0.054169,
+      "oracle_ic_test": 0.111491
+    },
+    {
+      "panel": 4,
+      "trigger_rate": 0.159971,
+      "p_run_le_L": 0.990684,
+      "identifiable_drop_frac": 0.989744,
+      "mean_drift_on_drop": 0.049261,
+      "oracle_ic_test": 0.118589
+    }
+  ],
+  "shortcut_audit": {
+    "ridge_mean": 0.2219,
+    "lgbm_mean": 0.2158,
+    "per_panel": [
+      {
+        "oracle_ic": 0.114877,
+        "ridge_ic_over_oracle": 0.1668,
+        "lgbm_ic_over_oracle": 0.1472,
+        "pass_lt_035": true
+      },
+      {
+        "oracle_ic": 0.118608,
+        "ridge_ic_over_oracle": 0.2514,
+        "lgbm_ic_over_oracle": 0.2052,
+        "pass_lt_035": true
+      },
+      {
+        "oracle_ic": 0.117533,
+        "ridge_ic_over_oracle": 0.2725,
+        "lgbm_ic_over_oracle": 0.2007,
+        "pass_lt_035": true
+      },
+      {
+        "oracle_ic": 0.111491,
+        "ridge_ic_over_oracle": 0.2171,
+        "lgbm_ic_over_oracle": 0.2879,
+        "pass_lt_035": true
+      },
+      {
+        "oracle_ic": 0.118589,
+        "ridge_ic_over_oracle": 0.2019,
+        "lgbm_ic_over_oracle": 0.2378,
+        "pass_lt_035": true
+      }
+    ],
+    "pass_lt_035": true
+  },
+  "arm_ic_over_oracle_mean": {
+    "A1_param": 0.3451,
+    "A6": 0.3401,
+    "A7": 0.7798,
+    "A8_grid": 0.5537,
+    "A8_struct": 0.4147
+  },
+  "arm_ic_over_oracle_median": {
+    "A1_param": 0.3119,
+    "A6": 0.34,
+    "A7": 0.7888,
+    "A8_grid": 0.5269,
+    "A8_struct": 0.4094
+  },
+  "a7_minus_max_a1_a6": 0.4347,
+  "validity_pass_ge_020": true,
+  "all_gates_pass": true
+}

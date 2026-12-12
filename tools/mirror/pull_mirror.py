@@ -25,7 +25,9 @@ REMOTE_BY_TIER = {
     "default": "gdA:quant_colab/_mirror",
     "recent": "gdA:quant_colab/_mirror_recent",
     "sealed": "gdA:quant_colab/_mirror_sealed",
+    "minute": "gdA:quant_colab/_mirror_minute",  # raw 1m <= 2024-12 + DAYTOKEN cache (tools/mirror/minute_tier.py)
 }
+MANIFEST_NAME_BY_TIER = {"minute": "MIRROR_MANIFEST_minute.json"}
 
 
 def sha256(p: Path) -> str:
@@ -43,7 +45,7 @@ def main() -> None:
     ap.add_argument("--from-local", type=Path, default=None, help="verify/link from an attached copy instead of rclone")
     ap.add_argument("--manifest", type=Path, default=None)
     ap.add_argument("--transfers", type=int, default=8)
-    ap.add_argument("--tier", choices=("default", "recent", "sealed"), default="default")
+    ap.add_argument("--tier", choices=("default", "recent", "sealed", "minute"), default="default")
     ap.add_argument("--allow-recent", action="store_true", help="Explicit opt-in required for `_mirror_recent` (2025-01..2026-09)")
     ap.add_argument("--allow-sealed", action="store_true", help="Explicit opt-in required for `_mirror_sealed` (>=2026-10); requires --gatekeeper-protocol")
     ap.add_argument("--gatekeeper-protocol", type=Path, default=None, help="Frozen holdout gatekeeper protocol JSON required for sealed tier")
@@ -56,12 +58,13 @@ def main() -> None:
     remote = REMOTE_BY_TIER[a.tier]
     t0 = time.time()
     a.dest.mkdir(parents=True, exist_ok=True)
-    man_p = a.manifest or (a.dest / "MIRROR_MANIFEST.json")
+    man_name = MANIFEST_NAME_BY_TIER.get(a.tier, "MIRROR_MANIFEST.json")
+    man_p = a.manifest or (a.dest / man_name)
     if not man_p.exists():
         if a.from_local is not None:
-            shutil.copy(a.from_local / "MIRROR_MANIFEST.json", man_p)
+            shutil.copy(a.from_local / man_name, man_p)
         else:
-            subprocess.run(["rclone", "copyto", f"{remote}/MIRROR_MANIFEST.json", str(man_p)], check=True)
+            subprocess.run(["rclone", "copyto", f"{remote}/{man_name}", str(man_p)], check=True)
     man = json.loads(man_p.read_text(encoding="utf-8"))
     want = {k: v for k, v in man["files"].items() if not v.get("dropped") and
             (v["kind"] == "code" or any(k == p or k.startswith(p.rstrip("/") + "/") for p in a.prefix))}
@@ -84,7 +87,7 @@ def main() -> None:
     env = a.dest / "quant_env.sh"
     env.write_text(f"export QUANT_DATA_ROOT={a.dest}\nexport PYTHONPATH={a.dest}:${{PYTHONPATH:-}}\n", encoding="utf-8")
     gb = sum(v["size"] for v in want.values()) / 2**30
-    print(f"mirror OK: {len(want)} files ({gb:.2f} GiB) verified in {time.time()-t0:.0f}s; git {man['git']['head'][:10]}; source {env}", flush=True)
+    print(f"mirror OK: {len(want)} files ({gb:.2f} GiB) verified in {time.time()-t0:.0f}s; git {man.get('git', {}).get('head', 'n/a')[:10]}; source {env}", flush=True)
 
 
 if __name__ == "__main__":

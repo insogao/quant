@@ -93,3 +93,10 @@ research_reframe/l7/rearview/results/stageB_meta.json
 **/results/**/telemetry.json
 tools/memsnap/snaps/
 tools/mirror/stage_*/
+
+# 2026-12-12: model checkpoint metadata, error dumps, sealed-period ledgers
+**/ckpts/
+*.err
+research_reframe/holdout/sealed_*.tsv
+research_reframe/l7/v1_converge/results/**/*profile*.json
+research_reframe/l7/v1_converge/results/**/t4_probe*.json

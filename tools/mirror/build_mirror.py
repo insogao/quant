@@ -6,6 +6,8 @@ Tree tiers (architect 2026-12-07; user decision 2026-12-08 all data may go on Dr
 - opt-in recent (`_mirror_recent`, `tools/mirror/stage_recent/tree`): `2025-01-01 <= date < 2026-10-01`.
 - opt-in sealed (`_mirror_sealed`, `tools/mirror/stage_sealed/tree`): `date >= 2026-10-01` (holdout exam only;
   reading requires explicit loader flag + `research_reframe/holdout/gatekeeper.py`).
+- opt-in minute (`_mirror_minute`, no stage; `tools/mirror/minute_tier.py`): raw 1m bars with year-month <= 2024-12 +
+  `research_reframe/l7/daytoken/cache/blocks_v1/` (architect 2026-12-12; for heavy CPU jobs on Colab VMs).
 
 Exclusions (ALWAYS enforced on every tier):
 - `D:\\quant\\qmt*`, credentials/keys/.env/colab-accounts/rclone.conf/kaggle.json, raw minute/tick stores.
@@ -54,9 +56,11 @@ CODE_GLOBS = {
     "tools/colab": ["*.py", "*.sh"],
     "tools/mirror": ["*.py", "*.sh"],
     "tools/kaggle": ["*.py"],
+    "tools/ops": ["*.py", "*.json"],
 }
 CODE_EXCLUDE_DIRS = {"__pycache__", "third_party", "results", "cache", "stage", "stage_recent", "stage_sealed", "out", "tmp", "output", "reports", "daily"}
-CODE_FILES = ["ideas/ideas.csv", "ideas/experiments.csv", "research_reframe/research_log/attempts.jsonl"]
+CODE_FILES = ["ideas/ideas.csv", "ideas/experiments.csv", "research_reframe/research_log/attempts.jsonl",
+              "research_reframe/l7/pulse/grid.json"]  # E073 frozen grid (sha256-checked by the runners)
 
 # Data the current queue reads (paths relative to ROOT). Directories are taken recursively.
 DATA = [
@@ -85,6 +89,10 @@ DATA = [
     "research_reframe/l7/intrat/cache",
     "research_reframe/l7/adapt/cache",
     "research_reframe/l7/adapt/FROZEN_GENERATOR_SHA256.json",
+    # J003: N_V1 (V1-CONVERGE) reads Block D from this cache; without it a fresh Colab VM cannot start the leg.
+    "research_reframe/l7/noise/cache",
+    # J006: T-leg holdings parquet (5 files, 708K) are data, not code -> the code tree skips *.parquet.
+    "research_reframe/l7/pulse/out_holdings",
     "cb_quant_db/data/stock_adjustment_factors",
     "cb_quant_db/data/valuation_audit.parquet",
     "cb_quant_db/data/zz_convertible_index_000832.parquet",
@@ -392,9 +400,15 @@ def build_tier(tier: str, *, sync: bool = False) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-sync", action="store_true")
-    ap.add_argument("--tree", choices=("default", "recent", "sealed", "all"), default="default",
-                    help="Which mirror tree(s) to build. Default builds only <=2024 `_mirror`.")
+    ap.add_argument("--tree", choices=("default", "recent", "sealed", "all", "minute"), default="default",
+                    help="Which mirror tree(s) to build. Default builds only <=2024 `_mirror`. `minute` (opt-in, never part of "
+                         "`all`): raw 1m <= 2024-12 + DAYTOKEN cache -> `_mirror_minute`, synced from source (tools/mirror/minute_tier.py).")
     a = ap.parse_args()
+    if a.tree == "minute":
+        from tools.mirror import minute_tier
+
+        minute_tier.main(["--list-only"] if a.no_sync else [])
+        return
     tiers = ("default", "recent", "sealed") if a.tree == "all" else (a.tree,)
     for t in tiers:
         build_tier(t, sync=not a.no_sync)

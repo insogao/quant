@@ -44,14 +44,24 @@ class TabularNNConfig:
     weight_decay: float = 1e-3
     epochs: int = 20
     days_per_batch: int = 8         # full trading days per step (8 days * ~4500 names ≈ 36k rows)
+    micro_days: int | None = None   # optional exact grad-accum micro-batch size (e.g. 2 days -> 4x lower VRAM)
     swa_last_frac: float = 0.25
     l2_sp_lambda: float = 0.0       # >0 for N4 fine-tuning toward pretrained weights
     grad_clip: float = 1.0
     seed: int = 20261205
+    amp_dtype: str = "bf16"         # 'bf16' (default) or 'fp16' (uses GradScaler on CUDA)
     # Optional head overrides (None -> legacy behaviour, bit-identical to pre-EXITLABEL runs):
     n_heads: int | None = None                       # legacy: 3 if multi_task else 1
     head_weights: tuple[float, ...] | None = None    # legacy: (0.25, 1.0, 0.25) if multi_task else (1.0,)
     primary_idx: int | None = None                   # legacy: 1 if multi_task else 0 (scored head)
+
+    def resolved_amp_dtype(self) -> torch.dtype:
+        k = str(self.amp_dtype).strip().lower()
+        if k in ("bf16", "bfloat16"):
+            return torch.bfloat16
+        if k in ("fp16", "float16"):
+            return torch.float16
+        raise ValueError(f"Unsupported amp_dtype={self.amp_dtype!r}; expected 'bf16' or 'fp16'")
 
     def resolved_n_heads(self) -> int:
         return int(self.n_heads) if self.n_heads is not None else (3 if self.multi_task else 1)
@@ -181,16 +191,17 @@ class TabularResMLP(nn.Module):
 
 
 class GPUDayPackedDataset:
-    """Packs variable-size trading days into contiguous GPU tensors for zero-overhead day-batch sampling."""
+    """Packs variable-size trading days into contiguous GPU (or pinned CPU streaming) tensors."""
 
     def __init__(
         self,
         x_num: np.ndarray,       # (N, C_num) float32/float16, finite (NaNs already filled with 0.0)
-        x_nan: np.ndarray,       # (N, C_nan) float32/float16, 0/1 flags
+        x_nan: np.ndarray,       # (N, C_nan) float32/float16/uint8, 0/1 flags
         day_ids: np.ndarray,     # (N,) int32
         y_targets: np.ndarray,   # (N, 1 or 3) float32 (NaN allowed; masks loss only!)
         row_weights: np.ndarray | None = None,
         device: torch.device | str = "cuda",
+        max_gpu_dataset_gib: float | None = None,
     ) -> None:
         self.device = torch.device(device)
         order = np.argsort(day_ids, kind="mergesort")
@@ -207,26 +218,46 @@ class GPUDayPackedDataset:
         self.max_day_len = int(self.day_lengths.max()) if self.n_days > 0 else 0
         self.orig_order = order
 
-        # Store features on GPU in FP16 to keep VRAM tiny (~1.9 GiB even for 5.3M rows!); FP32 on CPU
+        # Estimate dataset size: x_num in fp16 (on CUDA) + x_nan in uint8 (1 byte/flag)
         feat_dtype = np.float16 if self.device.type == "cuda" else np.float32
-        if x_num.dtype == feat_dtype:
-            xn_ord = x_num[order]
+        est_bytes = int(x_num.shape[0]) * (int(x_num.shape[1]) * np.dtype(feat_dtype).itemsize + int(x_nan.shape[1]))
+        self.dataset_gib = round(est_bytes / (1024**3), 3)
+        use_cpu_pinned = (
+            self.device.type == "cuda"
+            and max_gpu_dataset_gib is not None
+            and (est_bytes / (1024**3)) > float(max_gpu_dataset_gib)
+        )
+        self.storage_mode = "cpu_stream" if use_cpu_pinned else ("gpu" if self.device.type == "cuda" else "cpu")
+        already_sorted = bool(len(day_ids) <= 1 or np.all(day_ids[:-1] <= day_ids[1:]))
+
+        if already_sorted and x_num.dtype == feat_dtype and x_num.flags["C_CONTIGUOUS"]:
+            t_xn = torch.from_numpy(x_num)
+        elif x_num.dtype == feat_dtype:
+            t_xn = torch.from_numpy(np.ascontiguousarray(x_num[order]))
         else:
             xn_ord = np.empty(x_num.shape, dtype=feat_dtype)
             for st in range(0, len(order), 262144):
                 en = min(len(order), st + 262144)
                 xn_ord[st:en] = x_num[order[st:en]].astype(feat_dtype, copy=False)
-        self.x_num = torch.from_numpy(np.ascontiguousarray(xn_ord)).to(self.device)
-        del xn_ord
-        if x_nan.dtype == feat_dtype:
-            xna_ord = x_nan[order]
+            t_xn = torch.from_numpy(xn_ord)
+            del xn_ord
+        self.x_num = t_xn if use_cpu_pinned else t_xn.to(self.device)
+        del t_xn
+
+        if already_sorted and x_nan.dtype == np.uint8 and x_nan.flags["C_CONTIGUOUS"]:
+            t_xna = torch.from_numpy(x_nan)
+        elif x_nan.dtype == np.uint8:
+            t_xna = torch.from_numpy(np.ascontiguousarray(x_nan[order]))
         else:
-            xna_ord = np.empty(x_nan.shape, dtype=feat_dtype)
+            xna_ord = np.empty(x_nan.shape, dtype=np.uint8)
             for st in range(0, len(order), 262144):
                 en = min(len(order), st + 262144)
-                xna_ord[st:en] = x_nan[order[st:en]].astype(feat_dtype, copy=False)
-        self.x_nan = torch.from_numpy(np.ascontiguousarray(xna_ord)).to(self.device)
-        del xna_ord
+                xna_ord[st:en] = (x_nan[order[st:en]] > 0.5).astype(np.uint8, copy=False)
+            t_xna = torch.from_numpy(xna_ord)
+            del xna_ord
+        self.x_nan = t_xna if use_cpu_pinned else t_xna.to(self.device)
+        del t_xna
+
         yt = np.ascontiguousarray(y_targets[order], dtype=np.float32)
         if yt.ndim == 1:
             yt = yt[:, None]
@@ -302,6 +333,17 @@ def compute_day_cross_sectional_loss(
             day_loss = (1.0 - ic) * day_ok * dw
             denom_w = (day_ok * dw).sum().clamp_min(1e-6) * float(K)
             total_loss = total_loss + hw * (day_loss.sum() / denom_w)
+        elif loss_type == "z_mse":
+            # Per-day cross-sectionally z-scored label MSE (V1-CONVERGE §3 descriptive arm)
+            mf = mh.float()
+            y_mean = (yh * mf).sum(dim=1, keepdim=True) / cnt.unsqueeze(1)
+            yc = (yh - y_mean) * mf
+            y_std = (yc.square().sum(dim=1, keepdim=True) / cnt.unsqueeze(1)).clamp_min(1e-12).sqrt()
+            y_z = yc / y_std                                                    # (B, S, 1)
+            mse_day = ((ph - y_z).square() * mf).sum(dim=1) / cnt               # (B, K)
+            day_loss = mse_day * day_ok * dw
+            denom_w = (day_ok * dw).sum().clamp_min(1e-6) * float(K)
+            total_loss = total_loss + hw * (day_loss.sum() / denom_w)
         elif loss_type == "listnet":
             # Masked softmax over valid stocks per day
             neg_inf = torch.tensor(-1e9, device=dev, dtype=torch.float32)
@@ -320,18 +362,20 @@ def compute_day_cross_sectional_loss(
 
 
 def prepare_nn_inputs(
-    x_feat: np.ndarray,         # (N, 89) float32 (rank-gauss or raw)
-    x_mkt: np.ndarray,          # (N, 6) float32 causal market state broadcast per row
+    x_feat: np.ndarray,                   # (N, C_feat) float32 (arbitrary feature count, e.g. 89 or 107)
+    x_mkt: np.ndarray | None = None,      # optional (N, C_mkt) float32 causal market state; None -> 0 scalars
     *,
     num_mean: np.ndarray | None = None,
     num_std: np.ndarray | None = None,
     fit_stats: bool = False,
     out_dtype: Any = np.float32,
+    nan_dtype: Any | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Assemble `(x_num [N, 95], x_nan [N, 89], mean [95], std [95])` with strictly train-fitted scaling."""
+    """Assemble `(x_num [N, C_feat + C_mkt], x_nan [N, C_feat], mean, std)` with strictly train-fitted scaling."""
     n_rows, c_feat = x_feat.shape
-    c_mkt = x_mkt.shape[1]
+    c_mkt = 0 if x_mkt is None else int(x_mkt.shape[1])
     c_tot = c_feat + c_mkt
+    eff_nan_dtype = out_dtype if nan_dtype is None else nan_dtype
     if fit_stats or num_mean is None or num_std is None:
         # Chunked exact finite mean/std (zero full-size float32 temp copy!)
         cnt = np.zeros(c_tot, dtype=np.float64)
@@ -340,8 +384,10 @@ def prepare_nn_inputs(
         for st in range(0, n_rows, 262144):
             en = min(n_rows, st + 262144)
             xf = np.asarray(x_feat[st:en], dtype=np.float32)
-            xm = np.asarray(x_mkt[st:en], dtype=np.float32)
-            for off, blk in ((0, xf), (c_feat, xm)):
+            blocks: list[tuple[int, np.ndarray]] = [(0, xf)]
+            if c_mkt > 0 and x_mkt is not None:
+                blocks.append((c_feat, np.asarray(x_mkt[st:en], dtype=np.float32)))
+            for off, blk in blocks:
                 fin = np.isfinite(blk)
                 val = np.where(fin, blk, 0.0).astype(np.float64)
                 c_end = off + blk.shape[1]
@@ -358,20 +404,21 @@ def prepare_nn_inputs(
         mu, sd = num_mean, num_std
 
     x_num = np.empty((n_rows, c_tot), dtype=out_dtype)
-    nan_flags = np.empty((n_rows, c_feat), dtype=out_dtype)
+    nan_flags = np.empty((n_rows, c_feat), dtype=eff_nan_dtype)
     for st in range(0, n_rows, 262144):
         en = min(n_rows, st + 262144)
         xf = np.asarray(x_feat[st:en], dtype=np.float32)
-        xm = np.asarray(x_mkt[st:en], dtype=np.float32)
         fin_f = np.isfinite(xf)
-        nan_flags[st:en] = (~fin_f).astype(out_dtype)
+        nan_flags[st:en] = (~fin_f).astype(eff_nan_dtype)
         zf = np.where(fin_f, (xf - mu[:c_feat]) / sd[:c_feat], 0.0)
         np.clip(zf, -5.0, 5.0, out=zf)
         x_num[st:en, :c_feat] = zf.astype(out_dtype, copy=False)
-        fin_m = np.isfinite(xm)
-        zm = np.where(fin_m, (xm - mu[c_feat:]) / sd[c_feat:], 0.0)
-        np.clip(zm, -5.0, 5.0, out=zm)
-        x_num[st:en, c_feat:] = zm.astype(out_dtype, copy=False)
+        if c_mkt > 0 and x_mkt is not None:
+            xm = np.asarray(x_mkt[st:en], dtype=np.float32)
+            fin_m = np.isfinite(xm)
+            zm = np.where(fin_m, (xm - mu[c_feat:]) / sd[c_feat:], 0.0)
+            np.clip(zm, -5.0, 5.0, out=zm)
+            x_num[st:en, c_feat:] = zm.astype(out_dtype, copy=False)
     return x_num, nan_flags, mu, sd
 
 
@@ -379,24 +426,40 @@ def _gather_day_batch(
     ds: GPUDayPackedDataset,
     batch_day_indices: np.ndarray,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, list[tuple[int, int]], torch.Tensor]:
-    """Gather a batch of trading days on GPU (zero-copy contiguous slice when `len == 1`)."""
+    """Gather a batch of trading days on GPU (supports both GPU-resident and pinned-CPU streaming)."""
+    on_cpu = ds.x_num.device.type == "cpu" and ds.device.type == "cuda"
     if len(batch_day_indices) == 1:
         di = int(batch_day_indices[0])
         st, en = int(ds.day_starts[di]), int(ds.day_ends[di])
         dw = ds.day_weights[di : di + 1]
-        return ds.x_num[st:en], ds.x_nan[st:en], ds.y[st:en], ds.y_valid[st:en], [(0, en - st)], dw
+        xn = ds.x_num[st:en]
+        xna = ds.x_nan[st:en]
+        if on_cpu:
+            xn = xn.to(ds.device, non_blocking=True)
+            xna = xna.to(ds.device, non_blocking=True)
+        return xn, xna.to(xn.dtype), ds.y[st:en], ds.y_valid[st:en], [(0, en - st)], dw
+
+    idx_dev = ds.x_num.device
     idx_parts = []
     slices: list[tuple[int, int]] = []
     cur = 0
     for di in batch_day_indices:
         st, en = int(ds.day_starts[di]), int(ds.day_ends[di])
         L = en - st
-        idx_parts.append(torch.arange(st, en, device=ds.device, dtype=torch.long))
+        idx_parts.append(torch.arange(st, en, device=idx_dev, dtype=torch.long))
         slices.append((cur, cur + L))
         cur += L
     flat_idx = torch.cat(idx_parts, dim=0)
+    xn = ds.x_num[flat_idx]
+    xna = ds.x_nan[flat_idx]
+    if on_cpu:
+        xn = xn.to(ds.device, non_blocking=True)
+        xna = xna.to(ds.device, non_blocking=True)
+        flat_idx_gpu = flat_idx.to(ds.device, non_blocking=True)
+    else:
+        flat_idx_gpu = flat_idx
     dw = ds.day_weights[torch.as_tensor(batch_day_indices, device=ds.device, dtype=torch.long)]
-    return ds.x_num[flat_idx], ds.x_nan[flat_idx], ds.y[flat_idx], ds.y_valid[flat_idx], slices, dw
+    return xn, xna.to(xn.dtype), ds.y[flat_idx_gpu], ds.y_valid[flat_idx_gpu], slices, dw
 
 
 def train_tabular_nn(
@@ -446,7 +509,9 @@ def train_tabular_nn(
 
     rng = np.random.default_rng(cfg.seed)
     use_amp = device.type == "cuda"
-    amp_dtype = torch.bfloat16
+    amp_dtype = cfg.resolved_amp_dtype()
+    use_scaler = bool(use_amp and amp_dtype == torch.float16)
+    scaler = torch.amp.GradScaler("cuda", enabled=use_scaler)
 
     mon = Monitor() if monitor_stage is not None else None
     if mon is not None:
@@ -486,10 +551,12 @@ def train_tabular_nn(
                         tau_y=cfg.listnet_tau_y, tau_p=cfg.listnet_tau_p,
                         head_weights=cfg.resolved_head_weights(),
                     )
-                loss.backward()
+                scaler.scale(loss).backward()
                 if cfg.grad_clip > 0.0:
+                    scaler.unscale_(opt)
                     torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
-                opt.step()
+                scaler.step(opt)
+                scaler.update()
                 scheduler.step()
                 loss_acc = loss_acc + loss.detach()
 
@@ -505,31 +572,63 @@ def train_tabular_nn(
                                 swa_state[k].mul_(1.0 - inv_c).add_(v.detach().float(), alpha=inv_c)
         else:
             # Standard full-window epochs (no early stopping; cosine LR + SWA last 25%)
+            eff_micro = int(cfg.micro_days) if (cfg.micro_days is not None and cfg.micro_days > 0) else b_days
             for ep in range(cfg.epochs):
                 perm = rng.permutation(ds_train.n_days)
                 for s0 in range(0, ds_train.n_days, b_days):
                     batch_d = perm[s0 : s0 + b_days]
-                    xn, xna, yb, yv, sl, dw = _gather_day_batch(ds_train, batch_d)
                     opt.zero_grad(set_to_none=True)
-                    with torch.amp.autocast(device_type=device.type, dtype=amp_dtype, enabled=use_amp):
-                        preds = model(xn, xna)
-                        loss = compute_day_cross_sectional_loss(
-                            preds, yb, yv, sl, dw,
-                            loss_type=cfg.loss_type, multi_task=cfg.multi_task,
-                            tau_y=cfg.listnet_tau_y, tau_p=cfg.listnet_tau_p,
-                            head_weights=cfg.resolved_head_weights(),
-                        )
+                    if eff_micro >= len(batch_d):
+                        xn, xna, yb, yv, sl, dw = _gather_day_batch(ds_train, batch_d)
+                        with torch.amp.autocast(device_type=device.type, dtype=amp_dtype, enabled=use_amp):
+                            preds = model(xn, xna)
+                            loss = compute_day_cross_sectional_loss(
+                                preds, yb, yv, sl, dw,
+                                loss_type=cfg.loss_type, multi_task=cfg.multi_task,
+                                tau_y=cfg.listnet_tau_y, tau_p=cfg.listnet_tau_p,
+                                head_weights=cfg.resolved_head_weights(),
+                            )
+                            if ref_params:
+                                l2sp = torch.zeros((), device=device, dtype=torch.float32)
+                                for p, p_ref in ref_params:
+                                    l2sp = l2sp + (p.float() - p_ref).square().sum()
+                                loss = loss + (0.5 * cfg.l2_sp_lambda) * l2sp
+                        scaler.scale(loss).backward()
+                        step_loss_det = loss.detach()
+                    else:
+                        # Exact gradient accumulation over micro-batches of `eff_micro` days
+                        dw_full = ds_train.day_weights[torch.as_tensor(batch_d, device=device, dtype=torch.long)]
+                        dw_total = dw_full.sum().clamp_min(1e-6)
+                        step_loss_det = torch.zeros((), device=device, dtype=torch.float32)
+                        for m0 in range(0, len(batch_d), eff_micro):
+                            mb_d = batch_d[m0 : m0 + eff_micro]
+                            xn, xna, yb, yv, sl, dw = _gather_day_batch(ds_train, mb_d)
+                            scale = dw.sum() / dw_total
+                            with torch.amp.autocast(device_type=device.type, dtype=amp_dtype, enabled=use_amp):
+                                preds = model(xn, xna)
+                                mb_loss = compute_day_cross_sectional_loss(
+                                    preds, yb, yv, sl, dw,
+                                    loss_type=cfg.loss_type, multi_task=cfg.multi_task,
+                                    tau_y=cfg.listnet_tau_y, tau_p=cfg.listnet_tau_p,
+                                    head_weights=cfg.resolved_head_weights(),
+                                )
+                                weighted_mb = mb_loss * scale
+                            scaler.scale(weighted_mb).backward()
+                            step_loss_det = step_loss_det + weighted_mb.detach()
                         if ref_params:
                             l2sp = torch.zeros((), device=device, dtype=torch.float32)
                             for p, p_ref in ref_params:
                                 l2sp = l2sp + (p.float() - p_ref).square().sum()
-                            loss = loss + (0.5 * cfg.l2_sp_lambda) * l2sp
-                    loss.backward()
+                            reg_loss = (0.5 * cfg.l2_sp_lambda) * l2sp
+                            scaler.scale(reg_loss).backward()
+                            step_loss_det = step_loss_det + reg_loss.detach()
                     if cfg.grad_clip > 0.0:
+                        scaler.unscale_(opt)
                         torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
-                    opt.step()
+                    scaler.step(opt)
+                    scaler.update()
                     scheduler.step()
-                    loss_acc = loss_acc + loss.detach()
+                    loss_acc = loss_acc + step_loss_det
                     step += 1
 
                 # Update SWA once per epoch during the last 25% of epochs
@@ -592,11 +691,12 @@ def predict_tabular_nn(
     h5_idx = model.cfg.resolved_primary_idx()
 
     feat_dtype = np.float16 if use_amp else np.float32
+    amp_dtype = model.cfg.resolved_amp_dtype()
     for st in range(0, N, batch_rows):
         en = min(N, st + batch_rows)
         xn = torch.from_numpy(np.ascontiguousarray(x_num[st:en], dtype=feat_dtype)).to(dev, non_blocking=True)
         xna = torch.from_numpy(np.ascontiguousarray(x_nan[st:en], dtype=feat_dtype)).to(dev, non_blocking=True)
-        with torch.amp.autocast(device_type=dev.type, dtype=torch.bfloat16, enabled=use_amp):
+        with torch.amp.autocast(device_type=dev.type, dtype=amp_dtype, enabled=use_amp):
             p = model(xn, xna)[:, :, h5_idx].mean(dim=1)  # average over K members -> (batch,)
         out[st:en] = p.float().cpu().numpy()
     return out

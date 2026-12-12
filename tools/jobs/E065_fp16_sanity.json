@@ -1,0 +1,50 @@
+{
+ "job_id": "E065_fp16_sanity",
+ "idea": "I077",
+ "name": "L7 V1-CONVERGE Kaggle 2xT4 fp16+GradScaler vs bf16 one-fold sanity check (micro_days=4, z_mse)",
+ "prereg_path": "research_reframe/l7_design/L7_V1_CONVERGE_SYNTHESIS_v0.2.md",
+ "prereg_sha256": "d713314d2a18a0340fc8433760835ef245d57a64845a5eafefc7ac43357ad3e4",
+ "inputs": {
+  "research_reframe/data/hist_oos/cache/meta_2011_2021.parquet": "d5082801b63459aab647655505e91974eb2e30d8d3acf91acdc815aa19f53241",
+  "research_reframe/data/hist_oos/cache/x_raw_2011_2021.npy": "1e15912755293013c9f03c8d61421d68fd8b61a5ee597b617766b71f0b333c53",
+  "research_reframe/l7/nnopt/cache/meta_2020_2024.parquet": "f43a9243809de09f9467d27a1faa32fc1223db0e68cecd08d8076aa1a2e0f1ed",
+  "research_reframe/l7/nnopt/cache/x_raw_2020_2024.npy": "796735ffb157a6557b08b2798df471eda1ca610eef463cfea0c39efac3973937",
+  "research_reframe/l7/noise/cache/x_block_d_2011_2024.npy": "c3396ffb82868b863ce35d83864b962a72b30e475c62deefbe9a3b72a33b1ec6"
+ },
+ "code_paths": [
+  "research_reframe/common/",
+  "research_reframe/l7/noise/",
+  "research_reframe/l7/v1_converge/"
+ ],
+ "gate_tests": {
+  "paths": [
+   "research_reframe/l7/v1_converge/test_s0c.py"
+  ],
+  "expect_passed": 9,
+  "local_only": [
+   "test_e061_m30_parity_unchanged_le_2024"
+  ]
+ },
+ "command": "python -u -m research_reframe.l7.v1_converge.check_fp16_sanity --micro-days 4 --loss-type z_mse --epochs 20 --seed 20261205 --max-gpu-dataset-gib 12.0 --out {OUT_DIR}/fp16_vs_bf16_sanity_late2024.json",
+ "env": {
+  "OMP_NUM_THREADS": 2,
+  "OPENBLAS_NUM_THREADS": 1,
+  "MKL_NUM_THREADS": 1,
+  "POLARS_MAX_THREADS": 2,
+  "P0_RSS_LIMIT_GIB": 24,
+  "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+ },
+ "outputs": {
+  "keep": ["*"],
+  "drop": ["_sanity_*.npz"],
+  "local_dir": "research_reframe/l7/v1_converge/results/fp16_sanity"
+ },
+ "resources": {
+  "gpu": true,
+  "ram_gib_peak": 16.0,
+  "runtime_min_expected": 130,
+  "platform": "kaggle_gpu",
+  "workers": 2
+ },
+ "kaggle_kernel": "quant-e065-fp16-sanity"
+}

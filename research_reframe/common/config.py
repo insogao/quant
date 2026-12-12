@@ -9,7 +9,9 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import os
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 import polars as pl
 import psutil
@@ -134,12 +136,90 @@ def filter_minute_files_le_2024(
     years: tuple[int, ...] = (2022, 2023, 2024),
 ) -> list[Path]:
     """Filter minute parquet paths to year <= 2024 BEFORE opening any file."""
+    return filter_minute_files(root=root, years=years, policy=RESEARCH_POLICY)
+
+
+@dataclass(frozen=True)
+class WindowPolicy:
+    """Mode-aware date boundary policy (F01/F02).
+
+    - `mode="research"` (default everywhere): hard-locked `<= 2024-12-31` (fail-closed).
+    - `mode="exam"`: permitted ONLY when minted by `exam_runner.verify_exam_authorization()`
+      with a non-empty `auth_token` and `max_date < HOLDOUT_CUTOFF_DATE` (`<= 2026-09-30`).
+    """
+
+    mode: Literal["research", "exam"] = "research"
+    max_date: dt.date = MAX_ALLOWED_DATE
+    auth_token: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.max_date >= HOLDOUT_CUTOFF_DATE:
+            raise PermissionError(
+                f"WindowPolicy max_date {self.max_date} reaches/exceeds sealed cutoff {HOLDOUT_CUTOFF_DATE}"
+            )
+        if self.mode == "research":
+            if self.max_date >= HARD_CUTOFF_DATE:
+                raise PermissionError(
+                    f"Research WindowPolicy cannot exceed {MAX_ALLOWED_DATE}; got {self.max_date}"
+                )
+        elif self.mode == "exam":
+            if not self.auth_token or not str(self.auth_token).strip():
+                raise PermissionError("Exam WindowPolicy requires a non-empty auth_token from exam_runner.")
+        else:
+            raise ValueError(f"Unknown WindowPolicy mode={self.mode!r}")
+
+
+RESEARCH_POLICY: WindowPolicy = WindowPolicy(mode="research", max_date=MAX_ALLOWED_DATE, auth_token=None)
+
+
+def assert_policy_date(
+    max_d: dt.date | None,
+    label: str,
+    policy: WindowPolicy = RESEARCH_POLICY,
+) -> None:
+    """Assert `max_d` respects `policy` (research <= 2024-12-31; exam <= policy.max_date < 2026-10-01)."""
+    if max_d is None:
+        return
+    if isinstance(max_d, dt.datetime):
+        max_d = max_d.date()
+    if max_d >= HOLDOUT_CUTOFF_DATE:
+        raise PermissionError(f"{label}: forbidden holdout date >= {HOLDOUT_CUTOFF_DATE}: {max_d}")
+    if policy.mode == "research" and max_d >= HARD_CUTOFF_DATE:
+        raise PermissionError(f"{label}: forbidden date >= {HARD_CUTOFF_DATE} under research policy: {max_d}")
+    if max_d > policy.max_date:
+        raise PermissionError(f"{label}: max date {max_d} exceeds {policy.mode} policy {policy.max_date}")
+
+
+def filter_minute_files(
+    root: Path = QUANT_ROOT,
+    years: tuple[int, ...] = (2022, 2023, 2024),
+    policy: WindowPolicy = RESEARCH_POLICY,
+) -> list[Path]:
+    """Filter minute parquet paths strictly within `policy.max_date.year` BEFORE opening any file."""
+    max_yr = int(policy.max_date.year)
+    if policy.mode == "research":
+        max_yr = min(max_yr, 2024)
     out: list[Path] = []
     for y in years:
-        assert y <= 2024, f"Forbidden minute file year: {y} > 2024"
+        assert y <= max_yr, f"Forbidden minute file year: {y} > {max_yr} (mode={policy.mode})"
         p = root / f"{y}.parquet"
         assert p.exists(), f"Expected minute parquet not found: {p}"
         out.append(p)
     for p in out:
-        assert int(p.stem[:4]) <= 2024, f"Forbidden minute file selected: {p}"
+        assert int(p.stem[:4]) <= max_yr, f"Forbidden minute file selected: {p}"
     return out
+
+
+SHADOW_DATA_DIR: Path = Path(__file__).resolve().parents[1] / "holdout" / "data" / "shadow"
+
+
+def forbid_shadow_path(path: Path | str) -> None:
+    """Refuse any research loader attempting to read from `holdout/data/shadow/` (V1-CONVERGE §6)."""
+    p_res = Path(path).resolve()
+    shadow_res = SHADOW_DATA_DIR.resolve()
+    if p_res == shadow_res or p_res.is_relative_to(shadow_res):
+        raise PermissionError(f"Research loaders are forbidden from reading shadow store: {p_res}")
+    # Also guard relative/unmounted shadow path strings
+    norm = str(path).replace("\\", "/").lower()
+    if "holdout/data/shadow" in norm:
+        raise PermissionError(f"Research loaders are forbidden from reading shadow store: {path}")

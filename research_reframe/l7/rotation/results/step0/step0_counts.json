@@ -1,0 +1,1239 @@
+{
+  "discovery_start": "2014-03-03",
+  "discovery_end": "2021-12-10",
+  "warmup_window": "2011-01-04..2014-02-28",
+  "thin_sector_diag": {
+    "sector_801013": {
+      "sector": "801013.SI",
+      "min_n": 1,
+      "med_n": 2.0,
+      "max_n": 2,
+      "frac_lt_10": 1.0,
+      "n_days": 1892
+    },
+    "n_sectors_median_lt_10": 22,
+    "thin_sectors_median_lt_10": [
+      {
+        "sector": "801144.SI",
+        "min_n": 1,
+        "med_n": 1.0,
+        "max_n": 2,
+        "frac_lt_10": 1.0,
+        "n_days": 1570
+      },
+      {
+        "sector": "801013.SI",
+        "min_n": 1,
+        "med_n": 2.0,
+        "max_n": 2,
+        "frac_lt_10": 1.0,
+        "n_days": 1892
+      },
+      {
+        "sector": "801215.SI",
+        "min_n": 1,
+        "med_n": 2.0,
+        "max_n": 5,
+        "frac_lt_10": 1.0,
+        "n_days": 1048
+      },
+      {
+        "sector": "801023.SI",
+        "min_n": 1,
+        "med_n": 2.0,
+        "max_n": 3,
+        "frac_lt_10": 1.0,
+        "n_days": 1899
+      },
+      {
+        "sector": "801177.SI",
+        "min_n": 2,
+        "med_n": 3.0,
+        "max_n": 7,
+        "frac_lt_10": 1.0,
+        "n_days": 1899
+      },
+      {
+        "sector": "801211.SI",
+        "min_n": 1,
+        "med_n": 3.0,
+        "max_n": 4,
+        "frac_lt_10": 1.0,
+        "n_days": 1898
+      },
+      {
+        "sector": "801011.SI",
+        "min_n": 2,
+        "med_n": 3.0,
+        "max_n": 5,
+        "frac_lt_10": 1.0,
+        "n_days": 1898
+      },
+      {
+        "sector": "801174.SI",
+        "min_n": 3,
+        "med_n": 4.0,
+        "max_n": 4,
+        "frac_lt_10": 1.0,
+        "n_days": 1898
+      },
+      {
+        "sector": "801223.SI",
+        "min_n": 1,
+        "med_n": 4.0,
+        "max_n": 6,
+        "frac_lt_10": 1.0,
+        "n_days": 1899
+      },
+      {
+        "sector": "801213.SI",
+        "min_n": 3,
+        "med_n": 6.0,
+        "max_n": 7,
+        "frac_lt_10": 1.0,
+        "n_days": 1899
+      },
+      {
+        "sector": "801194.SI",
+        "min_n": 3,
+        "med_n": 6.0,
+        "max_n": 7,
+        "frac_lt_10": 1.0,
+        "n_days": 1899
+      },
+      {
+        "sector": "801173.SI",
+        "min_n": 3,
+        "med_n": 7.0,
+        "max_n": 8,
+        "frac_lt_10": 1.0,
+        "n_days": 1899
+      },
+      {
+        "sector": "801018.SI",
+        "min_n": 2,
+        "med_n": 7.0,
+        "max_n": 9,
+        "frac_lt_10": 1.0,
+        "n_days": 1899
+      },
+      {
+        "sector": "801743.SI",
+        "min_n": 2,
+        "med_n": 8.0,
+        "max_n": 16,
+        "frac_lt_10": 0.5961032122169563,
+        "n_days": 1899
+      },
+      {
+        "sector": "801022.SI",
+        "min_n": 5,
+        "med_n": 8.0,
+        "max_n": 12,
+        "frac_lt_10": 0.7956819378620327,
+        "n_days": 1899
+      },
+      {
+        "sector": "801712.SI",
+        "min_n": 6,
+        "med_n": 8.0,
+        "max_n": 9,
+        "frac_lt_10": 1.0,
+        "n_days": 1899
+      },
+      {
+        "sector": "801744.SI",
+        "min_n": 4,
+        "med_n": 8.0,
+        "max_n": 11,
+        "frac_lt_10": 0.6571879936808847,
+        "n_days": 1899
+      },
+      {
+        "sector": "801015.SI",
+        "min_n": 1,
+        "med_n": 9.0,
+        "max_n": 10,
+        "frac_lt_10": 0.9251449657353716,
+        "n_days": 1897
+      },
+      {
+        "sector": "801172.SI",
+        "min_n": 4,
+        "med_n": 9.0,
+        "max_n": 10,
+        "frac_lt_10": 0.9926276987888363,
+        "n_days": 1899
+      },
+      {
+        "sector": "801881.SI",
+        "min_n": 5,
+        "med_n": 9.0,
+        "max_n": 12,
+        "frac_lt_10": 0.5292259083728278,
+        "n_days": 1899
+      },
+      {
+        "sector": "801076.SI",
+        "min_n": 3,
+        "med_n": 9.0,
+        "max_n": 20,
+        "frac_lt_10": 0.6566614007372301,
+        "n_days": 1899
+      },
+      {
+        "sector": "801721.SI",
+        "min_n": 2,
+        "med_n": 9.0,
+        "max_n": 23,
+        "frac_lt_10": 0.5634544497103738,
+        "n_days": 1899
+      }
+    ]
+  },
+  "without_rule_min1_a008_v20": {
+    "window": "2014-03-03..2021-12-31",
+    "independent_A_episodes": 148,
+    "L_events": 1554,
+    "LP_events": 575,
+    "primary_sig_days": 73,
+    "primary_sig_events": 79,
+    "primary_sig_clusters": 38,
+    "c_avail_rate_in_LP": 0.9722,
+    "mde80_5d_excess_est_pct": 1.442,
+    "underpowered_gt_1_5pct": false,
+    "meets_step0_gate": false,
+    "per_year": {
+      "2014": {
+        "a_episodes": 11,
+        "L_events": 222,
+        "LP_events": 26,
+        "primary_sig_days": 7,
+        "primary_sig_events": 7,
+        "c_avail_frac_in_LP": 0.8077
+      },
+      "2015": {
+        "a_episodes": 33,
+        "L_events": 213,
+        "LP_events": 34,
+        "primary_sig_days": 14,
+        "primary_sig_events": 16,
+        "c_avail_frac_in_LP": 0.9412
+      },
+      "2016": {
+        "a_episodes": 28,
+        "L_events": 132,
+        "LP_events": 89,
+        "primary_sig_days": 10,
+        "primary_sig_events": 12,
+        "c_avail_frac_in_LP": 0.9888
+      },
+      "2017": {
+        "a_episodes": 13,
+        "L_events": 168,
+        "LP_events": 56,
+        "primary_sig_days": 6,
+        "primary_sig_events": 6,
+        "c_avail_frac_in_LP": 1.0
+      },
+      "2018": {
+        "a_episodes": 21,
+        "L_events": 162,
+        "LP_events": 119,
+        "primary_sig_days": 0,
+        "primary_sig_events": 0,
+        "c_avail_frac_in_LP": 0.9748
+      },
+      "2019": {
+        "a_episodes": 14,
+        "L_events": 220,
+        "LP_events": 91,
+        "primary_sig_days": 8,
+        "primary_sig_events": 9,
+        "c_avail_frac_in_LP": 0.978
+      },
+      "2020": {
+        "a_episodes": 21,
+        "L_events": 237,
+        "LP_events": 74,
+        "primary_sig_days": 14,
+        "primary_sig_events": 15,
+        "c_avail_frac_in_LP": 0.973
+      },
+      "2021": {
+        "a_episodes": 16,
+        "L_events": 200,
+        "LP_events": 86,
+        "primary_sig_days": 14,
+        "primary_sig_events": 14,
+        "c_avail_frac_in_LP": 0.9884
+      }
+    },
+    "handover_recognition": {
+      "2013_TMT_ChiNext": {
+        "top_M_sectors_days": [
+          [
+            "801752.SI",
+            91
+          ],
+          [
+            "801751.SI",
+            55
+          ],
+          [
+            "801761.SI",
+            45
+          ],
+          [
+            "801085.SI",
+            41
+          ],
+          [
+            "801182.SI",
+            40
+          ],
+          [
+            "801164.SI",
+            37
+          ],
+          [
+            "801171.SI",
+            33
+          ],
+          [
+            "801024.SI",
+            28
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801023.SI",
+            1
+          ],
+          [
+            "801035.SI",
+            1
+          ],
+          [
+            "801194.SI",
+            1
+          ],
+          [
+            "801223.SI",
+            1
+          ],
+          [
+            "801721.SI",
+            1
+          ]
+        ]
+      },
+      "2019_Semiconductors": {
+        "top_M_sectors_days": [
+          [
+            "801014.SI",
+            92
+          ],
+          [
+            "801085.SI",
+            61
+          ],
+          [
+            "801017.SI",
+            56
+          ],
+          [
+            "801123.SI",
+            43
+          ],
+          [
+            "801083.SI",
+            41
+          ],
+          [
+            "801744.SI",
+            41
+          ],
+          [
+            "801053.SI",
+            34
+          ],
+          [
+            "801144.SI",
+            34
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801013.SI",
+            3
+          ],
+          [
+            "801022.SI",
+            1
+          ],
+          [
+            "801084.SI",
+            1
+          ],
+          [
+            "801101.SI",
+            1
+          ],
+          [
+            "801144.SI",
+            1
+          ],
+          [
+            "801171.SI",
+            1
+          ],
+          [
+            "801191.SI",
+            1
+          ]
+        ]
+      },
+      "2020_2021_Baijiu_NewEnergy": {
+        "top_M_sectors_days": [
+          [
+            "801054.SI",
+            102
+          ],
+          [
+            "801214.SI",
+            86
+          ],
+          [
+            "801176.SI",
+            66
+          ],
+          [
+            "801081.SI",
+            62
+          ],
+          [
+            "801712.SI",
+            61
+          ],
+          [
+            "801094.SI",
+            58
+          ],
+          [
+            "801022.SI",
+            53
+          ],
+          [
+            "801733.SI",
+            45
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801013.SI",
+            8
+          ],
+          [
+            "801011.SI",
+            2
+          ],
+          [
+            "801015.SI",
+            2
+          ],
+          [
+            "801144.SI",
+            2
+          ],
+          [
+            "801171.SI",
+            2
+          ],
+          [
+            "801182.SI",
+            2
+          ],
+          [
+            "801123.SI",
+            1
+          ],
+          [
+            "801131.SI",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "with_rule_min10_a008_v20": {
+    "window": "2014-03-03..2021-12-31",
+    "independent_A_episodes": 116,
+    "L_events": 874,
+    "LP_events": 307,
+    "primary_sig_days": 24,
+    "primary_sig_events": 25,
+    "primary_sig_clusters": 16,
+    "c_avail_rate_in_LP": 0.8632,
+    "mde80_5d_excess_est_pct": 2.219,
+    "underpowered_gt_1_5pct": true,
+    "meets_step0_gate": false,
+    "per_year": {
+      "2014": {
+        "a_episodes": 5,
+        "L_events": 105,
+        "LP_events": 14,
+        "primary_sig_days": 2,
+        "primary_sig_events": 2,
+        "c_avail_frac_in_LP": 0.7143
+      },
+      "2015": {
+        "a_episodes": 27,
+        "L_events": 70,
+        "LP_events": 14,
+        "primary_sig_days": 0,
+        "primary_sig_events": 0,
+        "c_avail_frac_in_LP": 0.9286
+      },
+      "2016": {
+        "a_episodes": 19,
+        "L_events": 63,
+        "LP_events": 38,
+        "primary_sig_days": 6,
+        "primary_sig_events": 7,
+        "c_avail_frac_in_LP": 0.9737
+      },
+      "2017": {
+        "a_episodes": 11,
+        "L_events": 92,
+        "LP_events": 30,
+        "primary_sig_days": 2,
+        "primary_sig_events": 2,
+        "c_avail_frac_in_LP": 0.7333
+      },
+      "2018": {
+        "a_episodes": 20,
+        "L_events": 98,
+        "LP_events": 69,
+        "primary_sig_days": 0,
+        "primary_sig_events": 0,
+        "c_avail_frac_in_LP": 0.7971
+      },
+      "2019": {
+        "a_episodes": 14,
+        "L_events": 144,
+        "LP_events": 59,
+        "primary_sig_days": 4,
+        "primary_sig_events": 4,
+        "c_avail_frac_in_LP": 0.8644
+      },
+      "2020": {
+        "a_episodes": 15,
+        "L_events": 167,
+        "LP_events": 37,
+        "primary_sig_days": 7,
+        "primary_sig_events": 7,
+        "c_avail_frac_in_LP": 0.8649
+      },
+      "2021": {
+        "a_episodes": 12,
+        "L_events": 135,
+        "LP_events": 46,
+        "primary_sig_days": 3,
+        "primary_sig_events": 3,
+        "c_avail_frac_in_LP": 0.9783
+      }
+    },
+    "handover_recognition": {
+      "2013_TMT_ChiNext": {
+        "top_M_sectors_days": [
+          [
+            "801752.SI",
+            95
+          ],
+          [
+            "801761.SI",
+            64
+          ],
+          [
+            "801182.SI",
+            44
+          ],
+          [
+            "801085.SI",
+            43
+          ],
+          [
+            "801164.SI",
+            38
+          ],
+          [
+            "801152.SI",
+            34
+          ],
+          [
+            "801171.SI",
+            33
+          ],
+          [
+            "801016.SI",
+            31
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801035.SI",
+            1
+          ]
+        ]
+      },
+      "2019_Semiconductors": {
+        "top_M_sectors_days": [
+          [
+            "801014.SI",
+            102
+          ],
+          [
+            "801085.SI",
+            78
+          ],
+          [
+            "801017.SI",
+            65
+          ],
+          [
+            "801123.SI",
+            53
+          ],
+          [
+            "801081.SI",
+            47
+          ],
+          [
+            "801083.SI",
+            47
+          ],
+          [
+            "801053.SI",
+            38
+          ],
+          [
+            "801124.SI",
+            34
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801084.SI",
+            1
+          ],
+          [
+            "801101.SI",
+            1
+          ],
+          [
+            "801171.SI",
+            1
+          ],
+          [
+            "801191.SI",
+            1
+          ]
+        ]
+      },
+      "2020_2021_Baijiu_NewEnergy": {
+        "top_M_sectors_days": [
+          [
+            "801054.SI",
+            109
+          ],
+          [
+            "801214.SI",
+            90
+          ],
+          [
+            "801094.SI",
+            75
+          ],
+          [
+            "801733.SI",
+            75
+          ],
+          [
+            "801176.SI",
+            74
+          ],
+          [
+            "801081.SI",
+            67
+          ],
+          [
+            "801022.SI",
+            64
+          ],
+          [
+            "801124.SI",
+            49
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801744.SI",
+            2
+          ],
+          [
+            "801123.SI",
+            1
+          ],
+          [
+            "801131.SI",
+            1
+          ],
+          [
+            "801155.SI",
+            1
+          ],
+          [
+            "801163.SI",
+            1
+          ],
+          [
+            "801171.SI",
+            1
+          ],
+          [
+            "801178.SI",
+            1
+          ],
+          [
+            "801181.SI",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "fallback_used": true,
+  "fallback_min10_a006_v20": {
+    "window": "2014-03-03..2021-12-31",
+    "independent_A_episodes": 160,
+    "L_events": 874,
+    "LP_events": 307,
+    "primary_sig_days": 31,
+    "primary_sig_events": 32,
+    "primary_sig_clusters": 23,
+    "c_avail_rate_in_LP": 0.8632,
+    "mde80_5d_excess_est_pct": 1.914,
+    "underpowered_gt_1_5pct": true,
+    "meets_step0_gate": false,
+    "per_year": {
+      "2014": {
+        "a_episodes": 9,
+        "L_events": 105,
+        "LP_events": 14,
+        "primary_sig_days": 2,
+        "primary_sig_events": 2,
+        "c_avail_frac_in_LP": 0.7143
+      },
+      "2015": {
+        "a_episodes": 31,
+        "L_events": 70,
+        "LP_events": 14,
+        "primary_sig_days": 0,
+        "primary_sig_events": 0,
+        "c_avail_frac_in_LP": 0.9286
+      },
+      "2016": {
+        "a_episodes": 22,
+        "L_events": 63,
+        "LP_events": 38,
+        "primary_sig_days": 7,
+        "primary_sig_events": 8,
+        "c_avail_frac_in_LP": 0.9737
+      },
+      "2017": {
+        "a_episodes": 15,
+        "L_events": 92,
+        "LP_events": 30,
+        "primary_sig_days": 3,
+        "primary_sig_events": 3,
+        "c_avail_frac_in_LP": 0.7333
+      },
+      "2018": {
+        "a_episodes": 29,
+        "L_events": 98,
+        "LP_events": 69,
+        "primary_sig_days": 0,
+        "primary_sig_events": 0,
+        "c_avail_frac_in_LP": 0.7971
+      },
+      "2019": {
+        "a_episodes": 21,
+        "L_events": 144,
+        "LP_events": 59,
+        "primary_sig_days": 4,
+        "primary_sig_events": 4,
+        "c_avail_frac_in_LP": 0.8644
+      },
+      "2020": {
+        "a_episodes": 22,
+        "L_events": 167,
+        "LP_events": 37,
+        "primary_sig_days": 8,
+        "primary_sig_events": 8,
+        "c_avail_frac_in_LP": 0.8649
+      },
+      "2021": {
+        "a_episodes": 22,
+        "L_events": 135,
+        "LP_events": 46,
+        "primary_sig_days": 7,
+        "primary_sig_events": 7,
+        "c_avail_frac_in_LP": 0.9783
+      }
+    },
+    "handover_recognition": {
+      "2013_TMT_ChiNext": {
+        "top_M_sectors_days": [
+          [
+            "801752.SI",
+            95
+          ],
+          [
+            "801761.SI",
+            64
+          ],
+          [
+            "801182.SI",
+            44
+          ],
+          [
+            "801085.SI",
+            43
+          ],
+          [
+            "801164.SI",
+            38
+          ],
+          [
+            "801152.SI",
+            34
+          ],
+          [
+            "801171.SI",
+            33
+          ],
+          [
+            "801016.SI",
+            31
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801035.SI",
+            1
+          ]
+        ]
+      },
+      "2019_Semiconductors": {
+        "top_M_sectors_days": [
+          [
+            "801014.SI",
+            102
+          ],
+          [
+            "801085.SI",
+            78
+          ],
+          [
+            "801017.SI",
+            65
+          ],
+          [
+            "801123.SI",
+            53
+          ],
+          [
+            "801081.SI",
+            47
+          ],
+          [
+            "801083.SI",
+            47
+          ],
+          [
+            "801053.SI",
+            38
+          ],
+          [
+            "801124.SI",
+            34
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801084.SI",
+            1
+          ],
+          [
+            "801101.SI",
+            1
+          ],
+          [
+            "801171.SI",
+            1
+          ],
+          [
+            "801191.SI",
+            1
+          ]
+        ]
+      },
+      "2020_2021_Baijiu_NewEnergy": {
+        "top_M_sectors_days": [
+          [
+            "801054.SI",
+            109
+          ],
+          [
+            "801214.SI",
+            90
+          ],
+          [
+            "801094.SI",
+            75
+          ],
+          [
+            "801733.SI",
+            75
+          ],
+          [
+            "801176.SI",
+            74
+          ],
+          [
+            "801081.SI",
+            67
+          ],
+          [
+            "801022.SI",
+            64
+          ],
+          [
+            "801124.SI",
+            49
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801182.SI",
+            2
+          ],
+          [
+            "801744.SI",
+            2
+          ],
+          [
+            "801123.SI",
+            1
+          ],
+          [
+            "801131.SI",
+            1
+          ],
+          [
+            "801155.SI",
+            1
+          ],
+          [
+            "801163.SI",
+            1
+          ],
+          [
+            "801171.SI",
+            1
+          ],
+          [
+            "801178.SI",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "without_rule_min1_a006_v20": {
+    "window": "2014-03-03..2021-12-31",
+    "independent_A_episodes": 192,
+    "L_events": 1554,
+    "LP_events": 575,
+    "primary_sig_days": 86,
+    "primary_sig_events": 94,
+    "primary_sig_clusters": 45,
+    "c_avail_rate_in_LP": 0.9722,
+    "mde80_5d_excess_est_pct": 1.275,
+    "underpowered_gt_1_5pct": false,
+    "meets_step0_gate": true,
+    "per_year": {
+      "2014": {
+        "a_episodes": 17,
+        "L_events": 222,
+        "LP_events": 26,
+        "primary_sig_days": 7,
+        "primary_sig_events": 7,
+        "c_avail_frac_in_LP": 0.8077
+      },
+      "2015": {
+        "a_episodes": 37,
+        "L_events": 213,
+        "LP_events": 34,
+        "primary_sig_days": 14,
+        "primary_sig_events": 16,
+        "c_avail_frac_in_LP": 0.9412
+      },
+      "2016": {
+        "a_episodes": 32,
+        "L_events": 132,
+        "LP_events": 89,
+        "primary_sig_days": 14,
+        "primary_sig_events": 16,
+        "c_avail_frac_in_LP": 0.9888
+      },
+      "2017": {
+        "a_episodes": 17,
+        "L_events": 168,
+        "LP_events": 56,
+        "primary_sig_days": 7,
+        "primary_sig_events": 7,
+        "c_avail_frac_in_LP": 1.0
+      },
+      "2018": {
+        "a_episodes": 29,
+        "L_events": 162,
+        "LP_events": 119,
+        "primary_sig_days": 1,
+        "primary_sig_events": 2,
+        "c_avail_frac_in_LP": 0.9748
+      },
+      "2019": {
+        "a_episodes": 23,
+        "L_events": 220,
+        "LP_events": 91,
+        "primary_sig_days": 8,
+        "primary_sig_events": 9,
+        "c_avail_frac_in_LP": 0.978
+      },
+      "2020": {
+        "a_episodes": 26,
+        "L_events": 237,
+        "LP_events": 74,
+        "primary_sig_days": 15,
+        "primary_sig_events": 16,
+        "c_avail_frac_in_LP": 0.973
+      },
+      "2021": {
+        "a_episodes": 24,
+        "L_events": 200,
+        "LP_events": 86,
+        "primary_sig_days": 20,
+        "primary_sig_events": 21,
+        "c_avail_frac_in_LP": 0.9884
+      }
+    },
+    "handover_recognition": {
+      "2013_TMT_ChiNext": {
+        "top_M_sectors_days": [
+          [
+            "801752.SI",
+            91
+          ],
+          [
+            "801751.SI",
+            55
+          ],
+          [
+            "801761.SI",
+            45
+          ],
+          [
+            "801085.SI",
+            41
+          ],
+          [
+            "801182.SI",
+            40
+          ],
+          [
+            "801164.SI",
+            37
+          ],
+          [
+            "801171.SI",
+            33
+          ],
+          [
+            "801024.SI",
+            28
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801023.SI",
+            1
+          ],
+          [
+            "801035.SI",
+            1
+          ],
+          [
+            "801194.SI",
+            1
+          ],
+          [
+            "801223.SI",
+            1
+          ],
+          [
+            "801721.SI",
+            1
+          ]
+        ]
+      },
+      "2019_Semiconductors": {
+        "top_M_sectors_days": [
+          [
+            "801014.SI",
+            92
+          ],
+          [
+            "801085.SI",
+            61
+          ],
+          [
+            "801017.SI",
+            56
+          ],
+          [
+            "801123.SI",
+            43
+          ],
+          [
+            "801083.SI",
+            41
+          ],
+          [
+            "801744.SI",
+            41
+          ],
+          [
+            "801053.SI",
+            34
+          ],
+          [
+            "801144.SI",
+            34
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801013.SI",
+            3
+          ],
+          [
+            "801022.SI",
+            1
+          ],
+          [
+            "801084.SI",
+            1
+          ],
+          [
+            "801101.SI",
+            1
+          ],
+          [
+            "801144.SI",
+            1
+          ],
+          [
+            "801171.SI",
+            1
+          ],
+          [
+            "801191.SI",
+            1
+          ]
+        ]
+      },
+      "2020_2021_Baijiu_NewEnergy": {
+        "top_M_sectors_days": [
+          [
+            "801054.SI",
+            102
+          ],
+          [
+            "801214.SI",
+            86
+          ],
+          [
+            "801176.SI",
+            66
+          ],
+          [
+            "801081.SI",
+            62
+          ],
+          [
+            "801712.SI",
+            61
+          ],
+          [
+            "801094.SI",
+            58
+          ],
+          [
+            "801022.SI",
+            53
+          ],
+          [
+            "801733.SI",
+            45
+          ]
+        ],
+        "top_primary_sig_sectors": [
+          [
+            "801013.SI",
+            9
+          ],
+          [
+            "801015.SI",
+            4
+          ],
+          [
+            "801144.SI",
+            3
+          ],
+          [
+            "801182.SI",
+            3
+          ],
+          [
+            "801011.SI",
+            2
+          ],
+          [
+            "801171.SI",
+            2
+          ],
+          [
+            "801172.SI",
+            2
+          ],
+          [
+            "801123.SI",
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

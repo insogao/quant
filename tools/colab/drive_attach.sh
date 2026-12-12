@@ -17,5 +17,5 @@ pull=""; for d in $dirs; do pull="$pull rclone copy gdA:$d /content/$d --transfe
 cat <<EOF | $X exec -s "$sess" 2>&1 | tail -6
 !mkdir -p /root/.config/rclone && echo $b64 | base64 -d > /root/.config/rclone/rclone.conf && chmod 600 /root/.config/rclone/rclone.conf
 !command -v rclone >/dev/null || (curl -s https://rclone.org/install.sh | bash >/dev/null 2>&1); rclone version | head -1
-!t0=\$(date +%s); $pull echo "pulled in \$(( \$(date +%s)-t0 ))s"; du -sh $(printf "/content/%s " $dirs)
+!t0=\$(date +%s); $pull echo "pulled in \$(( \$(date +%s)-t0 ))s"; if [ -n "$dirs" ]; then du -sh $(printf "/content/%s " $dirs); else echo "no dirs to pull"; fi
 EOF
